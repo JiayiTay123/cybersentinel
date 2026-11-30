@@ -148,7 +148,16 @@ def run_pipeline(
 
     engine = DetectionEngine(rules)
     findings = [f for a in alerts for f in engine.evaluate(a, per_alert[a.alert_id])]
-    findings.sort(key=lambda f: (-_SEVERITY_ORDER[f.severity], -f.confidence.rank, f.rule_id))
+    # Most severe first, then most confident; on a tie, findings that show a
+    # behaviour (an ATT&CK-mapped technique) come before reputation-only ones.
+    findings.sort(
+        key=lambda f: (
+            -_SEVERITY_ORDER[f.severity],
+            -f.confidence.rank,
+            not f.attack_techniques,
+            f.rule_id,
+        )
+    )
 
     catalog = default_catalog()
     correlation = Correlator(options.correlation).correlate(alerts, extraction.observations)

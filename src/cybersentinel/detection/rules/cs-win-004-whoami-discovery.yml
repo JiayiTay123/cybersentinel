@@ -1,0 +1,56 @@
+id: CS-WIN-004
+title: User and privilege discovery with whoami
+description: >
+  whoami was run with /all, /priv or /groups, which lists the current user's
+  groups and privileges.
+rationale: >
+  After gaining access, attackers commonly check which account and privileges
+  they have before choosing next steps. Administrators and scripts also run
+  whoami, so this is low-severity context that becomes more meaningful when
+  it is run by a script host or appears alongside other suspicious activity.
+severity: low
+confidence:
+  base: low
+  max: medium
+attack: [T1033]
+
+required:
+  - field: command_line
+    op: regex
+    pattern: '(?i)\bwhoami(?:\.exe)?\s+/(?:all|priv|groups)\b'
+    description: whoami run with /all, /priv or /groups
+
+corroborating:
+  - field: parent_process_name
+    op: basename_any
+    values: [powershell.exe, pwsh.exe, wscript.exe, cscript.exe, mshta.exe, rundll32.exe, winword.exe, excel.exe]
+    description: Launched by a script host or Office application rather than an interactive shell
+    missing: Parent process was not recorded, so it is unknown whether this was interactive.
+
+recommendations:
+  - Check whether the user normally runs administrative commands.
+  - Look for other discovery commands (net, nltest, ipconfig, systeminfo) on the same host and user around the same time.
+  - Correlate with any execution or credential-access alerts on the host.
+
+limitations:
+  - Very common in legitimate administration and support work; low value on its own.
+
+tests:
+  - name: whoami /all from a script host
+    expect: trigger
+    expect_confidence: medium
+    alert:
+      timestamp: "2026-11-28T11:00:03Z"
+      source: sysmon
+      severity: informational
+      title: Process creation
+      parent_process_name: wscript.exe
+      command_line: cmd.exe /c whoami /all
+  - name: whoami without discovery switches
+    expect: no_trigger
+    alert:
+      timestamp: "2026-11-28T11:00:03Z"
+      source: sysmon
+      severity: informational
+      title: Process creation
+      command_line: whoami

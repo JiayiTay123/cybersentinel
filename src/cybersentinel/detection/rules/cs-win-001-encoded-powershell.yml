@@ -1,0 +1,98 @@
+id: CS-WIN-001
+title: PowerShell started with an encoded command
+description: >
+  PowerShell was launched with the -EncodedCommand parameter (or one of its
+  accepted abbreviations), which takes a Base64-encoded script instead of
+  readable text.
+rationale: >
+  Encoding hides the script from casual review and from simple command-line
+  keyword matching, so it is common in malicious droppers. It is also used by
+  some legitimate administration and deployment tools, so the behaviour alone
+  is weak evidence; context such as the parent process matters.
+severity: medium
+confidence:
+  base: low
+  max: high
+attack: [T1059.001, T1027]
+
+required:
+  - field: process_name
+    op: basename_any
+    values: [powershell.exe, pwsh.exe]
+    description: Process is PowerShell
+  - field: command_line
+    op: regex
+    # PowerShell accepts any unambiguous prefix of -EncodedCommand, with - or /.
+    # "-e" + whitespace is accepted; "-ex..." (ExecutionPolicy) is not matched.
+    pattern: '(?i)(?:^|\s)[-/](?:e|ec|en|enc|enco|encod|encode|encoded|encodedc|encodedco|encodedcom|encodedcomm|encodedcomma|encodedcomman|encodedcommand)(?=\s|$)'
+    description: Command line uses the -EncodedCommand parameter
+
+corroborating:
+  - field: command_line
+    op: regex
+    pattern: '(?i)[-/]e\w*\s+[A-Za-z0-9+/]{20,}={0,2}'
+    description: The parameter is followed by a Base64-like payload
+  - field: parent_process_name
+    op: basename_any
+    values: [winword.exe, excel.exe, powerpnt.exe, outlook.exe, onenote.exe, mshta.exe, wscript.exe, cscript.exe]
+    description: Launched by an Office application or script host
+    missing: Parent process was not recorded, so it is unknown what launched PowerShell.
+  - field: command_line
+    op: regex
+    pattern: '(?i)(?:^|\s)[-/](?:w(?:indowstyle)?\s+h(?:idden)?|noni(?:nteractive)?|nop(?:rofile)?|ep\s+bypass|executionpolicy\s+bypass)\b'
+    description: Additional evasive options (hidden window, non-interactive, no profile or policy bypass)
+
+always_missing:
+  - The decoded script is not part of the alert. Decode the Base64 (UTF-16LE) in an isolated environment to see what ran.
+
+recommendations:
+  - Decode the encoded command offline and review what it does.
+  - Review the parent process chain and the document or script that started it.
+  - Check network connections and file writes from the host shortly after the alert time.
+  - Search other hosts for the same encoded payload.
+  - Confirm with IT whether a management tool on this host uses encoded commands.
+
+limitations:
+  - Legitimate deployment and management tools also use encoded commands.
+  - Obfuscation such as caret insertion, string concatenation or environment-variable expansion can evade the command-line pattern.
+
+tests:
+  - name: Office document launches hidden encoded PowerShell
+    expect: trigger
+    expect_confidence: high
+    alert:
+      timestamp: "2026-11-28T09:15:42Z"
+      source: sysmon
+      severity: medium
+      title: Process creation
+      process_name: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+      parent_process_name: WINWORD.EXE
+      command_line: powershell.exe -NoProfile -w hidden -EncodedCommand VwByAGkAdABlAC0ATwB1AHQAcAB1AHQA
+  - name: Short abbreviation with no other context
+    expect: trigger
+    expect_confidence: low
+    alert:
+      timestamp: "2026-11-28T09:15:42Z"
+      source: sysmon
+      severity: low
+      title: Process creation
+      process_name: pwsh.exe
+      command_line: pwsh /e $payload
+  - name: ExecutionPolicy is not mistaken for EncodedCommand
+    expect: no_trigger
+    alert:
+      timestamp: "2026-11-28T09:15:42Z"
+      source: sysmon
+      severity: low
+      title: Process creation
+      process_name: powershell.exe
+      command_line: powershell.exe -ExecutionPolicy Bypass -File C:\Scripts\backup.ps1
+  - name: Encoded flag on a different program
+    expect: no_trigger
+    alert:
+      timestamp: "2026-11-28T09:15:42Z"
+      source: sysmon
+      severity: low
+      title: Process creation
+      process_name: cmd.exe
+      command_line: cmd.exe /c echo -enc SGVsbG8gd29ybGQgdGhpcyBpcyBsb25n

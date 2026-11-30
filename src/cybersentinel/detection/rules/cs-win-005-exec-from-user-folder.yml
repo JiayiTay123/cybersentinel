@@ -1,0 +1,74 @@
+id: CS-WIN-005
+title: Executable run from a user's Downloads or Temp folder
+description: >
+  A program was executed directly from a user's Downloads folder or
+  AppData\Local\Temp.
+rationale: >
+  Malware delivered by phishing or drive-by download usually starts from these
+  locations. Users also run legitimate installers from Downloads, so this is
+  weak evidence unless the file itself has a bad reputation.
+severity: medium
+confidence:
+  base: low
+  max: high
+attack: [T1204.002]
+
+required:
+  - field: command_line
+    op: regex
+    pattern: '(?i)\\users\\[^\\]+\\(?:downloads|appdata\\local\\temp)\\[^\\"]+?\.(?:exe|scr|com|pif)\b'
+    description: Executable path is inside a user's Downloads or Temp folder
+
+corroborating:
+  - source: threat_intel
+    min_detections: 3
+    indicator_types: [md5, sha1, sha256]
+    description: The file hash is reported malicious by at least 3 threat-intelligence sources
+    missing: No file hash enrichment was available, so the file's reputation is unknown.
+  - source: threat_intel
+    min_detections: 10
+    indicator_types: [md5, sha1, sha256]
+    description: The file hash is reported malicious by at least 10 sources (broad agreement)
+
+always_missing:
+  - Whether the user intended to download and run this file is not recorded; confirm with the user or browser history.
+
+recommendations:
+  - Obtain the file hash (if not present) and check its reputation.
+  - Identify how the file arrived (browser download, email attachment, archive extraction).
+  - Review child processes, persistence changes and network connections created after execution.
+
+limitations:
+  - Installers and portable tools are routinely run from Downloads.
+  - Paths using environment variables or short (8.3) names are not matched.
+
+tests:
+  - name: Downloaded executable with a widely flagged hash
+    expect: trigger
+    expect_confidence: high
+    alert:
+      timestamp: "2026-11-28T08:55:03Z"
+      source: edr
+      severity: high
+      title: Process creation
+      command_line: C:\Users\carol\Downloads\invoice-8812.exe /silent
+      file_hash: 44d88612fea8a8f36de82e1278abb02f
+    threat_intel:
+      - {type: md5, value: 44d88612fea8a8f36de82e1278abb02f, detections: 60, total_sources: 72}
+  - name: Downloaded installer with no reputation data
+    expect: trigger
+    expect_confidence: low
+    alert:
+      timestamp: "2026-11-28T08:55:03Z"
+      source: edr
+      severity: low
+      title: Process creation
+      command_line: '"C:\Users\dave\Downloads\setup-tool.exe"'
+  - name: Program Files executable
+    expect: no_trigger
+    alert:
+      timestamp: "2026-11-28T08:55:03Z"
+      source: edr
+      severity: low
+      title: Process creation
+      command_line: '"C:\Program Files\Tool\tool.exe" --update'

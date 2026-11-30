@@ -1,0 +1,79 @@
+id: CS-TI-001
+title: Indicator reported malicious by multiple threat-intelligence sources
+description: >
+  An IP address, domain or file hash in the alert was reported malicious by at
+  least 3 sources in a single threat-intelligence lookup.
+rationale: >
+  Reputation is evidence about an indicator's history, not proof of what
+  happened in this alert. Requiring several independent sources reduces the
+  effect of single-engine false positives. The threshold of 3 is an explicit
+  judgement that can be tuned; it has not been empirically calibrated.
+severity: medium
+confidence:
+  base: medium
+  max: high
+
+required:
+  - source: threat_intel
+    min_detections: 3
+    description: Indicator reported malicious by at least 3 sources
+
+corroborating:
+  - source: threat_intel
+    min_detections: 10
+    description: Indicator reported malicious by at least 10 sources (broad agreement)
+
+always_missing:
+  - Reputation does not show whether the activity succeeded. Confirm in host or network logs that a connection was made or a file executed.
+
+recommendations:
+  - Confirm what the host did with the indicator (connection, DNS resolution, file execution).
+  - Check when the reputation data was last updated by the provider.
+  - Search for the indicator across other alerts and hosts.
+
+limitations:
+  - Shared hosting and CDN IP addresses can carry reputation from unrelated tenants.
+  - Reputation can be outdated in either direction.
+  - Detection counts are not comparable across providers.
+
+tests:
+  - name: Widely flagged hash
+    expect: trigger
+    expect_confidence: high
+    alert:
+      timestamp: "2026-11-28T08:55:03Z"
+      source: edr
+      severity: high
+      title: File observed
+      file_hash: 44d88612fea8a8f36de82e1278abb02f
+    threat_intel:
+      - {type: md5, value: 44d88612fea8a8f36de82e1278abb02f, detections: 60, total_sources: 72}
+  - name: Domain flagged by a few sources
+    expect: trigger
+    expect_confidence: medium
+    alert:
+      timestamp: "2026-11-28T08:40:12Z"
+      source: proxy
+      severity: medium
+      title: Web request
+      domain: login.pay-portal.example
+    threat_intel:
+      - {type: domain, value: login.pay-portal.example, detections: 7, total_sources: 90}
+  - name: Single-engine detection is below the threshold
+    expect: no_trigger
+    alert:
+      timestamp: "2026-11-28T08:40:12Z"
+      source: proxy
+      severity: low
+      title: Web request
+      domain: rare-site.example
+    threat_intel:
+      - {type: domain, value: rare-site.example, detections: 1, total_sources: 90}
+  - name: No enrichment available
+    expect: no_trigger
+    alert:
+      timestamp: "2026-11-28T08:40:12Z"
+      source: proxy
+      severity: low
+      title: Web request
+      domain: unknown-site.example

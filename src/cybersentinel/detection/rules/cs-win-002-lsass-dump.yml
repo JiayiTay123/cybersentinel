@@ -1,0 +1,75 @@
+id: CS-WIN-002
+title: Possible LSASS memory dump (credential access)
+description: >
+  A command line matches a well-known way of dumping the memory of the Local
+  Security Authority Subsystem Service (lsass.exe): ProcDump with a full
+  memory dump of lsass, the comsvcs.dll MiniDump export, or Mimikatz's
+  sekurlsa module.
+rationale: >
+  LSASS memory holds credential material for logged-on users. A dump can be
+  taken offline and used to recover passwords or hashes for lateral movement,
+  so even a single occurrence warrants investigation.
+severity: high
+confidence:
+  base: medium
+  max: high
+attack: [T1003.001]
+
+required:
+  - field: command_line
+    op: regex
+    # The gap between procdump and lsass is bounded: an unbounded ".*" makes
+    # matching quadratic on crafted command lines that repeat "procdump".
+    pattern: '(?i)(?:procdump(?:64)?(?:\.exe)?\s.{0,300}?\blsass\b|comsvcs(?:\.dll)?[\s,]+(?:#\s*24|minidump)\b|sekurlsa::)'
+    description: Command line matches a known LSASS dumping technique
+
+corroborating:
+  - field: command_line
+    op: regex
+    pattern: '(?i)\.dmp\b'
+    description: Output is written to a .dmp file
+  - field: process_name
+    op: basename_any
+    values: [procdump.exe, procdump64.exe, rundll32.exe, mimikatz.exe]
+    description: Executed by a known dumping tool or by rundll32
+    missing: Process image name was not recorded, so the executing tool is unconfirmed.
+
+recommendations:
+  - Contain the host according to the incident response procedure.
+  - Locate the dump file and determine whether it was copied off the host.
+  - Treat credentials of every account logged on to the host as exposed; reset privileged ones first.
+  - Look for subsequent logons with those accounts on other hosts (lateral movement).
+  - Confirm whether an administrator was performing authorised crash-dump troubleshooting.
+
+limitations:
+  - Authorised troubleshooting occasionally dumps LSASS.
+  - Only command-line evidence is used; direct memory access through the Windows API (visible as Sysmon process-access events) is not detected.
+
+tests:
+  - name: ProcDump of lsass to a temp file
+    expect: trigger
+    expect_confidence: high
+    alert:
+      timestamp: "2026-11-28T02:02:11Z"
+      source: edr
+      severity: high
+      title: Suspicious process
+      process_name: procdump64.exe
+      command_line: procdump64.exe -accepteula -ma lsass.exe C:\Windows\Temp\out.dmp
+  - name: comsvcs MiniDump via rundll32
+    expect: trigger
+    alert:
+      timestamp: "2026-11-28T02:02:11Z"
+      source: edr
+      severity: high
+      title: Suspicious process
+      command_line: rundll32.exe C:\Windows\System32\comsvcs.dll, MiniDump 624 C:\temp\l.bin full
+  - name: ProcDump of an unrelated application
+    expect: no_trigger
+    alert:
+      timestamp: "2026-11-28T02:02:11Z"
+      source: edr
+      severity: low
+      title: Process creation
+      process_name: procdump.exe
+      command_line: procdump.exe -ma notepad.exe C:\dumps\notepad.dmp

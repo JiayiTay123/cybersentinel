@@ -107,12 +107,13 @@ def validate_domain(candidate: str, *, strict: bool = True) -> Indicator:
     if not all(_LABEL.match(label) for label in labels):
         raise InvalidIndicator("domain label has invalid characters or length")
     tld = labels[-1]
+    # Extension check first: for "a.ps1" it is the more useful explanation.
+    if strict and tld in FILE_EXTENSION_TLDS:
+        raise InvalidIndicator(f"'.{tld}' looks like a file extension, not a domain")
     if not _TLD.match(tld):
         raise InvalidIndicator("top-level label must be alphabetic (or punycode)")
     if tld in INTERNAL_TLDS:
         raise InvalidIndicator(f"'.{tld}' is an internal-only suffix, not a public domain")
-    if strict and tld in FILE_EXTENSION_TLDS:
-        raise InvalidIndicator(f"'.{tld}' looks like a file extension, not a domain")
     return Indicator(type=IndicatorType.DOMAIN, value=name)
 
 

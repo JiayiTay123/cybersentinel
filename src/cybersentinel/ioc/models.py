@@ -76,3 +76,11 @@ class IndicatorSummary(BaseModel):
     last_observed: datetime
     fields: list[str]
     defanged: bool
+
+
+class ExtractionResult(BaseModel):
+    """Everything IOC extraction found (and declined) for a set of alerts."""
+
+    indicators: list[IndicatorSummary]
+    observations: list[Observation]
+    rejected: list[RejectedCandidate]

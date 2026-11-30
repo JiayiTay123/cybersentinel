@@ -110,3 +110,44 @@ def test_rules_lists_bundled_rules(capsys: pytest.CaptureFixture[str]) -> None:
     for rule_id in ("CS-WIN-001", "CS-WIN-002", "CS-WIN-003", "CS-WIN-004", "CS-WIN-005"):
         assert rule_id in out
     assert "T1003.001" in out
+
+
+# --- ATT&CK output ------------------------------------------------------------
+
+
+def test_detect_json_includes_attack_mappings(capsys: pytest.CaptureFixture[str]) -> None:
+    payload = run_json(capsys, str(EXAMPLES / "powershell_encoded.json"))
+    assert payload["attack_version"] == "20.1"
+    assert "The MITRE Corporation" in payload["attack_notice"]
+    by_id = {m["technique_id"]: m for m in payload["attack_mappings"]}
+    assert set(by_id) == {"T1059.001", "T1027.010", "T1204.002"}
+    obfuscation = by_id["T1027.010"]
+    assert obfuscation["confidence"] == "medium"
+    assert obfuscation["tactics"][0]["name"] == "Stealth"
+    assert obfuscation["reference"] == "https://attack.mitre.org/techniques/T1027/010"
+    assert obfuscation["evidence"]
+
+
+def test_detect_text_shows_mapping_rationale(capsys: pytest.CaptureFixture[str]) -> None:
+    main(["detect", str(EXAMPLES / "powershell_encoded.json")], env_file=None)
+    out = capsys.readouterr().out
+    assert "T1027.010 Obfuscated Files or Information: Command Obfuscation [Stealth]" in out
+    assert "lower of finding confidence" in out
+    assert "MITRE ATT&CK v20.1" in out
+
+
+def test_attack_coverage_command(capsys: pytest.CaptureFixture[str]) -> None:
+    assert main(["attack"], env_file=None) == EXIT_OK
+    out = capsys.readouterr().out
+    assert "MITRE ATT&CK v20.1" in out
+    assert "T1003.001" in out
+    assert "CS-WIN-001 *" in out  # conditional mapping marker
+    assert "not a measured detection" in out
+
+
+def test_attack_coverage_json(capsys: pytest.CaptureFixture[str]) -> None:
+    main(["attack", "--json"], env_file=None)
+    payload = json.loads(capsys.readouterr().out)
+    techniques = {e["technique_id"]: e for e in payload["coverage"]}
+    assert techniques["T1204.002"]["rules"] == ["CS-WIN-003", "CS-WIN-005"]
+    assert payload["attack_version"] == "20.1"

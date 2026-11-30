@@ -1,4 +1,7 @@
 import json
+import os
+import subprocess
+import sys
 from pathlib import Path
 
 import httpx
@@ -188,3 +191,24 @@ def test_enrich_virustotal_end_to_end_without_network(
         "login.pay-portal.example",
         "pay-portal.example",
     }
+
+
+def test_unencodable_characters_do_not_crash_output(tmp_path: Path) -> None:
+    """A legacy console code page (cp1252) cannot encode emoji or CJK text."""
+    record = {
+        "timestamp": "2026-11-28T08:00:00Z",
+        "source": "test",
+        "severity": "low",
+        "title": "emoji \U0001f600 and 中文",
+    }
+    path = tmp_path / "unicode.json"
+    path.write_text(json.dumps(record), encoding="utf-8")
+    env = {**os.environ, "PYTHONIOENCODING": "cp1252", "CYBERSENTINEL_LOG_LEVEL": "WARNING"}
+    completed = subprocess.run(  # noqa: S603 - fixed interpreter and module, test input only
+        [sys.executable, "-m", "cybersentinel.cli", "ingest", str(path)],
+        capture_output=True,
+        env=env,
+        check=False,
+    )
+    assert completed.returncode == EXIT_OK, completed.stderr.decode("cp1252", "replace")
+    assert rb"\U0001f600" in completed.stdout  # escaped, not crashed

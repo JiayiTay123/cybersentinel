@@ -9,6 +9,7 @@ Usage::
     cybersentinel detect examples/alerts/phishing_defanged.json
     cybersentinel rules
     cybersentinel correlate export1.json export2.jsonl --window 30
+    cybersentinel attack
 
 Exit codes: 0 = every record ingested, 1 = some records were invalid,
 2 = the file (or configuration) could not be used at all.
@@ -17,6 +18,7 @@ Exit codes: 0 = every record ingested, 1 = some records were invalid,
 from __future__ import annotations
 
 import argparse
+import io
 import json
 import logging
 import re
@@ -27,6 +29,7 @@ from datetime import timedelta
 from pathlib import Path
 
 from cybersentinel import __version__
+from cybersentinel.attack import TechniqueMapping, coverage, default_catalog, map_findings
 from cybersentinel.config import ConfigError, Settings, load_env_file
 from cybersentinel.correlation import (
     CorrelationResult,
@@ -142,6 +145,12 @@ def _build_parser() -> argparse.ArgumentParser:
 
     rules = commands.add_parser("rules", help="list the detection rules that would be used")
     add_rules_argument(rules)
+
+    attack = commands.add_parser(
+        "attack", help="show which MITRE ATT&CK techniques the loaded rules can map to"
+    )
+    add_rules_argument(attack)
+    attack.add_argument("--json", action="store_true", help="print coverage as JSON")
 
     correlate = commands.add_parser(
         "correlate", help="group related alerts from one or more files, with reasons"
@@ -338,7 +347,9 @@ def _alert_enrichment(
     return per_alert
 
 
-def _print_finding(finding: DetectionResult, alert: Alert) -> None:
+def _print_finding(
+    finding: DetectionResult, alert: Alert, mappings: Sequence[TechniqueMapping]
+) -> None:
     print(
         f"\n[{finding.severity.value.upper()} severity | {finding.confidence.value} confidence] "
         f"{finding.rule_id} {finding.title}"
@@ -362,8 +373,13 @@ def _print_finding(finding: DetectionResult, alert: Alert) -> None:
         print(f"  Missing:    {gap}")
     for step in finding.recommendations:
         print(f"  Next step:  {step}")
-    if finding.attack_techniques:
-        print(f"  ATT&CK:     {', '.join(finding.attack_techniques)}")
+    for mapping in mappings:
+        tactics = ", ".join(t.name for t in mapping.tactics)
+        print(
+            f"  ATT&CK:     {mapping.technique_id} {mapping.technique_name} [{tactics}] "
+            f"- {mapping.confidence.value} ({mapping.confidence_reason})"
+        )
+        print(f"              {mapping.rationale}")
 
 
 def _run_detect(args: argparse.Namespace, ingestion: IngestionResult) -> None:
@@ -379,6 +395,8 @@ def _run_detect(args: argparse.Namespace, ingestion: IngestionResult) -> None:
     findings = [f for a in ingestion.alerts for f in engine.evaluate(a, per_alert[a.alert_id])]
     findings.sort(key=lambda f: (-_SEVERITY_ORDER[f.severity], -f.confidence.rank, f.rule_id))
     providers = sorted({r.provider for r in results})
+    catalog = default_catalog()
+    mappings = map_findings(findings, rules, catalog)
 
     if args.json:
         payload = {
@@ -386,6 +404,9 @@ def _run_detect(args: argparse.Namespace, ingestion: IngestionResult) -> None:
             "rules": [r.id for r in rules],
             "enrichment_providers": providers,
             "findings": [f.model_dump(mode="json") for f in findings],
+            "attack_version": catalog.attack_version,
+            "attack_mappings": [m.model_dump(mode="json") for m in mappings],
+            "attack_notice": catalog.notice,
         }
         print(json.dumps(payload, indent=2))
         return
@@ -401,11 +422,14 @@ def _run_detect(args: argparse.Namespace, ingestion: IngestionResult) -> None:
         print("\nNo rules triggered. This does not mean the activity is benign; it means")
         print("none of the loaded rules matched the available evidence.")
     for finding in findings:
-        _print_finding(finding, alerts[finding.alert_id])
+        own = [m for m in mappings if m.result_id == finding.result_id]
+        _print_finding(finding, alerts[finding.alert_id], own)
     print(
         "\nSeverity = impact if malicious; confidence = how strongly this alert supports "
         "the rule.\nNeither is a probability of compromise."
     )
+    if mappings:
+        print(f"ATT&CK mappings use MITRE ATT&CK v{catalog.attack_version}. {catalog.notice}")
 
 
 def _short(alert_id: uuid.UUID) -> str:
@@ -485,16 +509,70 @@ def _run_correlate(args: argparse.Namespace, settings: Settings) -> int:
     return EXIT_INVALID_RECORDS if invalid else EXIT_OK
 
 
+def _run_attack(args: argparse.Namespace) -> None:
+    rules = _load_rule_set(args)
+    catalog = default_catalog()
+    entries = coverage(rules, catalog)
+    if args.json:
+        payload = {
+            "attack_version": catalog.attack_version,
+            "attack_notice": catalog.notice,
+            "rules": [r.id for r in rules],
+            "coverage": [e.model_dump(mode="json") for e in entries],
+        }
+        print(json.dumps(payload, indent=2))
+        return
+
+    print(
+        f"MITRE ATT&CK v{catalog.attack_version} ({catalog.attack_domain}) coverage of "
+        f"{len(rules)} rules: {len(entries)} techniques"
+    )
+    print(f"\n{'TACTIC':<20} {'TECHNIQUE':<10} {'BEST FIT':<9} {'RULES':<22} NAME")
+    order = list(catalog.tactics)
+    rows = sorted(
+        ((t, e) for e in entries for t in e.tactics),
+        key=lambda row: (
+            order.index(row[0].shortname) if row[0].shortname in order else 99,
+            row[1].technique_id,
+        ),
+    )
+    for tactic, entry in rows:
+        rules_text = ", ".join(entry.rules) + (" *" if entry.conditional else "")
+        print(
+            f"{tactic.name:<20} {entry.technique_id:<10} {entry.best_fit.value:<9} "
+            f"{rules_text:<22} {entry.technique_name}"
+        )
+    print(
+        "\n* mapped only when the rule's extra evidence requirement is met."
+        "\nCoverage shows what the rules are designed to detect. It is not a measured detection"
+        "\nrate, and ATT&CK itself is not an exhaustive list of adversary behaviour."
+        f"\n{catalog.notice}"
+    )
+
+
 def _run_rules(args: argparse.Namespace) -> None:
     for rule in _load_rule_set(args):
         attack = ", ".join(m.technique for m in rule.attack) or "-"
         print(f"{rule.id:<11} {rule.severity.value:<9} {rule.title}  [ATT&CK: {attack}]")
 
 
+def _make_output_robust() -> None:
+    """Never crash on characters the terminal's encoding cannot represent.
+
+    Alert text may contain any Unicode character, while Windows consoles
+    often use a legacy code page. Unencodable characters are written as
+    escape sequences instead of raising UnicodeEncodeError.
+    """
+    for stream in (sys.stdout, sys.stderr):
+        if isinstance(stream, io.TextIOWrapper):
+            stream.reconfigure(errors="backslashreplace")
+
+
 def main(argv: Sequence[str] | None = None, *, env_file: str | None = ".env") -> int:
     """Entry point. ``env_file`` is loaded first (without overriding variables
     that are already set); pass ``None`` to skip it."""
     args = _build_parser().parse_args(argv)
+    _make_output_robust()
     if env_file:
         load_env_file(env_file)
 
@@ -513,6 +591,9 @@ def main(argv: Sequence[str] | None = None, *, env_file: str | None = ".env") ->
     try:
         if args.command == "rules":
             _run_rules(args)
+            return EXIT_OK
+        if args.command == "attack":
+            _run_attack(args)
             return EXIT_OK
         if args.command == "correlate":
             return _run_correlate(args, settings)

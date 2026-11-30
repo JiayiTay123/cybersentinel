@@ -10,6 +10,7 @@ Usage::
     cybersentinel rules
     cybersentinel correlate export1.json export2.jsonl --window 30
     cybersentinel attack
+    cybersentinel report examples/alerts/phishing_defanged.json --output reports/
 
 Exit codes: 0 = every record ingested, 1 = some records were invalid,
 2 = the file (or configuration) could not be used at all.
@@ -51,6 +52,8 @@ from cybersentinel.ingestion.loader import IngestionResult, ingest_file
 from cybersentinel.ingestion.models import Alert
 from cybersentinel.ioc import ExtractionResult, extract_from_alerts
 from cybersentinel.pipeline import PROVIDER_NAMES, PipelineOptions, run_enrichment, run_pipeline
+from cybersentinel.reporting import ReportWriteError, build_report, render, write_report
+from cybersentinel.reporting.writer import ReportFormat
 
 EXIT_OK = 0
 EXIT_INVALID_RECORDS = 1
@@ -138,6 +141,33 @@ def _build_parser() -> argparse.ArgumentParser:
 
     rules = commands.add_parser("rules", help="list the detection rules that would be used")
     add_rules_argument(rules)
+
+    report = commands.add_parser(
+        "report", help="run the full pipeline and produce an investigation report"
+    )
+    report.add_argument("paths", nargs="+", metavar="path", help="alert file(s)")
+    report.add_argument(
+        "--source", help="source name to use for alerts that do not specify one (e.g. splunk)"
+    )
+    add_enrichment_arguments(report)
+    add_rules_argument(report)
+    report.add_argument(
+        "--no-enrich", action="store_true", help="skip threat-intelligence enrichment"
+    )
+    report.add_argument(
+        "--window", type=int, default=60, metavar="MINUTES", help="correlation window (default: 60)"
+    )
+    report.add_argument(
+        "--format",
+        choices=["markdown", "json", "both"],
+        default="markdown",
+        help="report format (default: markdown)",
+    )
+    report.add_argument(
+        "--output",
+        metavar="DIR",
+        help="write report file(s) to DIR (never overwrites); default: print to stdout",
+    )
 
     attack = commands.add_parser(
         "attack", help="show which MITRE ATT&CK techniques the loaded rules can map to"
@@ -467,6 +497,26 @@ def _run_correlate(args: argparse.Namespace, settings: Settings) -> int:
     return EXIT_INVALID_RECORDS if invalid else EXIT_OK
 
 
+def _run_report(args: argparse.Namespace, settings: Settings) -> int:
+    if args.window < 0:
+        raise _UsageError("error: --window must be zero or more minutes")
+    if args.format == "both" and not args.output:
+        raise _UsageError("error: --format both requires --output DIR")
+    options = _pipeline_options(
+        args, correlation=CorrelationSettings(window=timedelta(minutes=args.window))
+    )
+    analysis = run_pipeline(args.paths, options, settings)
+    report = build_report(analysis)
+    formats: list[ReportFormat] = ["json", "markdown"] if args.format == "both" else [args.format]
+
+    if args.output:
+        for path in write_report(report, args.output, formats):
+            print(f"wrote {path}")
+    else:
+        sys.stdout.write(render(report, formats[0]))
+    return EXIT_OK if analysis.ok else EXIT_INVALID_RECORDS
+
+
 def _run_attack(args: argparse.Namespace) -> None:
     rules = _load_rule_set(args)
     catalog = default_catalog()
@@ -557,6 +607,8 @@ def main(argv: Sequence[str] | None = None, *, env_file: str | None = ".env") ->
             return _run_correlate(args, settings)
         if args.command == "detect":
             return _run_detect(args, settings)
+        if args.command == "report":
+            return _run_report(args, settings)
         ingestion = ingest_file(args.path, settings=settings, default_source=args.source)
         _dispatch(args, ingestion)
     except InputFileError as exc:
@@ -564,6 +616,9 @@ def main(argv: Sequence[str] | None = None, *, env_file: str | None = ".env") ->
         return EXIT_UNUSABLE_INPUT
     except _UsageError as exc:
         print(str(exc), file=sys.stderr)
+        return EXIT_UNUSABLE_INPUT
+    except ReportWriteError as exc:
+        print(f"error: {exc}", file=sys.stderr)
         return EXIT_UNUSABLE_INPUT
     except RuleLoadError as exc:
         print(f"rule error: {exc}", file=sys.stderr)

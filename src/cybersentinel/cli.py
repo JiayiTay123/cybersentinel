@@ -10,6 +10,8 @@ Usage::
     cybersentinel rules
     cybersentinel correlate export1.json export2.jsonl --window 30
     cybersentinel attack
+    cybersentinel import examples/alerts/phishing_defanged.json   # into the database
+    cybersentinel serve                                           # REST API on 127.0.0.1:8000
     cybersentinel report examples/alerts/phishing_defanged.json --output reports/
 
 Exit codes: 0 = every record ingested, 1 = some records were invalid,
@@ -29,7 +31,7 @@ from collections.abc import Sequence
 from datetime import timedelta
 from pathlib import Path
 
-from cybersentinel import __version__
+from cybersentinel import __version__, service
 from cybersentinel.attack import TechniqueMapping, coverage, default_catalog
 from cybersentinel.config import ConfigError, Settings, load_env_file
 from cybersentinel.correlation import (
@@ -54,6 +56,7 @@ from cybersentinel.ioc import ExtractionResult, extract_from_alerts
 from cybersentinel.pipeline import PROVIDER_NAMES, PipelineOptions, run_enrichment, run_pipeline
 from cybersentinel.reporting import ReportWriteError, build_report, render, write_report
 from cybersentinel.reporting.writer import ReportFormat
+from cybersentinel.storage import init_database, make_engine
 
 EXIT_OK = 0
 EXIT_INVALID_RECORDS = 1
@@ -174,6 +177,18 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     add_rules_argument(attack)
     attack.add_argument("--json", action="store_true", help="print coverage as JSON")
+
+    import_cmd = commands.add_parser(
+        "import", help="validate alert file(s) and store them in the database"
+    )
+    import_cmd.add_argument("paths", nargs="+", metavar="path", help="alert file(s)")
+    import_cmd.add_argument(
+        "--source", help="source name to use for alerts that do not specify one (e.g. splunk)"
+    )
+
+    serve = commands.add_parser("serve", help="run the REST API server")
+    serve.add_argument("--host", default="127.0.0.1", help="bind address (default: 127.0.0.1)")
+    serve.add_argument("--port", type=int, default=8000, help="port (default: 8000)")
 
     correlate = commands.add_parser(
         "correlate", help="group related alerts from one or more files, with reasons"
@@ -517,6 +532,50 @@ def _run_report(args: argparse.Namespace, settings: Settings) -> int:
     return EXIT_OK if analysis.ok else EXIT_INVALID_RECORDS
 
 
+_LOOPBACK = {"127.0.0.1", "::1", "localhost"}
+
+
+def _run_import(args: argparse.Namespace, settings: Settings) -> int:
+    """Store alerts in the database (duplicates of stored events are skipped)."""
+    sessions = init_database(make_engine(settings.database_url))
+    invalid = False
+    with sessions() as session:
+        for path in args.paths:
+            result = ingest_file(path, settings=settings, default_source=args.source)
+            invalid = invalid or not result.ok
+            created = 0
+            for alert in result.alerts:
+                _, was_created = service.store_alert(session, alert)
+                created += was_created
+            print(
+                f"{safe(result.source_file)}: {created} stored, "
+                f"{len(result.alerts) - created} already present, {len(result.errors)} invalid"
+            )
+    return EXIT_INVALID_RECORDS if invalid else EXIT_OK
+
+
+def _run_serve(args: argparse.Namespace, settings: Settings) -> int:
+    if args.host not in _LOOPBACK and settings.api_key is None:
+        raise _UsageError(
+            f"refusing to listen on {args.host} without authentication: set "
+            "CYBERSENTINEL_API_KEY (16+ characters) or bind to 127.0.0.1"
+        )
+    import uvicorn
+
+    from cybersentinel.api import create_app
+
+    uvicorn.run(
+        create_app(settings),
+        host=args.host,
+        port=args.port,
+        log_level=settings.log_level.lower(),
+        # The app logs method, path, status and duration itself; uvicorn's
+        # access log would also record query strings (filter values).
+        access_log=False,
+    )
+    return EXIT_OK
+
+
 def _run_attack(args: argparse.Namespace) -> None:
     rules = _load_rule_set(args)
     catalog = default_catalog()
@@ -600,6 +659,10 @@ def main(argv: Sequence[str] | None = None, *, env_file: str | None = ".env") ->
         if args.command == "rules":
             _run_rules(args)
             return EXIT_OK
+        if args.command == "import":
+            return _run_import(args, settings)
+        if args.command == "serve":
+            return _run_serve(args, settings)
         if args.command == "attack":
             _run_attack(args)
             return EXIT_OK

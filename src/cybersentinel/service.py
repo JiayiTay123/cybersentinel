@@ -62,7 +62,11 @@ def import_alert(session: Session, record: Any, settings: Settings) -> tuple[Ale
         )
     except AlertValidationError as exc:
         raise InvalidInputError("alert failed validation", exc.issues) from exc
+    return store_alert(session, alert)
 
+
+def store_alert(session: Session, alert: Alert) -> tuple[Alert, bool]:
+    """Store an already-validated alert (idempotent by event fingerprint)."""
     existing = repo.find_alert_by_fingerprint(session, alert.fingerprint)
     if existing is not None:
         return repo.row_to_alert(existing), False

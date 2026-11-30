@@ -20,7 +20,7 @@ from cybersentinel import __version__
 from cybersentinel.attack import TechniqueMapping, default_catalog, map_findings
 from cybersentinel.config import Settings
 from cybersentinel.correlation import CorrelationResult, CorrelationSettings, Correlator
-from cybersentinel.detection import DetectionEngine, DetectionResult, load_rules
+from cybersentinel.detection import DetectionEngine, DetectionResult, DetectionRule, load_rules
 from cybersentinel.enrichment import (
     Enricher,
     EnrichmentCache,
@@ -131,13 +131,30 @@ def run_pipeline(
     options = options or PipelineOptions()
     settings = settings or Settings()
     started = datetime.now(UTC)
-
     rules = load_rules(Path(options.rules_dir)) if options.rules_dir else load_rules()
     inputs = [
         ingest_file(p, settings=settings, default_source=options.default_source, now=now)
         for p in paths
     ]
     alerts = [a for result in inputs for a in result.alerts]
+    return analyze_alerts(alerts, options, inputs=inputs, rules=rules, started=started)
+
+
+def analyze_alerts(
+    alerts: Sequence[Alert],
+    options: PipelineOptions | None = None,
+    *,
+    inputs: Sequence[IngestionResult] = (),
+    rules: Sequence[DetectionRule] | None = None,
+    started: datetime | None = None,
+) -> AnalysisResult:
+    """Run every stage after ingestion over already-validated alerts
+    (e.g. alerts loaded from the database by the REST API)."""
+    options = options or PipelineOptions()
+    started = started or datetime.now(UTC)
+    if rules is None:
+        rules = load_rules(Path(options.rules_dir)) if options.rules_dir else load_rules()
+    alerts = list(alerts)
     extraction = extract_from_alerts(alerts)
 
     enrichment: list[EnrichmentResult] = []
@@ -166,7 +183,7 @@ def run_pipeline(
         started_at=started,
         finished_at=datetime.now(UTC),
         options=options,
-        inputs=inputs,
+        inputs=list(inputs),
         alerts=alerts,
         extraction=extraction,
         enrichment=enrichment,

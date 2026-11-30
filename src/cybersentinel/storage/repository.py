@@ -155,12 +155,16 @@ def add_alert(session: Session, alert: Alert, observations: Sequence[Observation
 # --- indicators --------------------------------------------------------------
 
 
-def upsert_indicator(session: Session, indicator: Indicator, observed_at: datetime) -> IndicatorRow:
-    row = session.scalar(
+def find_indicator(session: Session, indicator: Indicator) -> IndicatorRow | None:
+    return session.scalar(
         select(IndicatorRow).where(
             IndicatorRow.type == indicator.type.value, IndicatorRow.value == indicator.value
         )
     )
+
+
+def upsert_indicator(session: Session, indicator: Indicator, observed_at: datetime) -> IndicatorRow:
+    row = find_indicator(session, indicator)
     if row is None:
         row = IndicatorRow(
             id=str(uuid.uuid4()),

@@ -616,6 +616,58 @@ input.narrow {
   margin-bottom: 6px;
 }
 
+/* --- report viewer --------------------------------------------------------- */
+
+.ok {
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.error-inline {
+  color: var(--danger-ink);
+  font-weight: 600;
+}
+
+.report-markdown {
+  max-width: 980px;
+}
+
+.report-markdown h1 {
+  font-size: 1.4rem;
+}
+
+.report-markdown h2 {
+  font-size: 1.2rem;
+  margin: 24px 0 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--grid);
+}
+
+.report-markdown h4 {
+  margin: 16px 0 6px;
+}
+
+.report-markdown blockquote {
+  margin: 0;
+  padding: 8px 12px;
+  border-left: 4px solid var(--accent);
+  background: var(--canvas);
+}
+
+.report-markdown table {
+  font-size: 0.88rem;
+  margin: 8px 0;
+}
+
+.report-markdown code {
+  word-break: break-all;
+}
+
+.report-json {
+  max-height: 75vh;
+  overflow: auto;
+}
+
 @media (max-width: 800px) {
   .layout {
     grid-template-columns: 1fr;

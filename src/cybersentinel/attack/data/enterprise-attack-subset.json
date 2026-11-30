@@ -93,6 +93,29 @@
       "modified": "2026-09-11T19:32:58.098Z"
     },
     {
+      "id": "T1027.010",
+      "name": "Command Obfuscation",
+      "description": "Adversaries may obfuscate content during command execution to impede detection. Command-line obfuscation is a method of making strings and patterns within commands and scripts more difficult to signature and analyze. This type of obfuscation can be included within commands executed by delivered payloads (e.g., Phishing and Drive-by Compromise) or interactively via Command and Scripting Interpreter.",
+      "tactics": [
+        {
+          "shortname": "stealth",
+          "name": "Stealth"
+        }
+      ],
+      "is_subtechnique": true,
+      "parent": "T1027",
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1027/010",
+      "deprecated": false,
+      "revoked": false,
+      "technique_version": "2.0",
+      "modified": "2026-11-03T21:26:29.649Z"
+    },
+    {
       "id": "T1033",
       "name": "System Owner/User Discovery",
       "description": "Adversaries may attempt to identify the primary user, currently logged in user, set of users that commonly uses a system, or whether a user is actively using the system. They may do this, for example, by retrieving account usernames or by using OS Credential Dumping. The information may be collected in a number of different ways using other Discovery techniques, because user and username details are prevalent throughout a system and include running process ownership, file/directory ownership, session information, and system logs. Adversaries may use the information from System Owner/User Discovery during automated discovery to shape follow-on behaviors, including whether or not the adversary fully infects the target and/or attempts specific actions.",

@@ -13,7 +13,10 @@ severity: high
 confidence:
   base: medium
   max: high
-attack: [T1003.001]
+attack:
+  - technique: T1003.001
+    fit: high
+    rationale: The command line targets LSASS process memory with a known dumping method.
 
 required:
   - field: command_line

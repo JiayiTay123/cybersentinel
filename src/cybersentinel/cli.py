@@ -487,7 +487,7 @@ def _run_correlate(args: argparse.Namespace, settings: Settings) -> int:
 
 def _run_rules(args: argparse.Namespace) -> None:
     for rule in _load_rule_set(args):
-        attack = ", ".join(rule.attack) or "-"
+        attack = ", ".join(m.technique for m in rule.attack) or "-"
         print(f"{rule.id:<11} {rule.severity.value:<9} {rule.title}  [ATT&CK: {attack}]")
 
 

@@ -22,7 +22,7 @@ def test_detect_powershell_example(capsys: pytest.CaptureFixture[str]) -> None:
     encoded = by_rule["CS-WIN-001"]
     assert encoded["confidence"] == "high"
     assert encoded["severity"] == "medium"
-    assert encoded["attack_techniques"] == ["T1059.001", "T1027"]
+    assert encoded["attack_techniques"] == ["T1059.001", "T1027.010"]
     assert {e["field"] for e in encoded["evidence"]} >= {"process_name", "parent_process_name"}
     assert payload["alerts_evaluated"] == 1
     assert payload["enrichment_providers"] == ["mock"]

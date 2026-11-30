@@ -172,6 +172,24 @@ class ConfidencePolicy(BaseModel):
         return self
 
 
+class AttackMapping(BaseModel):
+    """How a rule's evidence relates to one MITRE ATT&CK® technique.
+
+    A mapping applies to a finding only when the evidence it ``requires`` was
+    observed. Required conditions are always evidenced when a rule triggers;
+    ``requires`` names corroborating conditions (by description) that must
+    also have matched. ``fit`` states how directly that evidence demonstrates
+    the technique, independent of how confident the finding itself is.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True, str_strip_whitespace=True)
+
+    technique: str = Field(pattern=ATTACK_ID_PATTERN)
+    fit: Confidence
+    rationale: str = Field(min_length=1)
+    requires: tuple[str, ...] = ()
+
+
 class RuleTestCase(BaseModel):
     """An example alert stored with the rule, run by the test suite."""
 
@@ -194,7 +212,7 @@ class DetectionRule(BaseModel):
     rationale: str = Field(min_length=1)  # why the evidence is relevant
     severity: Severity
     confidence: ConfidencePolicy
-    attack: tuple[Annotated[str, Field(pattern=ATTACK_ID_PATTERN)], ...] = ()
+    attack: tuple[AttackMapping, ...] = ()
     required: tuple[Condition, ...] = Field(min_length=1)
     corroborating: tuple[Condition, ...] = ()
     always_missing: tuple[str, ...] = ()  # data the rule can never see in an alert
@@ -207,6 +225,21 @@ class DetectionRule(BaseModel):
         outcomes = {case.expect for case in self.tests}
         if outcomes != {"trigger", "no_trigger"}:
             raise ValueError("rule needs at least one 'trigger' and one 'no_trigger' test case")
+        return self
+
+    @model_validator(mode="after")
+    def _mapping_requirements_exist(self) -> DetectionRule:
+        corroborating = {c.description for c in self.corroborating}
+        techniques = [m.technique for m in self.attack]
+        if len(techniques) != len(set(techniques)):
+            raise ValueError("a technique may be mapped only once per rule")
+        for mapping in self.attack:
+            unknown = set(mapping.requires) - corroborating
+            if unknown:
+                raise ValueError(
+                    f"ATT&CK mapping {mapping.technique} requires unknown corroborating "
+                    f"condition(s): {sorted(unknown)}"
+                )
         return self
 
 

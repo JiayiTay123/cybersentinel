@@ -12,7 +12,10 @@ severity: low
 confidence:
   base: low
   max: medium
-attack: [T1033]
+attack:
+  - technique: T1033
+    fit: high
+    rationale: whoami with /all, /priv or /groups directly enumerates the current user and its privileges.
 
 required:
   - field: command_line

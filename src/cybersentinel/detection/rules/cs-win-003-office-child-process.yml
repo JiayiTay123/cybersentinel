@@ -12,7 +12,13 @@ severity: high
 confidence:
   base: medium
   max: high
-attack: [T1204.002]
+attack:
+  - technique: T1204.002
+    fit: medium
+    rationale: >
+      An Office application starting a shell or script host is consistent with a
+      user opening a malicious document, but the document itself is not observed,
+      so the fit is medium.
 
 required:
   - field: parent_process_name

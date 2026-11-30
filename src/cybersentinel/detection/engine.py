@@ -172,6 +172,10 @@ class DetectionEngine:
         else:
             reason = f"base {policy.base.value}; no corroborating observations"
 
+        # A technique applies only if the evidence its mapping requires was seen.
+        observed = set(corroborated)
+        techniques = tuple(m.technique for m in rule.attack if set(m.requires) <= observed)
+
         return DetectionResult(
             rule_id=rule.id,
             title=rule.title,
@@ -184,7 +188,7 @@ class DetectionEngine:
             missing_information=tuple(missing),
             recommendations=rule.recommendations,
             limitations=rule.limitations,
-            attack_techniques=rule.attack,
+            attack_techniques=techniques,
         )
 
     def evaluate(

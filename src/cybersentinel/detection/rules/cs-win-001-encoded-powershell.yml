@@ -13,7 +13,17 @@ severity: medium
 confidence:
   base: low
   max: high
-attack: [T1059.001, T1027]
+attack:
+  - technique: T1059.001
+    fit: high
+    rationale: PowerShell was executed with a script supplied directly on its command line.
+  - technique: T1027.010
+    fit: medium
+    requires: [The parameter is followed by a Base64-like payload]
+    rationale: >
+      The command passed to PowerShell is Base64-encoded, which hides its content
+      from command-line review. Mapped only when an encoded payload is actually
+      present, not merely the flag.
 
 required:
   - field: process_name

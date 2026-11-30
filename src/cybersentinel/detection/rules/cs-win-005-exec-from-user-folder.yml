@@ -11,7 +11,13 @@ severity: medium
 confidence:
   base: low
   max: high
-attack: [T1204.002]
+attack:
+  - technique: T1204.002
+    fit: medium
+    requires: [The file hash is reported malicious by at least 3 threat-intelligence sources]
+    rationale: >
+      Running a file from Downloads is normal on its own. Mapped to Malicious File
+      only when threat intelligence reports the file's hash as malicious.
 
 required:
   - field: command_line

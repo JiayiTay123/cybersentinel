@@ -40,7 +40,7 @@ def rule(**overrides: Any) -> DetectionRule:
         "rationale": "why it matters",
         "severity": "medium",
         "confidence": {"base": "low", "max": "medium"},
-        "attack": ["T1059.001"],
+        "attack": [{"technique": "T1059.001", "fit": "high", "rationale": "r"}],
         "required": [
             {
                 "field": "process_name",
@@ -211,7 +211,7 @@ def test_confidence_raised_helper() -> None:
     ("overrides", "message"),
     [
         ({"id": "WIN-1"}, "id"),
-        ({"attack": ["T59"]}, "attack"),
+        ({"attack": [{"technique": "T59", "fit": "high", "rationale": "r"}]}, "technique"),
         ({"required": []}, "required"),
         ({"recommendations": []}, "recommendations"),
         ({"confidence": {"base": "high", "max": "low"}}, "below base"),

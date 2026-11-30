@@ -54,6 +54,15 @@ All notable changes to this project are documented here. The format follows
 - `cybersentinel attack` coverage command; ATT&CK details in `detect` output.
 - `docs/attack-mapping.md`, `NOTICE` and MITRE's licence terms.
 
+- Shared investigation pipeline (`run_pipeline`) used by the CLI and reports.
+- Investigation reports in JSON and Markdown: summary with severity basis,
+  observed facts (input SHA-256s, alerts, indicators, threat intel), analysis
+  (timeline, findings, correlation, ATT&CK), recommendations, evidence gaps,
+  generated limitations, evidence references and reproducibility data.
+- Injection-safe Markdown rendering and non-overwriting report files.
+- `cybersentinel report` command and a sample report in `examples/reports/`.
+- SHA-256 and size of each ingested file.
+
 ### Fixed
 - CLI output no longer crashes on characters the console encoding cannot
   represent.

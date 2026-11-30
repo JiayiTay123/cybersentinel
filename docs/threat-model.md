@@ -64,12 +64,14 @@ flowchart LR
 | T24 | Secrets in command lines copied into findings (Information disclosure) | TB1 | Evidence records only the matched text, truncated to 200 characters | Implemented |
 | T25 | Attacker floods alerts that share a host, user or common indicator to merge unrelated activity into one group, or to hide an alert in noise (Tampering) | TB1 | Contextual reasons are only `potential`; confirmed-only grouping option; ignore lists for noisy entities; every link lists its reasons for review | Partial |
 | T26 | Tampered or outdated ATT&CK data mislabels findings (Tampering) | Package data | Extract built from an official release with recorded SHA-256; deterministic builder; tests reject deprecated/revoked or missing techniques | Implemented |
+| T27 | Report written over an existing file or to an attacker-chosen path (Tampering) | Reports | UUID-based file names only; exclusive create, never overwrite | Implemented |
+| T28 | Report misrepresents which evidence was analysed (Repudiation) | Reports | SHA-256 of the exact bytes parsed; per-alert fingerprints and source IDs; options and versions recorded | Implemented |
 | T9 | API keys committed or logged (Information disclosure) | TB4 | Keys only from env vars or a git-ignored `.env`; existing env wins; key redacted from `repr` and never placed in results or logs; HTTPS only | Implemented |
 | T10 | Malicious or malformed provider response (Tampering) | TB2 | Responses parsed defensively; malformed data becomes an `error` result; only short identifier-like provider error codes are echoed; provider + timestamps stored; reputation never treated as proof | Implemented |
 | T19 | Internal IPs/hostnames leaked to third-party services (Information disclosure) | TB2 | Private/reserved IPs and reserved domains are never sent to external providers | Implemented |
 | T20 | Cache poisoning or stale intelligence misleads later investigations (Tampering) | TB2 | Only definitive results cached; TTL expiry; cached results flagged `from_cache` with the original lookup time; local file under the user's control | Partial: cache file is not integrity-protected |
 | T21 | Quota exhaustion or account suspension from excessive requests (DoS) | TB2 | Client-side rate limiter (4/min, 500/day), cache, per-run lookup budget | Implemented |
-| T11 | Injection via alert text into Markdown/HTML reports (XSS) | TB1→reports | Escape untrusted text in reports and frontend | Planned |
+| T11 | Injection via alert text into Markdown reports (links, HTML, fake sections) | TB1→reports | Untrusted text HTML-escaped with link/auto-link/table/block markers neutralised; values in backtick-safe code spans and fences; injection tests | Implemented for Markdown; frontend planned |
 | T12 | SQL injection | TB3 | SQLAlchemy parameterised queries only | Planned |
 | T13 | Unauthenticated API access / overly broad CORS | TB3 | Local-only default bind, explicit CORS allow-list | Planned |
 | T14 | Internal errors expose stack traces | TB3 | Generic error responses; details only in server logs | Planned |

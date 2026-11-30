@@ -8,9 +8,10 @@ An open-source security alert investigation platform for IOC extraction, threat
 intelligence enrichment, explainable detection, evidence correlation, MITRE
 ATT&CK mapping and incident reporting.
 
-> **Status: early development (pre-0.1).** Alert ingestion, IOC extraction,
-> threat-intelligence enrichment, explainable detection, event correlation and
-> MITRE ATT&CK® mapping work today, through the CLI. Everything else is listed under [Roadmap](#roadmap) as planned.
+> **Status: MVP complete (pre-release).** The full investigation pipeline
+> works through the CLI: ingestion, IOC extraction, threat-intelligence
+> enrichment, explainable detection, correlation, MITRE ATT&CK® mapping and
+> JSON/Markdown reports. Persistence, the REST API and the dashboard are planned. Everything else is listed under [Roadmap](#roadmap) as planned.
 > This README only describes features as implemented once they are.
 
 ## Overview
@@ -64,7 +65,8 @@ design principles:
 | `cybersentinel correlate` CLI (multiple files) | ✅ Implemented |
 | MITRE ATT&CK® mapping: pinned official v20.1 data, evidence-based mappings, coverage view | ✅ Implemented |
 | `cybersentinel attack` coverage CLI | ✅ Implemented |
-| JSON / Markdown reports | Planned |
+| JSON and Markdown investigation reports (facts vs analysis, evidence hashes, safe Markdown) | ✅ Implemented |
+| `cybersentinel report` CLI | ✅ Implemented |
 | REST API, database, dashboard | Planned |
 
 ## Architecture
@@ -137,6 +139,7 @@ cybersentinel detect alerts.json --no-enrich --json                             
 cybersentinel rules                                                             # list rules
 cybersentinel correlate export1.json export2.jsonl --window 30                 # related alerts
 cybersentinel attack                                                            # ATT&CK coverage
+cybersentinel report alerts.json --format both --output reports/                # investigation report
 ```
 
 Exit codes: `0` all records ingested, `1` some records invalid, `2` the file
@@ -254,6 +257,16 @@ The group is *potential*, not confirmed: nothing specific ties the executed
 file to the phishing domain. The alerts only share a host and user a few
 minutes apart. That is a lead for the analyst, stated as such.
 
+### Investigation report
+
+`cybersentinel report` combines every stage into one report that keeps
+**observed facts** (evidence files and their SHA-256 hashes, alerts,
+indicators, threat-intel results) apart from **automated conclusions**
+(findings, correlation, ATT&CK). Read the sample generated from the synthetic
+phishing example:
+[examples/reports/phishing-investigation.md](examples/reports/phishing-investigation.md)
+(JSON version alongside). See [docs/reporting.md](docs/reporting.md).
+
 ## Screenshots
 
 Screenshots will be added when the dashboard exists. Until then, the CLI output
@@ -288,6 +301,8 @@ documented in `docs/research-methodology.md` and `docs/evaluation.md`.
   thresholds (3 and 10 sources) are judgements, not measured optima.
 - ATT&CK coverage is 5 techniques across 4 tactics; mapping fit values are
   the rule author's judgement and have not yet been validated.
+- Reports cover one analysis run; there is no stored case history yet, and
+  no PDF output.
 - Correlation compares alerts pairwise within one time window; process
   lineage uses names only (no process IDs), same-named accounts in different
   domains are treated as one user, and grouping can chain alerts that are
@@ -314,9 +329,10 @@ documented in `docs/research-methodology.md` and `docs/evaluation.md`.
 - Explainable rule-based detection with embedded rule tests
 - Explainable event correlation with timelines
 - Evidence-based MITRE ATT&CK mapping (official v20.1 data)
+- JSON and Markdown investigation reports (**MVP complete**)
 
 **In progress**
-- JSON and Markdown investigation reports
+- Version 0.2: database persistence and REST API
 
 **Planned**
 - 0.2: database persistence, investigations, additional providers (e.g. AbuseIPDB), REST API

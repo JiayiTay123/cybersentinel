@@ -40,7 +40,8 @@ flowchart LR
 | `detection` | YAML rule engine producing evidence-backed, explainable findings | Implemented |
 | `correlation` | Link and group related alerts by host, user, indicator, process lineage and time window, with reasons | Implemented |
 | `attack` | Pinned MITRE ATT&CK® v20.1 technique data and evidence-based mapping | Implemented |
-| `reporting` | Investigation reports separating observed facts from conclusions | Planned |
+| `pipeline` | Chains all stages; shared by CLI, reports and the future API | Implemented |
+| `reporting` | JSON and Markdown investigation reports separating observed facts from conclusions | Implemented |
 | `storage` | SQLAlchemy models and persistence | Planned |
 | `api` | REST endpoints (thin layer over the modules above) | Planned |
 
@@ -266,6 +267,14 @@ Enterprise ATT&CK v20.1 STIX bundle. Rules declare mappings with a `fit`,
 a rationale and optional evidence requirements. A technique is attached to
 a finding only when that evidence was observed, and mapping confidence is the
 lower of finding confidence and fit. See [attack-mapping.md](attack-mapping.md).
+
+## Reporting design (Implemented)
+
+`run_pipeline()` produces an `AnalysisResult`; `build_report()` turns it into
+an `InvestigationReport` with separate *observed facts* and *analysis*
+sections, generated limitations, evidence references and reproducibility
+data; renderers produce JSON or safely escaped Markdown. See
+[reporting.md](reporting.md).
 
 ## Data model (Implemented subset)
 

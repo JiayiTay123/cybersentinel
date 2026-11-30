@@ -1,0 +1,13 @@
+CyberSentinel
+Copyright (c) 2026 CyberSentinel contributors. Licensed under the MIT License (see LICENSE).
+
+This project includes a small extract of MITRE ATT&CK® data
+(src/cybersentinel/attack/data/enterprise-attack-subset.json):
+
+© 2026 The MITRE Corporation. This work is reproduced and distributed with the
+permission of The MITRE Corporation.
+
+The MITRE ATT&CK licence terms are reproduced in
+src/cybersentinel/attack/data/ATTACK-LICENSE.txt. MITRE ATT&CK® and ATT&CK® are
+registered trademarks of The MITRE Corporation. CyberSentinel is not affiliated
+with, sponsored by or endorsed by The MITRE Corporation.

@@ -1,0 +1,221 @@
+{
+  "notice": "© 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation.",
+  "attack_domain": "enterprise-attack",
+  "attack_version": "20.1",
+  "collection_modified": "2026-11-05T15:11:27.678Z",
+  "source": "https://github.com/mitre-attack/attack-stix-data (enterprise-attack-20.1.json)",
+  "source_sha256": "539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5",
+  "tactics": {
+    "collection": "Collection",
+    "command-and-control": "Command and Control",
+    "credential-access": "Credential Access",
+    "defense-impairment": "Defense Impairment",
+    "discovery": "Discovery",
+    "execution": "Execution",
+    "exfiltration": "Exfiltration",
+    "impact": "Impact",
+    "initial-access": "Initial Access",
+    "lateral-movement": "Lateral Movement",
+    "persistence": "Persistence",
+    "privilege-escalation": "Privilege Escalation",
+    "reconnaissance": "Reconnaissance",
+    "resource-development": "Resource Development",
+    "stealth": "Stealth"
+  },
+  "techniques": [
+    {
+      "id": "T1003",
+      "name": "OS Credential Dumping",
+      "description": "Adversaries may attempt to dump credentials to obtain account login and credential material, normally in the form of a hash or a clear text password. Credentials can be obtained from OS caches, memory, or structures. Credentials can then be used to perform Lateral Movement and access restricted information.",
+      "tactics": [
+        {
+          "shortname": "credential-access",
+          "name": "Credential Access"
+        }
+      ],
+      "is_subtechnique": false,
+      "parent": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1003",
+      "deprecated": false,
+      "revoked": false,
+      "technique_version": "2.2",
+      "modified": "2026-06-13T16:25:46.025Z"
+    },
+    {
+      "id": "T1003.001",
+      "name": "LSASS Memory",
+      "description": "Adversaries may attempt to access credential material stored in the process memory of the Local Security Authority Subsystem Service (LSASS). After a user logs on, the system generates and stores a variety of credential materials in LSASS process memory. These credential materials can be harvested by an administrative user or SYSTEM and used to conduct Lateral Movement using Use Alternate Authentication Material.",
+      "tactics": [
+        {
+          "shortname": "credential-access",
+          "name": "Credential Access"
+        }
+      ],
+      "is_subtechnique": true,
+      "parent": "T1003",
+      "platforms": [
+        "Windows"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1003/001",
+      "deprecated": false,
+      "revoked": false,
+      "technique_version": "1.5",
+      "modified": "2026-05-12T15:12:00.637Z"
+    },
+    {
+      "id": "T1027",
+      "name": "Obfuscated Files or Information",
+      "description": "Adversaries may attempt to make an executable or file difficult to discover or analyze by encrypting, encoding, or otherwise obfuscating its contents on the system or in transit. This is common behavior that can be used across different platforms and the network to evade defenses.",
+      "tactics": [
+        {
+          "shortname": "stealth",
+          "name": "Stealth"
+        }
+      ],
+      "is_subtechnique": false,
+      "parent": null,
+      "platforms": [
+        "ESXi",
+        "Linux",
+        "Network Devices",
+        "Windows",
+        "macOS"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1027",
+      "deprecated": false,
+      "revoked": false,
+      "technique_version": "2.0",
+      "modified": "2026-09-11T19:32:58.098Z"
+    },
+    {
+      "id": "T1033",
+      "name": "System Owner/User Discovery",
+      "description": "Adversaries may attempt to identify the primary user, currently logged in user, set of users that commonly uses a system, or whether a user is actively using the system. They may do this, for example, by retrieving account usernames or by using OS Credential Dumping. The information may be collected in a number of different ways using other Discovery techniques, because user and username details are prevalent throughout a system and include running process ownership, file/directory ownership, session information, and system logs. Adversaries may use the information from System Owner/User Discovery during automated discovery to shape follow-on behaviors, including whether or not the adversary fully infects the target and/or attempts specific actions.",
+      "tactics": [
+        {
+          "shortname": "discovery",
+          "name": "Discovery"
+        }
+      ],
+      "is_subtechnique": false,
+      "parent": null,
+      "platforms": [
+        "Linux",
+        "Network Devices",
+        "Windows",
+        "macOS"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1033",
+      "deprecated": false,
+      "revoked": false,
+      "technique_version": "1.6",
+      "modified": "2026-05-12T15:12:00.620Z"
+    },
+    {
+      "id": "T1059",
+      "name": "Command and Scripting Interpreter",
+      "description": "Adversaries may abuse command and script interpreters to execute commands, scripts, or binaries. These interfaces and languages provide ways of interacting with computer systems and are a common feature across many different platforms. Most systems come with some built-in command-line interface and scripting capabilities, for example, macOS and Linux distributions include some flavor of Unix Shell while Windows installations include the Windows Command Shell and PowerShell.",
+      "tactics": [
+        {
+          "shortname": "execution",
+          "name": "Execution"
+        }
+      ],
+      "is_subtechnique": false,
+      "parent": null,
+      "platforms": [
+        "Containers",
+        "ESXi",
+        "IaaS",
+        "Identity Provider",
+        "Linux",
+        "Network Devices",
+        "Office Suite",
+        "SaaS",
+        "Windows",
+        "macOS"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1059",
+      "deprecated": false,
+      "revoked": false,
+      "technique_version": "2.7",
+      "modified": "2026-05-12T15:12:00.641Z"
+    },
+    {
+      "id": "T1059.001",
+      "name": "PowerShell",
+      "description": "Adversaries may abuse PowerShell commands and scripts for execution. PowerShell is a powerful interactive command-line interface and scripting environment included in the Windows operating system. PowerShell can also be installed on Linux and macOS. Adversaries can use PowerShell to perform a number of actions, including discovery of information and execution of code. Examples include the <code>Start-Process</code> cmdlet which can be used to run an executable and the <code>Invoke-Command</code> cmdlet which runs a command locally or on a remote computer (though administrator permissions are required to use PowerShell to connect to remote systems).",
+      "tactics": [
+        {
+          "shortname": "execution",
+          "name": "Execution"
+        }
+      ],
+      "is_subtechnique": true,
+      "parent": "T1059",
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1059/001",
+      "deprecated": false,
+      "revoked": false,
+      "technique_version": "1.6",
+      "modified": "2026-09-18T13:23:14.419Z"
+    },
+    {
+      "id": "T1204",
+      "name": "User Execution",
+      "description": "An adversary may rely upon specific actions by a user in order to gain execution. Users may be subjected to social engineering to get them to execute malicious code by, for example, opening a malicious document file or link. These user actions will typically be observed as follow-on behavior from forms of Phishing.",
+      "tactics": [
+        {
+          "shortname": "execution",
+          "name": "Execution"
+        }
+      ],
+      "is_subtechnique": false,
+      "parent": null,
+      "platforms": [
+        "Containers",
+        "IaaS",
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1204",
+      "deprecated": false,
+      "revoked": false,
+      "technique_version": "1.8",
+      "modified": "2025-10-24T17:49:04.940Z"
+    },
+    {
+      "id": "T1204.002",
+      "name": "Malicious File",
+      "description": "An adversary may rely upon a user opening a malicious file in order to gain execution. Users may be subjected to social engineering to get them to open a file that will lead to code execution. This user action will typically be observed as follow-on behavior from Spearphishing Attachment. Adversaries may use several types of files that require a user to execute them, including .doc, .pdf, .xls, .rtf, .scr, .exe, .lnk, .pif, .cpl, .reg, and .iso.",
+      "tactics": [
+        {
+          "shortname": "execution",
+          "name": "Execution"
+        }
+      ],
+      "is_subtechnique": true,
+      "parent": "T1204",
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1204/002",
+      "deprecated": false,
+      "revoked": false,
+      "technique_version": "1.6",
+      "modified": "2026-05-12T15:12:00.623Z"
+    }
+  ]
+}

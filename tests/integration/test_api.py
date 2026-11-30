@@ -332,3 +332,40 @@ def test_chunked_body_without_length_is_still_limited(client: TestClient) -> Non
         "/alerts", content=chunks(), headers={"Content-Type": "application/json"}
     )
     assert response.status_code == 413
+
+
+def test_stats_empty_then_populated(client: TestClient) -> None:
+    empty = client.get("/stats").json()
+    assert empty["total_alerts"] == 0
+    assert empty["alerts_by_severity"] == {
+        "informational": 0,
+        "low": 0,
+        "medium": 0,
+        "high": 0,
+        "critical": 0,
+    }
+    assert empty["recent_findings"] == []
+
+    alert_ids = import_phishing(client)
+    inv = client.post("/investigations", json={"title": "case"}).json()["id"]
+    client.post(f"/investigations/{inv}/alerts", json={"alert_ids": alert_ids})
+    client.post(f"/investigations/{inv}/analyze")
+
+    stats = client.get("/stats").json()
+    assert stats["total_alerts"] == 3
+    assert stats["alerts_by_severity"]["medium"] == 2
+    assert stats["alerts_by_severity"]["high"] == 1
+    assert stats["alerts_by_source"] == {"email-gateway": 1, "proxy": 1, "edr": 1}
+    assert stats["total_indicators"] == 6
+    assert stats["investigations_by_status"] == {"analyzed": 1}
+    assert stats["total_findings"] == 4
+    assert stats["findings_by_severity"]["medium"] == 4
+    assert len(stats["recent_alerts"]) == 3
+    titles = {f["title"] for f in stats["recent_findings"]}
+    assert "Executable run from a user's Downloads or Temp folder" in titles
+    assert all(f["investigation_id"] == inv for f in stats["recent_findings"])
+
+
+def test_stats_requires_api_key_when_configured() -> None:
+    with make_client(api_key=API_KEY) as c:
+        assert c.get("/stats").status_code == 401

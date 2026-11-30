@@ -336,3 +336,39 @@ def add_report(
 
 def get_report(session: Session, report_id: str) -> ReportRow | None:
     return session.get(ReportRow, report_id)
+
+
+# --- dashboard statistics ----------------------------------------------------
+
+
+def _counts(session: Session, column: Any) -> dict[str, int]:
+    rows = session.execute(select(column, func.count()).group_by(column)).all()
+    return {str(key): int(count) for key, count in rows}
+
+
+def dashboard_counts(session: Session) -> dict[str, dict[str, int]]:
+    """Aggregate counts computed by the database (GROUP BY), not in Python."""
+    return {
+        "alerts_by_severity": _counts(session, AlertRow.severity),
+        "alerts_by_source": _counts(session, AlertRow.source),
+        "indicators_by_type": _counts(session, IndicatorRow.type),
+        "investigations_by_status": _counts(session, InvestigationRow.status),
+        "findings_by_severity": _counts(session, DetectionResultRow.severity),
+    }
+
+
+def recent_alerts(session: Session, limit: int) -> list[AlertRow]:
+    return list(session.scalars(select(AlertRow).order_by(AlertRow.timestamp.desc()).limit(limit)))
+
+
+def recent_findings(
+    session: Session, limit: int
+) -> list[tuple[DetectionResultRow, DetectionRuleRow, AlertRow]]:
+    query = (
+        select(DetectionResultRow, DetectionRuleRow, AlertRow)
+        .join(DetectionRuleRow, DetectionResultRow.rule_id == DetectionRuleRow.id)
+        .join(AlertRow, DetectionResultRow.alert_id == AlertRow.id)
+        .order_by(DetectionResultRow.evaluated_at.desc(), DetectionResultRow.id)
+        .limit(limit)
+    )
+    return [(d, r, a) for d, r, a in session.execute(query).all()]

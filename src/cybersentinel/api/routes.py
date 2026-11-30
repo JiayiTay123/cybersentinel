@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import uuid
 from collections.abc import Iterator
+from datetime import UTC
 from typing import Annotated, Any
 
 from fastapi import APIRouter, Body, Depends, Query, Request, Response, status
@@ -19,6 +20,7 @@ from cybersentinel.api.schemas import (
     AlertSummary,
     AnalysisOverview,
     AnalyzeRequest,
+    DashboardStats,
     DetectionOut,
     EnrichRequest,
     ErrorResponse,
@@ -29,6 +31,7 @@ from cybersentinel.api.schemas import (
     InvestigationDetail,
     InvestigationSummary,
     Page,
+    RecentFinding,
     ReportCreate,
     ReportMeta,
     TimelineEntryOut,
@@ -68,6 +71,44 @@ api = APIRouter(dependencies=[Depends(require_api_key)], responses=ERRORS)
 @public.get("/health", response_model=Health, tags=["meta"])
 def health() -> Health:
     return Health(version=__version__)
+
+
+# --- dashboard ---------------------------------------------------------------
+
+
+@api.get("/stats", response_model=DashboardStats, tags=["meta"])
+def stats(session: SessionDep) -> DashboardStats:
+    counts = repo.dashboard_counts(session)
+    by_level = {level.value: 0 for level in Severity}
+    return DashboardStats(
+        total_alerts=sum(counts["alerts_by_severity"].values()),
+        alerts_by_severity={**by_level, **counts["alerts_by_severity"]},
+        alerts_by_source=counts["alerts_by_source"],
+        total_indicators=sum(counts["indicators_by_type"].values()),
+        indicators_by_type=counts["indicators_by_type"],
+        total_investigations=sum(counts["investigations_by_status"].values()),
+        investigations_by_status=counts["investigations_by_status"],
+        total_findings=sum(counts["findings_by_severity"].values()),
+        findings_by_severity={**by_level, **counts["findings_by_severity"]},
+        recent_alerts=[AlertSummary.of(a) for a in repo.recent_alerts(session, 8)],
+        recent_findings=[
+            RecentFinding(
+                id=uuid.UUID(d.id),
+                rule_id=d.rule_id,
+                title=rule.title,
+                severity=d.severity,
+                confidence=d.confidence,
+                investigation_id=uuid.UUID(d.investigation_id),
+                alert_id=uuid.UUID(d.alert_id),
+                alert_title=alert.title,
+                host=alert.host,
+                evaluated_at=d.evaluated_at
+                if d.evaluated_at.tzinfo
+                else d.evaluated_at.replace(tzinfo=UTC),
+            )
+            for d, rule, alert in repo.recent_findings(session, 10)
+        ],
+    )
 
 
 # --- alerts ------------------------------------------------------------------

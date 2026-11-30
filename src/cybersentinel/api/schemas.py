@@ -320,6 +320,36 @@ class ReportCreate(BaseModel):
     format: Literal["json", "markdown"] = "markdown"
 
 
+class RecentFinding(BaseModel):
+    id: uuid.UUID
+    rule_id: str
+    title: str
+    severity: str
+    confidence: str
+    investigation_id: uuid.UUID
+    alert_id: uuid.UUID
+    alert_title: str
+    host: str | None
+    evaluated_at: datetime
+
+
+class DashboardStats(BaseModel):
+    """Counts and recent activity for the dashboard, all computed from stored
+    data. Severity buckets always include every level (zero if none)."""
+
+    total_alerts: int
+    alerts_by_severity: dict[str, int]
+    alerts_by_source: dict[str, int]
+    total_indicators: int
+    indicators_by_type: dict[str, int]
+    total_investigations: int
+    investigations_by_status: dict[str, int]
+    total_findings: int
+    findings_by_severity: dict[str, int]
+    recent_alerts: list[AlertSummary]
+    recent_findings: list[RecentFinding]
+
+
 class Health(BaseModel):
     status: Literal["ok"] = "ok"
     version: str

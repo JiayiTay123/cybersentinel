@@ -15,6 +15,7 @@ reported individually instead of aborting the whole batch.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
 from datetime import UTC, datetime, timedelta
@@ -59,6 +60,10 @@ class IngestionResult(BaseModel):
     """Outcome of ingesting one file."""
 
     source_file: str
+    # SHA-256 of exactly the bytes that were analysed, so a report can prove
+    # which version of the evidence file it describes.
+    source_sha256: str = ""
+    source_bytes: int = 0
     records_read: int
     alerts: list[Alert]
     errors: list[RecordError]
@@ -127,8 +132,8 @@ def _strict_loads(text: str) -> Any:
 # --- file reading ----------------------------------------------------------
 
 
-def read_text_safely(path: Path, max_bytes: int) -> str:
-    """Read a regular file as UTF-8 text, refusing anything over ``max_bytes``."""
+def read_bytes_safely(path: Path, max_bytes: int) -> bytes:
+    """Read a regular file, refusing anything over ``max_bytes``."""
     try:
         if not path.is_file():
             raise InputFileError("input path is not a regular file")
@@ -141,11 +146,20 @@ def read_text_safely(path: Path, max_bytes: int) -> str:
         raise InputFileError(f"could not read input file ({exc.strerror})") from exc
     if len(data) > max_bytes:
         raise InputFileError(f"input file exceeds the {max_bytes}-byte limit")
+    return data
+
+
+def decode_text(data: bytes) -> str:
     try:
         # utf-8-sig transparently drops the BOM some Windows tools write.
         return data.decode("utf-8-sig")
     except UnicodeDecodeError as exc:
         raise InputFileError("input file is not valid UTF-8") from exc
+
+
+def read_text_safely(path: Path, max_bytes: int) -> str:
+    """Read a regular file as UTF-8 text, refusing anything over ``max_bytes``."""
+    return decode_text(read_bytes_safely(path, max_bytes))
 
 
 def split_records(
@@ -202,7 +216,8 @@ def ingest_file(
     """
     settings = settings or Settings()
     path = Path(path)
-    text = read_text_safely(path, settings.max_input_bytes)
+    data = read_bytes_safely(path, settings.max_input_bytes)
+    text = decode_text(data)
     raw_records, errors = split_records(text, json_lines=path.suffix.lower() in JSON_LINES_SUFFIXES)
 
     reference = now or datetime.now(UTC)
@@ -247,6 +262,8 @@ def ingest_file(
     )
     return IngestionResult(
         source_file=path.name,
+        source_sha256=hashlib.sha256(data).hexdigest(),
+        source_bytes=len(data),
         records_read=records_read,
         alerts=alerts,
         errors=errors,

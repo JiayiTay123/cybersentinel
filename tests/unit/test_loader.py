@@ -206,3 +206,13 @@ def test_example_phishing_file_is_valid() -> None:
     result = ingest_file(EXAMPLES / "phishing_defanged.json", now=NOW)
     assert result.ok
     assert len(result.alerts) == 3
+
+
+def test_result_records_hash_of_analysed_bytes(tmp_path: Path) -> None:
+    import hashlib
+
+    content = json.dumps(alert()).encode()
+    path = write(tmp_path, "a.json", content)
+    result = ingest_file(path, now=NOW)
+    assert result.source_sha256 == hashlib.sha256(content).hexdigest()
+    assert result.source_bytes == len(content)

@@ -30,6 +30,16 @@ All notable changes to this project are documented here. The format follows
   reserved domains to external providers.
 - `cybersentinel enrich` command and `.env` file loading.
 
+- Explainable detection engine: YAML rules (validated, `yaml.safe_load`) with
+  required and corroborating conditions over alert fields and
+  threat-intelligence results; findings cite evidence, rationale, a
+  confidence label with its derivation, missing information, next steps,
+  limitations and ATT&CK technique IDs.
+- Six initial rules (CS-WIN-001 to CS-WIN-005, CS-TI-001), each with embedded
+  test cases, plus regex-backtracking tests for all bundled rules.
+- `cybersentinel detect` (full pipeline) and `cybersentinel rules` commands.
+- `docs/detection-rules.md`: rule format, confidence method, catalogue.
+
 ### Fixed
 - JSON nesting depth is limited explicitly (64 levels) on every Python version.
 

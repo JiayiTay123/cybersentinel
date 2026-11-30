@@ -8,9 +8,9 @@ An open-source security alert investigation platform for IOC extraction, threat
 intelligence enrichment, explainable detection, evidence correlation, MITRE
 ATT&CK mapping and incident reporting.
 
-> **Status: early development (pre-0.1).** Alert ingestion, IOC extraction and
-> threat-intelligence enrichment work today, through the CLI. Everything else
-> is listed under [Roadmap](#roadmap) as planned.
+> **Status: early development (pre-0.1).** Alert ingestion, IOC extraction,
+> threat-intelligence enrichment and explainable detection work today, through
+> the CLI. Everything else is listed under [Roadmap](#roadmap) as planned.
 > This README only describes features as implemented once they are.
 
 ## Overview
@@ -58,7 +58,8 @@ design principles:
 | `cybersentinel iocs` CLI | ✅ Implemented |
 | Threat-intelligence enrichment: offline mock provider, VirusTotal provider, SQLite cache, rate limiting | ✅ Implemented |
 | `cybersentinel enrich` CLI | ✅ Implemented |
-| Explainable detection rules | Planned |
+| Explainable detection rules: YAML rules with evidence, rationale, confidence, missing information and next steps (6 rules) | ✅ Implemented |
+| `cybersentinel detect` and `cybersentinel rules` CLI | ✅ Implemented |
 | Event correlation | Planned |
 | MITRE ATT&CK mapping | Planned |
 | JSON / Markdown reports | Planned |
@@ -129,6 +130,9 @@ cybersentinel ingest exported.json --source splunk              # default source
 cybersentinel iocs examples/alerts/phishing_defanged.json --show-rejected
 cybersentinel enrich examples/alerts/phishing_defanged.json                     # offline mock data
 cybersentinel enrich alerts.json --provider virustotal --cache enrichment-cache.sqlite
+cybersentinel detect examples/alerts/powershell_encoded.json                    # full pipeline
+cybersentinel detect alerts.json --no-enrich --json                             # rules only, JSON
+cybersentinel rules                                                             # list rules
 ```
 
 Exit codes: `0` all records ingested, `1` some records invalid, `2` the file
@@ -196,6 +200,29 @@ ipv4    10.20.30.31
 'flagged' means a provider reported detections; it is evidence to weigh, not proof of compromise. 'unknown' is never evidence of safety.
 ```
 
+Detection (abbreviated). Every finding states its evidence, why it matters,
+how confidence was reached, what is missing and what to do next:
+
+```text
+$ cybersentinel detect examples/alerts/powershell_encoded.json
+[MEDIUM severity | high confidence] CS-WIN-001 PowerShell started with an encoded command
+  Why:        Encoding hides the script from casual review ... It is also used by some
+              legitimate administration and deployment tools, so the behaviour alone is weak evidence ...
+  Evidence:
+    - [required] process_name: powershell.exe
+    - [required] command_line: -EncodedCommand
+    - [corroborating] command_line: -EncodedCommand VwByAGkAdABlAC0ATwB1...
+    - [corroborating] parent_process_name: winword.exe
+    - [corroborating] command_line: -NoProfile
+  Confidence: base low; raised to high by 3 corroborating observation(s): ...
+  Missing:    The decoded script is not part of the alert. Decode the Base64 (UTF-16LE) ...
+  Next step:  Decode the encoded command offline and review what it does.
+  ATT&CK:     T1059.001, T1027
+```
+
+See [docs/detection-rules.md](docs/detection-rules.md) for the rule format and
+catalogue.
+
 ## Screenshots
 
 Screenshots will be added when the dashboard exists. Until then, the CLI output
@@ -224,12 +251,15 @@ documented in `docs/research-methodology.md` and `docs/evaluation.md`.
 - Duplicate detection finds exact duplicates only.
 - Timezone-naive timestamps are assumed to be UTC (and flagged as such).
 - Numeric severities are rejected rather than guessed.
+- Detection uses six hand-written rules over single alerts. It has not yet
+  been evaluated for precision or recall, confidence levels are an ordinal
+  step rule rather than calibrated probabilities, and the reputation
+  thresholds (3 and 10 sources) are judgements, not measured optima.
+- Rules match command-line text, so obfuscation (caret insertion, string
+  concatenation, environment variables) can evade them.
 - Enrichment has one real provider (VirusTotal). Its free tier is slow
   (4 lookups/minute) and limited to non-commercial use. Results reflect the
   provider's data at lookup time; cached results can be up to 24 hours old.
-- Reputation counts are reported, not interpreted. CyberSentinel does not yet
-  decide whether a detection count is significant (that is the detection
-  milestone).
 - IOC extraction covers IPv4, domains and MD5/SHA-1/SHA-256 only (no IPv6,
   URLs as a separate type, e-mail addresses or SHA-512 yet). Hash type is
   inferred from length. Heuristics that avoid false positives (file-extension
@@ -244,12 +274,13 @@ documented in `docs/research-methodology.md` and `docs/evaluation.md`.
 - Alert ingestion, validation, normalisation and CLI
 - IOC extraction, validation, refanging and alert association
 - Threat-intelligence enrichment (mock + VirusTotal), caching, rate limiting
+- Explainable rule-based detection with embedded rule tests
 
 **In progress**
-- Explainable detection rules
+- Event correlation
 
 **Planned**
-- MVP: correlation, ATT&CK mapping, JSON/Markdown reports
+- MVP: ATT&CK mapping, JSON/Markdown reports
 - 0.2: database persistence, investigations, additional providers (e.g. AbuseIPDB), REST API
 - 0.3: dashboard, IOC explorer, investigation timeline, report viewer, Docker
 - 0.4: evaluation dataset, research metrics, robustness testing, evaluation report

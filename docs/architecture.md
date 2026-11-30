@@ -37,7 +37,7 @@ flowchart LR
 | `cli` | Command-line entry point (`cybersentinel ingest ...`) | Implemented |
 | `ioc` | Extract and validate IPv4, domains, MD5/SHA-1/SHA-256; handle defanged values | Implemented |
 | `enrichment` | Provider interface, mock provider, VirusTotal provider, caching, rate limits | Implemented |
-| `detection` | Rule engine producing evidence-backed, explainable findings | Planned |
+| `detection` | YAML rule engine producing evidence-backed, explainable findings | Implemented |
 | `correlation` | Group related alerts by host, user, indicator and time window, with reasons | Planned |
 | `attack` | Data-driven MITRE ATT&CK technique metadata and rule mappings | Planned |
 | `reporting` | Investigation reports separating observed facts from conclusions | Planned |
@@ -187,6 +187,33 @@ pages, and `Retry-After` behaviour (requests are not automatically retried).
 **Terms of use:** VirusTotal's Public API must not be used in commercial
 products or services. CyberSentinel is a non-commercial open-source project;
 anyone deploying it commercially needs a premium licence.
+
+## Detection design (Implemented)
+
+Rules are YAML data validated by Pydantic models. The engine is generic and
+never changes when rules are added. See
+[detection-rules.md](detection-rules.md) for the rule format, the confidence
+method and the rule catalogue.
+
+Key decisions:
+
+- **Required vs corroborating conditions.** Required conditions decide
+  whether a rule triggers. Corroborating conditions only raise confidence,
+  or are reported as missing information when the alert lacks the data.
+  This keeps "did it match?" separate from "how well supported is it?".
+- **Severity, confidence and evidence stay separate.** No combined score is
+  produced. Confidence is an ordinal label (low/medium/high) derived by a
+  documented step rule, not a probability.
+- **Evidence is minimal and attributed.** Regex evidence records only the
+  matched text, capped at 200 characters, because command lines can contain
+  secrets. Threat-intel evidence names the provider and lookup time.
+- **Alerts only see their own enrichment.** In the pipeline, each alert is
+  evaluated against enrichment results for indicators extracted from that
+  alert, never against indicators from other alerts.
+- **Rules carry their own tests**, and every rule must include at least one
+  case that triggers and one that does not.
+- **Results are not yet persisted.** Findings are returned and printed as
+  JSON or text; database storage arrives with the persistence milestone.
 
 ## Data model (Implemented subset)
 

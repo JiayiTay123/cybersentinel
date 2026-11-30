@@ -185,7 +185,8 @@ class RuleTestCase(BaseModel):
 
 
 class DetectionRule(BaseModel):
-    model_config = ConfigDict(extra="forbid", frozen=True)
+    # YAML folded text (">") ends with a newline; strip it from all rule text.
+    model_config = ConfigDict(extra="forbid", frozen=True, str_strip_whitespace=True)
 
     id: str = Field(pattern=RULE_ID_PATTERN)
     title: str = Field(min_length=1)

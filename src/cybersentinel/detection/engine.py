@@ -76,7 +76,7 @@ def _match_field(alert: Alert, cond: FieldCondition) -> tuple[bool | None, str |
     if cond.pattern is None:  # prevented by rule validation; never assume it
         raise ValueError(f"regex condition {cond.description!r} has no pattern")
     match = _compiled(cond.pattern).search(text)
-    return (True, match.group(0)) if match else (False, None)
+    return (True, match.group(0).strip()) if match else (False, None)
 
 
 def _match_threat_intel(

@@ -6,6 +6,8 @@ Usage::
     cybersentinel ingest alerts.jsonl --json > normalised.json
     cybersentinel iocs examples/alerts/phishing_defanged.json --show-rejected
     cybersentinel enrich examples/alerts/phishing_defanged.json --provider mock
+    cybersentinel detect examples/alerts/phishing_defanged.json
+    cybersentinel rules
 
 Exit codes: 0 = every record ingested, 1 = some records were invalid,
 2 = the file (or configuration) could not be used at all.
@@ -18,10 +20,19 @@ import json
 import logging
 import re
 import sys
+import uuid
 from collections.abc import Sequence
+from pathlib import Path
 
 from cybersentinel import __version__
 from cybersentinel.config import ConfigError, Settings, load_env_file
+from cybersentinel.detection import (
+    DetectionEngine,
+    DetectionResult,
+    DetectionRule,
+    RuleLoadError,
+    load_rules,
+)
 from cybersentinel.enrichment import (
     Enricher,
     EnrichmentCache,
@@ -32,7 +43,8 @@ from cybersentinel.enrichment import (
 from cybersentinel.enrichment.virustotal import VirusTotalProvider
 from cybersentinel.ingestion.errors import InputFileError
 from cybersentinel.ingestion.loader import IngestionResult, ingest_file
-from cybersentinel.ioc import ExtractionResult, extract_from_alerts
+from cybersentinel.ingestion.models import Alert, Severity
+from cybersentinel.ioc import ExtractionResult, Indicator, extract_from_alerts
 
 PROVIDER_NAMES = frozenset({"mock", "virustotal"})
 
@@ -79,28 +91,49 @@ def _build_parser() -> argparse.ArgumentParser:
         help="also list text that looked like an indicator but failed validation",
     )
 
+    def add_enrichment_arguments(command: argparse.ArgumentParser) -> None:
+        command.add_argument(
+            "--provider",
+            action="append",
+            choices=sorted(PROVIDER_NAMES),
+            help="threat-intel provider; repeat for several (default: mock, offline and synthetic)",
+        )
+        command.add_argument(
+            "--cache",
+            metavar="FILE",
+            help="SQLite file for caching results between runs (default: in-memory only)",
+        )
+        command.add_argument(
+            "--max-lookups",
+            type=int,
+            default=20,
+            metavar="N",
+            help="maximum provider requests this run, protecting API quotas (default: 20)",
+        )
+
+    def add_rules_argument(command: argparse.ArgumentParser) -> None:
+        command.add_argument(
+            "--rules", metavar="DIR", help="load rules from DIR instead of the bundled set"
+        )
+
     enrich = commands.add_parser(
         "enrich", help="extract indicators and look them up in threat intelligence"
     )
     add_input_arguments(enrich)
-    enrich.add_argument(
-        "--provider",
-        action="append",
-        choices=sorted(PROVIDER_NAMES),
-        help="provider to use; repeat for several (default: mock, which is offline and synthetic)",
+    add_enrichment_arguments(enrich)
+
+    detect = commands.add_parser(
+        "detect", help="run the full pipeline and report explainable detection findings"
     )
-    enrich.add_argument(
-        "--cache",
-        metavar="FILE",
-        help="SQLite file for caching results between runs (default: in-memory only)",
+    add_input_arguments(detect)
+    add_enrichment_arguments(detect)
+    add_rules_argument(detect)
+    detect.add_argument(
+        "--no-enrich", action="store_true", help="skip threat-intelligence enrichment"
     )
-    enrich.add_argument(
-        "--max-lookups",
-        type=int,
-        default=20,
-        metavar="N",
-        help="maximum provider requests this run, protecting API quotas (default: 20)",
-    )
+
+    rules = commands.add_parser("rules", help="list the detection rules that would be used")
+    add_rules_argument(rules)
     return parser
 
 
@@ -212,30 +245,135 @@ def _print_enrichment(
     )
 
 
-def _run_enrich(args: argparse.Namespace, ingestion: IngestionResult) -> int | None:
-    """Run the enrich command. Returns an exit code on configuration failure."""
+class _UsageError(Exception):
+    """A command-line or configuration problem; the message is shown to the user."""
+
+
+def _enrich_indicators(
+    args: argparse.Namespace, extraction: ExtractionResult
+) -> tuple[list[EnrichmentResult], Enricher]:
     if args.max_lookups < 0:
-        print("error: --max-lookups must be zero or more", file=sys.stderr)
-        return EXIT_UNUSABLE_INPUT
+        raise _UsageError("error: --max-lookups must be zero or more")
     try:
         providers = _build_providers(args.provider or ["mock"])
     except (ConfigError, ValueError) as exc:
-        print(f"configuration error: {exc}", file=sys.stderr)
-        return EXIT_UNUSABLE_INPUT
+        raise _UsageError(f"configuration error: {exc}") from exc
 
     cache = EnrichmentCache(args.cache) if args.cache else EnrichmentCache()
     try:
-        extraction = extract_from_alerts(ingestion.alerts)
         enricher = Enricher(providers, cache, max_lookups=args.max_lookups)
         results = enricher.enrich_many(item.indicator for item in extraction.indicators)
     finally:
         cache.close()
+    return results, enricher
 
+
+def _run_enrich(args: argparse.Namespace, ingestion: IngestionResult) -> None:
+    extraction = extract_from_alerts(ingestion.alerts)
+    results, enricher = _enrich_indicators(args, extraction)
     if args.json:
         print(json.dumps([r.model_dump(mode="json") for r in results], indent=2))
     else:
         _print_enrichment(ingestion, extraction, results, enricher)
-    return None
+
+
+_SEVERITY_ORDER = {severity: index for index, severity in enumerate(Severity)}
+
+
+def _load_rule_set(args: argparse.Namespace) -> list[DetectionRule]:
+    try:
+        return load_rules(Path(args.rules)) if args.rules else load_rules()
+    except (RuleLoadError, OSError) as exc:
+        raise _UsageError(f"rule error: {exc}") from exc
+
+
+def _alert_enrichment(
+    alerts: Sequence[Alert], extraction: ExtractionResult, results: Sequence[EnrichmentResult]
+) -> dict[uuid.UUID, list[EnrichmentResult]]:
+    """Give each alert only the enrichment results for its own indicators."""
+    by_indicator: dict[Indicator, list[EnrichmentResult]] = {}
+    for result in results:
+        by_indicator.setdefault(result.indicator, []).append(result)
+    per_alert: dict[uuid.UUID, list[EnrichmentResult]] = {a.alert_id: [] for a in alerts}
+    for obs in extraction.observations:
+        per_alert[obs.alert_id].extend(by_indicator.get(obs.indicator, []))
+    return per_alert
+
+
+def _print_finding(finding: DetectionResult, alert: Alert) -> None:
+    print(
+        f"\n[{finding.severity.value.upper()} severity | {finding.confidence.value} confidence] "
+        f"{finding.rule_id} {finding.title}"
+    )
+    context = [f"host={alert.host}"] if alert.host else []
+    if alert.user:
+        context.append(f"user={alert.user}")
+    print(
+        safe(
+            f"  Alert:      {alert.timestamp:%Y-%m-%dT%H:%M:%SZ} {alert.title} " + " ".join(context)
+        )
+    )
+    print(f"  Alert ID:   {alert.alert_id}")
+    print(f"  Why:        {finding.reason}")
+    print("  Evidence:")
+    for ev in finding.evidence:
+        print(safe(f"    - [{ev.role}] {ev.field}: {ev.observed}"))
+        print(f"        {ev.condition} ({ev.reference})")
+    print(f"  Confidence: {finding.confidence_reason}")
+    for gap in finding.missing_information:
+        print(f"  Missing:    {gap}")
+    for step in finding.recommendations:
+        print(f"  Next step:  {step}")
+    if finding.attack_techniques:
+        print(f"  ATT&CK:     {', '.join(finding.attack_techniques)}")
+
+
+def _run_detect(args: argparse.Namespace, ingestion: IngestionResult) -> None:
+    rules = _load_rule_set(args)
+    extraction = extract_from_alerts(ingestion.alerts)
+    results: list[EnrichmentResult] = []
+    if not args.no_enrich:
+        results, _ = _enrich_indicators(args, extraction)
+    per_alert = _alert_enrichment(ingestion.alerts, extraction, results)
+
+    engine = DetectionEngine(rules)
+    alerts = {a.alert_id: a for a in ingestion.alerts}
+    findings = [f for a in ingestion.alerts for f in engine.evaluate(a, per_alert[a.alert_id])]
+    findings.sort(key=lambda f: (-_SEVERITY_ORDER[f.severity], -f.confidence.rank, f.rule_id))
+    providers = sorted({r.provider for r in results})
+
+    if args.json:
+        payload = {
+            "alerts_evaluated": len(ingestion.alerts),
+            "rules": [r.id for r in rules],
+            "enrichment_providers": providers,
+            "findings": [f.model_dump(mode="json") for f in findings],
+        }
+        print(json.dumps(payload, indent=2))
+        return
+
+    print(
+        f"File: {safe(ingestion.source_file)}  alerts: {len(ingestion.alerts)}  "
+        f"rules: {len(rules)}  findings: {len(findings)}  "
+        f"enrichment: {', '.join(providers) or 'none'}"
+    )
+    if "mock" in providers:
+        print("NOTE: 'mock' enrichment is SYNTHETIC data, not real intelligence.")
+    if not findings:
+        print("\nNo rules triggered. This does not mean the activity is benign; it means")
+        print("none of the loaded rules matched the available evidence.")
+    for finding in findings:
+        _print_finding(finding, alerts[finding.alert_id])
+    print(
+        "\nSeverity = impact if malicious; confidence = how strongly this alert supports "
+        "the rule.\nNeither is a probability of compromise."
+    )
+
+
+def _run_rules(args: argparse.Namespace) -> None:
+    for rule in _load_rule_set(args):
+        attack = ", ".join(rule.attack) or "-"
+        print(f"{rule.id:<11} {rule.severity.value:<9} {rule.title}  [ATT&CK: {attack}]")
 
 
 def main(argv: Sequence[str] | None = None, *, env_file: str | None = ".env") -> int:
@@ -258,11 +396,22 @@ def main(argv: Sequence[str] | None = None, *, env_file: str | None = ".env") ->
     )
 
     try:
+        if args.command == "rules":
+            _run_rules(args)
+            return EXIT_OK
         ingestion = ingest_file(args.path, settings=settings, default_source=args.source)
+        _dispatch(args, ingestion)
     except InputFileError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return EXIT_UNUSABLE_INPUT
+    except _UsageError as exc:
+        print(str(exc), file=sys.stderr)
+        return EXIT_UNUSABLE_INPUT
 
+    return EXIT_OK if ingestion.ok else EXIT_INVALID_RECORDS
+
+
+def _dispatch(args: argparse.Namespace, ingestion: IngestionResult) -> None:
     if args.command == "ingest":
         if args.json:
             print(ingestion.model_dump_json(indent=2))
@@ -275,11 +424,9 @@ def main(argv: Sequence[str] | None = None, *, env_file: str | None = ".env") ->
         else:
             _print_ioc_summary(ingestion, extraction, show_rejected=args.show_rejected)
     elif args.command == "enrich":
-        failure = _run_enrich(args, ingestion)
-        if failure is not None:
-            return failure
-
-    return EXIT_OK if ingestion.ok else EXIT_INVALID_RECORDS
+        _run_enrich(args, ingestion)
+    elif args.command == "detect":
+        _run_detect(args, ingestion)
 
 
 if __name__ == "__main__":  # pragma: no cover

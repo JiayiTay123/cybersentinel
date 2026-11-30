@@ -1,0 +1,60 @@
+{
+  "_comment": "SYNTHETIC threat-intelligence records for the offline mock provider. None of these values reflect real reputation data. Hashes are the public EICAR anti-virus test file; IPs and domains are reserved documentation/test values.",
+  "records": [
+    {
+      "type": "domain",
+      "value": "login.pay-portal.example",
+      "detections": 7,
+      "suspicious": 1,
+      "total_sources": 90,
+      "categories": ["phishing"],
+      "tags": ["credential-harvesting"],
+      "last_analysis": "2026-11-27T22:10:00Z"
+    },
+    {
+      "type": "domain",
+      "value": "pay-portal.example",
+      "detections": 0,
+      "suspicious": 2,
+      "total_sources": 90,
+      "categories": ["newly registered"],
+      "last_analysis": "2026-11-27T22:10:00Z"
+    },
+    {
+      "type": "ipv4",
+      "value": "198.51.100.77",
+      "detections": 3,
+      "suspicious": 0,
+      "total_sources": 90,
+      "categories": ["hosting"],
+      "last_analysis": "2026-11-26T09:00:00Z"
+    },
+    {
+      "type": "ipv4",
+      "value": "203.0.113.50",
+      "detections": 0,
+      "suspicious": 0,
+      "total_sources": 90,
+      "categories": ["content delivery"],
+      "last_analysis": "2026-11-20T09:00:00Z"
+    },
+    {
+      "type": "md5",
+      "value": "44d88612fea8a8f36de82e1278abb02f",
+      "detections": 60,
+      "suspicious": 0,
+      "total_sources": 72,
+      "tags": ["eicar", "test-file"],
+      "last_analysis": "2026-11-25T12:00:00Z"
+    },
+    {
+      "type": "sha256",
+      "value": "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f",
+      "detections": 60,
+      "suspicious": 0,
+      "total_sources": 72,
+      "tags": ["eicar", "test-file"],
+      "last_analysis": "2026-11-25T12:00:00Z"
+    }
+  ]
+}

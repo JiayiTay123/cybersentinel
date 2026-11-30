@@ -40,6 +40,13 @@ All notable changes to this project are documented here. The format follows
 - `cybersentinel detect` (full pipeline) and `cybersentinel rules` commands.
 - `docs/detection-rules.md`: rule format, confidence method, catalogue.
 
+- Event correlation: links between alerts within a configurable window with
+  recorded reasons (duplicate, shared indicator, process lineage, shared
+  host, shared user), confirmed vs potential strength, union-find grouping
+  with timelines and summaries, unrelated alerts, noise ignore lists and
+  timezone caveats.
+- `cybersentinel correlate` command for one or more alert files.
+
 ### Fixed
 - JSON nesting depth is limited explicitly (64 levels) on every Python version.
 

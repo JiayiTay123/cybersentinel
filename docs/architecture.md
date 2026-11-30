@@ -38,7 +38,7 @@ flowchart LR
 | `ioc` | Extract and validate IPv4, domains, MD5/SHA-1/SHA-256; handle defanged values | Implemented |
 | `enrichment` | Provider interface, mock provider, VirusTotal provider, caching, rate limits | Implemented |
 | `detection` | YAML rule engine producing evidence-backed, explainable findings | Implemented |
-| `correlation` | Group related alerts by host, user, indicator and time window, with reasons | Planned |
+| `correlation` | Link and group related alerts by host, user, indicator, process lineage and time window, with reasons | Implemented |
 | `attack` | Data-driven MITRE ATT&CK technique metadata and rule mappings | Planned |
 | `reporting` | Investigation reports separating observed facts from conclusions | Planned |
 | `storage` | SQLAlchemy models and persistence | Planned |
@@ -214,6 +214,50 @@ Key decisions:
   case that triggers and one that does not.
 - **Results are not yet persisted.** Findings are returned and printed as
   JSON or text; database storage arrives with the persistence milestone.
+
+## Correlation design (Implemented)
+
+```mermaid
+flowchart LR
+    A[alerts sorted by time] --> P{pair within window?}
+    P -->|no| X[stop scanning: later alerts are further away]
+    P -->|yes| R[collect reasons]
+    R -->|none| U[no link]
+    R -->|any specific shared fact| C[confirmed link]
+    R -->|context only| W[potential link]
+    C & W --> G[union-find groups]
+    G --> T[timeline + summary]
+```
+
+| Reason | Strength | Why |
+|---|---|---|
+| `duplicate`: same SHA-256 fingerprint of the original event | confirmed | Same event reported twice (e.g. exported by two tools) |
+| `shared_indicator`: file hash, domain or external IP | confirmed | A specific artefact appears in both alerts |
+| `process_lineage`: earlier alert's process is the later alert's parent, same host | confirmed | Direct execution chain (by name only; PIDs are not available) |
+| `shared_indicator`: internal (private) IP | potential | DHCP reassignment and NAT make internal addresses weak identifiers |
+| `shared_host` | potential | Busy hosts generate many unrelated alerts |
+| `shared_user` | potential | Users act on many systems; `CORP\alice` and `alice@corp` are compared as `alice` |
+
+Key decisions:
+
+- **Time proximity alone never links alerts.** It is a precondition (the
+  pair must fall within the window), not a reason.
+- **"Confirmed" qualifies the relationship, not the conclusion.** Two
+  alerts sharing a hash are certainly related; whether that is one incident,
+  or malicious at all, is still the analyst's call. Groups are labelled
+  *confirmed* only if confirmed links alone connect every member.
+- **Noise controls.** Service accounts (`SYSTEM`, `LOCAL SERVICE`, ...),
+  placeholder host names and user-listed indicators (e.g. a corporate update
+  domain) are ignored, so they cannot pull unrelated alerts together.
+- **Caveats travel with links.** If either alert's timezone was assumed
+  during ingestion, the link says the time gap may be wrong.
+- **Chaining is a known effect.** Groups are connected components, so A-B and
+  B-C put A and C together even if A and C are further apart than the window
+  or share nothing. `--confirmed-only` restricts grouping to strong links.
+- **Reproducibility.** The settings used (window, ignore lists, grouping
+  mode) are returned with every result.
+- **Cost.** Alerts are sorted and each is compared only with later alerts
+  inside the window, so the work grows with alerts x alerts-per-window.
 
 ## Data model (Implemented subset)
 

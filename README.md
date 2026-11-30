@@ -9,8 +9,8 @@ intelligence enrichment, explainable detection, evidence correlation, MITRE
 ATT&CK mapping and incident reporting.
 
 > **Status: early development (pre-0.1).** Alert ingestion, IOC extraction,
-> threat-intelligence enrichment and explainable detection work today, through
-> the CLI. Everything else is listed under [Roadmap](#roadmap) as planned.
+> threat-intelligence enrichment, explainable detection and event correlation
+> work today, through the CLI. Everything else is listed under [Roadmap](#roadmap) as planned.
 > This README only describes features as implemented once they are.
 
 ## Overview
@@ -60,7 +60,8 @@ design principles:
 | `cybersentinel enrich` CLI | ✅ Implemented |
 | Explainable detection rules: YAML rules with evidence, rationale, confidence, missing information and next steps (6 rules) | ✅ Implemented |
 | `cybersentinel detect` and `cybersentinel rules` CLI | ✅ Implemented |
-| Event correlation | Planned |
+| Event correlation: confirmed/potential links with reasons, time window, grouping, timelines | ✅ Implemented |
+| `cybersentinel correlate` CLI (multiple files) | ✅ Implemented |
 | MITRE ATT&CK mapping | Planned |
 | JSON / Markdown reports | Planned |
 | REST API, database, dashboard | Planned |
@@ -133,6 +134,7 @@ cybersentinel enrich alerts.json --provider virustotal --cache enrichment-cache.
 cybersentinel detect examples/alerts/powershell_encoded.json                    # full pipeline
 cybersentinel detect alerts.json --no-enrich --json                             # rules only, JSON
 cybersentinel rules                                                             # list rules
+cybersentinel correlate export1.json export2.jsonl --window 30                 # related alerts
 ```
 
 Exit codes: `0` all records ingested, `1` some records invalid, `2` the file
@@ -223,6 +225,30 @@ $ cybersentinel detect examples/alerts/powershell_encoded.json
 See [docs/detection-rules.md](docs/detection-rules.md) for the rule format and
 catalogue.
 
+Correlation of the phishing example. Every link states why the alerts are
+related, and how strongly:
+
+```text
+$ cybersentinel correlate examples/alerts/phishing_defanged.json
+Group 1 [POTENTIAL] 3 alerts over 14m 51s involving host(s) ws-031 and user(s) carol; shared indicators: domain:login.pay-portal.example
+  Timeline:
+    2026-11-28T08:40:12Z  [9b15df59] email-gateway  Suspicious link in inbound email  user=CORP\carol
+    2026-11-28T08:52:47Z  [5951367b] proxy          User visited newly observed domain  host=ws-031.corp.example user=CORP\carol
+    2026-11-28T08:55:03Z  [bd0933a9] edr            Downloaded file executed from user profile  host=ws-031.corp.example user=CORP\carol
+  Why these alerts are linked:
+    [9b15df59] -> [5951367b] (+12m 35s) confirmed
+      - shared_indicator: both contain domain login.pay-portal.example
+      - shared_user: both involve user carol
+    [5951367b] -> [bd0933a9] (+2m 16s) potential
+      - shared_host: both on host ws-031
+      - shared_user: both involve user carol
+    ...
+```
+
+The group is *potential*, not confirmed: nothing specific ties the executed
+file to the phishing domain. The alerts only share a host and user a few
+minutes apart. That is a lead for the analyst, stated as such.
+
 ## Screenshots
 
 Screenshots will be added when the dashboard exists. Until then, the CLI output
@@ -255,6 +281,10 @@ documented in `docs/research-methodology.md` and `docs/evaluation.md`.
   been evaluated for precision or recall, confidence levels are an ordinal
   step rule rather than calibrated probabilities, and the reputation
   thresholds (3 and 10 sources) are judgements, not measured optima.
+- Correlation compares alerts pairwise within one time window; process
+  lineage uses names only (no process IDs), same-named accounts in different
+  domains are treated as one user, and grouping can chain alerts that are
+  only indirectly related.
 - Rules match command-line text, so obfuscation (caret insertion, string
   concatenation, environment variables) can evade them.
 - Enrichment has one real provider (VirusTotal). Its free tier is slow
@@ -275,12 +305,13 @@ documented in `docs/research-methodology.md` and `docs/evaluation.md`.
 - IOC extraction, validation, refanging and alert association
 - Threat-intelligence enrichment (mock + VirusTotal), caching, rate limiting
 - Explainable rule-based detection with embedded rule tests
+- Explainable event correlation with timelines
 
 **In progress**
-- Event correlation
+- MITRE ATT&CK mapping
 
 **Planned**
-- MVP: ATT&CK mapping, JSON/Markdown reports
+- MVP: JSON/Markdown investigation reports
 - 0.2: database persistence, investigations, additional providers (e.g. AbuseIPDB), REST API
 - 0.3: dashboard, IOC explorer, investigation timeline, report viewer, Docker
 - 0.4: evaluation dataset, research metrics, robustness testing, evaluation report

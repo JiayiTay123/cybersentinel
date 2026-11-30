@@ -1,14 +1,16 @@
 """Environment-based configuration.
 
-Settings are read from environment variables (optionally loaded from a local
-``.env`` by the user's shell or container runtime). Secrets such as API keys
-are never given defaults and are never written to logs.
+Settings are read from environment variables. The CLI can also load a local
+``.env`` file (see ``load_env_file``). Secrets such as API keys are never given
+defaults and are never written to logs.
 """
 
 from __future__ import annotations
 
 import os
+import re
 from dataclasses import dataclass
+from pathlib import Path
 
 _PREFIX = "CYBERSENTINEL_"
 _DEFAULT_LOG_LEVEL = "INFO"
@@ -18,6 +20,36 @@ _DEFAULT_FUTURE_TOLERANCE_SECONDS = 300
 
 class ConfigError(ValueError):
     """Raised when an environment variable holds an unusable value."""
+
+
+_ENV_LINE = re.compile(r"^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*$")
+
+
+def load_env_file(path: str | Path = ".env") -> list[str]:
+    """Load ``KEY=VALUE`` lines from ``path`` into ``os.environ``.
+
+    Variables that are already set are never overridden, so the real
+    environment always wins. Blank lines and ``#`` comments are ignored, and
+    matching surrounding quotes are removed. Returns the names (never the
+    values) of variables that were set. A missing file is not an error.
+    """
+    path = Path(path)
+    if not path.is_file():
+        return []
+    loaded: list[str] = []
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        match = _ENV_LINE.match(line)
+        if not match:
+            continue
+        name, value = match.groups()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "'\"":
+            value = value[1:-1]
+        if name not in os.environ:
+            os.environ[name] = value
+            loaded.append(name)
+    return loaded
 
 
 def _int_env(name: str, default: int, *, minimum: int = 0) -> int:

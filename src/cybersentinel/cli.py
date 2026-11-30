@@ -5,6 +5,7 @@ Usage::
     cybersentinel ingest examples/alerts/powershell_encoded.json
     cybersentinel ingest alerts.jsonl --json > normalised.json
     cybersentinel iocs examples/alerts/phishing_defanged.json --show-rejected
+    cybersentinel enrich examples/alerts/phishing_defanged.json --provider mock
 
 Exit codes: 0 = every record ingested, 1 = some records were invalid,
 2 = the file (or configuration) could not be used at all.
@@ -13,16 +14,27 @@ Exit codes: 0 = every record ingested, 1 = some records were invalid,
 from __future__ import annotations
 
 import argparse
+import json
 import logging
 import re
 import sys
 from collections.abc import Sequence
 
 from cybersentinel import __version__
-from cybersentinel.config import ConfigError, Settings
+from cybersentinel.config import ConfigError, Settings, load_env_file
+from cybersentinel.enrichment import (
+    Enricher,
+    EnrichmentCache,
+    EnrichmentResult,
+    MockProvider,
+    ThreatIntelProvider,
+)
+from cybersentinel.enrichment.virustotal import VirusTotalProvider
 from cybersentinel.ingestion.errors import InputFileError
 from cybersentinel.ingestion.loader import IngestionResult, ingest_file
 from cybersentinel.ioc import ExtractionResult, extract_from_alerts
+
+PROVIDER_NAMES = frozenset({"mock", "virustotal"})
 
 EXIT_OK = 0
 EXIT_INVALID_RECORDS = 1
@@ -65,6 +77,29 @@ def _build_parser() -> argparse.ArgumentParser:
         "--show-rejected",
         action="store_true",
         help="also list text that looked like an indicator but failed validation",
+    )
+
+    enrich = commands.add_parser(
+        "enrich", help="extract indicators and look them up in threat intelligence"
+    )
+    add_input_arguments(enrich)
+    enrich.add_argument(
+        "--provider",
+        action="append",
+        choices=sorted(PROVIDER_NAMES),
+        help="provider to use; repeat for several (default: mock, which is offline and synthetic)",
+    )
+    enrich.add_argument(
+        "--cache",
+        metavar="FILE",
+        help="SQLite file for caching results between runs (default: in-memory only)",
+    )
+    enrich.add_argument(
+        "--max-lookups",
+        type=int,
+        default=20,
+        metavar="N",
+        help="maximum provider requests this run, protecting API quotas (default: 20)",
     )
     return parser
 
@@ -136,8 +171,79 @@ def _print_ioc_summary(
         print("\nSome records were invalid; run 'cybersentinel ingest' for details.")
 
 
-def main(argv: Sequence[str] | None = None) -> int:
+def _build_providers(names: Sequence[str]) -> list[ThreatIntelProvider]:
+    providers: list[ThreatIntelProvider] = []
+    for name in dict.fromkeys(names):  # de-duplicate, keep order
+        if name == "mock":
+            providers.append(MockProvider.from_file())
+        elif name == "virustotal":
+            providers.append(VirusTotalProvider.from_env())
+    return providers
+
+
+def _print_enrichment(
+    ingestion: IngestionResult,
+    extraction: ExtractionResult,
+    results: list[EnrichmentResult],
+    enricher: Enricher,
+) -> None:
+    print(
+        f"File: {safe(ingestion.source_file)}  alerts: {len(ingestion.alerts)}  "
+        f"indicators: {len(extraction.indicators)}  provider requests: {enricher.lookups_made}"
+    )
+    if any(r.provider == "mock" for r in results):
+        print("NOTE: 'mock' results come from bundled SYNTHETIC data, not real intelligence.")
+    by_indicator: dict[tuple[str, str], list[EnrichmentResult]] = {}
+    for result in results:
+        key = (result.indicator.type.value, result.indicator.value)
+        by_indicator.setdefault(key, []).append(result)
+
+    for (kind, value), entries in by_indicator.items():
+        print(f"\n{kind:<7} {safe(value)}")
+        for r in entries:
+            cached = " (cached)" if r.from_cache else ""
+            print(
+                f"  {r.provider:<11} {r.status.value:<13} {r.assessment.value:<12} "
+                f"{safe(r.summary)}{cached}"
+            )
+    print(
+        "\n'flagged' means a provider reported detections; it is evidence to weigh, "
+        "not proof of compromise. 'unknown' is never evidence of safety."
+    )
+
+
+def _run_enrich(args: argparse.Namespace, ingestion: IngestionResult) -> int | None:
+    """Run the enrich command. Returns an exit code on configuration failure."""
+    if args.max_lookups < 0:
+        print("error: --max-lookups must be zero or more", file=sys.stderr)
+        return EXIT_UNUSABLE_INPUT
+    try:
+        providers = _build_providers(args.provider or ["mock"])
+    except (ConfigError, ValueError) as exc:
+        print(f"configuration error: {exc}", file=sys.stderr)
+        return EXIT_UNUSABLE_INPUT
+
+    cache = EnrichmentCache(args.cache) if args.cache else EnrichmentCache()
+    try:
+        extraction = extract_from_alerts(ingestion.alerts)
+        enricher = Enricher(providers, cache, max_lookups=args.max_lookups)
+        results = enricher.enrich_many(item.indicator for item in extraction.indicators)
+    finally:
+        cache.close()
+
+    if args.json:
+        print(json.dumps([r.model_dump(mode="json") for r in results], indent=2))
+    else:
+        _print_enrichment(ingestion, extraction, results, enricher)
+    return None
+
+
+def main(argv: Sequence[str] | None = None, *, env_file: str | None = ".env") -> int:
+    """Entry point. ``env_file`` is loaded first (without overriding variables
+    that are already set); pass ``None`` to skip it."""
     args = _build_parser().parse_args(argv)
+    if env_file:
+        load_env_file(env_file)
 
     try:
         settings = Settings.from_env()
@@ -168,6 +274,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             print(extraction.model_dump_json(indent=2))
         else:
             _print_ioc_summary(ingestion, extraction, show_rejected=args.show_rejected)
+    elif args.command == "enrich":
+        failure = _run_enrich(args, ingestion)
+        if failure is not None:
+            return failure
 
     return EXIT_OK if ingestion.ok else EXIT_INVALID_RECORDS
 

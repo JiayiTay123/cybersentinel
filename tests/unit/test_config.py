@@ -1,6 +1,9 @@
+import os
+from pathlib import Path
+
 import pytest
 
-from cybersentinel.config import ConfigError, Settings
+from cybersentinel.config import ConfigError, Settings, load_env_file
 
 
 def test_defaults_when_env_is_empty(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -33,3 +36,32 @@ def test_rejects_bad_values(monkeypatch: pytest.MonkeyPatch, name: str, value: s
     monkeypatch.setenv(f"CYBERSENTINEL_{name}", value)
     with pytest.raises(ConfigError):
         Settings.from_env()
+
+
+def test_load_env_file(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    for name in ("CS_TEST_A", "CS_TEST_B", "CS_TEST_C"):
+        # setenv-then-delenv makes monkeypatch remove the variable afterwards.
+        monkeypatch.setenv(name, "placeholder")
+        monkeypatch.delenv(name)
+    monkeypatch.setenv("CS_TEST_KEEP", "from-environment")
+    env = tmp_path / ".env"
+    env.write_text(
+        "# comment\n"
+        "\n"
+        "CS_TEST_A=plain\n"
+        'export CS_TEST_B="quoted value"\n'
+        "CS_TEST_C = 'single'\n"
+        "CS_TEST_KEEP=from-file\n"
+        "not a valid line\n",
+        encoding="utf-8",
+    )
+    loaded = load_env_file(env)
+    assert loaded == ["CS_TEST_A", "CS_TEST_B", "CS_TEST_C"]
+    assert os.environ["CS_TEST_A"] == "plain"
+    assert os.environ["CS_TEST_B"] == "quoted value"
+    assert os.environ["CS_TEST_C"] == "single"
+    assert os.environ["CS_TEST_KEEP"] == "from-environment"  # real env wins
+
+
+def test_missing_env_file_is_ignored(tmp_path: Path) -> None:
+    assert load_env_file(tmp_path / "absent.env") == []

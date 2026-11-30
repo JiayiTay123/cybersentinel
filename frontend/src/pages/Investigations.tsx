@@ -294,7 +294,7 @@ function Analysis({ investigation, analysis }: { investigation: InvestigationDet
                     </SafeExternalLink>
                   </td>
                   <td>{m.tactics.map((t) => t.name).join(', ')}</td>
-                  <td>
+                  <td className="nowrap">
                     <code>{m.rule_id}</code>
                   </td>
                   <td>

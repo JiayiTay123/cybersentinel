@@ -101,6 +101,7 @@ def test_investigation_workflow(session: Session) -> None:
 
     report = service.generate_report(session, investigation.id, "markdown")
     assert report.content.startswith("# Investigation report:")
+    assert "No evidence files: the alerts were submitted individually" in report.content
     assert report.sha256 == hashlib.sha256(report.content.encode()).hexdigest()
     assert service.get_report(session, report.id).investigation_id == investigation.id
 

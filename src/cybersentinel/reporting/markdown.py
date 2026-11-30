@@ -116,22 +116,28 @@ def render_markdown(report: InvestigationReport) -> str:
     add("")
     add("### 2.1 Evidence files")
     add("")
-    out.extend(
-        _table(
-            ["File", "SHA-256", "Records", "Alerts", "Invalid", "Duplicates"],
-            (
-                [
-                    code(i.file, table=True),
-                    f"`{i.sha256}`",
-                    str(i.records_read),
-                    str(i.alerts_ingested),
-                    str(i.invalid_records),
-                    str(i.duplicates_skipped),
-                ]
-                for i in facts.inputs
-            ),
+    if facts.inputs:
+        out.extend(
+            _table(
+                ["File", "SHA-256", "Records", "Alerts", "Invalid", "Duplicates"],
+                (
+                    [
+                        code(i.file, table=True),
+                        f"`{i.sha256}`",
+                        str(i.records_read),
+                        str(i.alerts_ingested),
+                        str(i.invalid_records),
+                        str(i.duplicates_skipped),
+                    ]
+                    for i in facts.inputs
+                ),
+            )
         )
-    )
+    else:
+        add(
+            "No evidence files: the alerts were submitted individually (e.g. through the "
+            "REST API). Each alert's original-event fingerprint is listed in section 7."
+        )
     add("")
     if facts.invalid_records:
         add("Invalid records (excluded from analysis):")

@@ -9,13 +9,15 @@ from __future__ import annotations
 
 import os
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 _PREFIX = "CYBERSENTINEL_"
 _DEFAULT_LOG_LEVEL = "INFO"
 _DEFAULT_MAX_INPUT_BYTES = 10 * 1024 * 1024
 _DEFAULT_FUTURE_TOLERANCE_SECONDS = 300
+_DEFAULT_DATABASE_URL = "sqlite:///cybersentinel.db"
+_DEFAULT_CORS_ORIGINS = ("http://localhost:5173", "http://127.0.0.1:5173")  # Vite dev server
 
 
 class ConfigError(ValueError):
@@ -72,6 +74,12 @@ class Settings:
     log_level: str = _DEFAULT_LOG_LEVEL
     max_input_bytes: int = _DEFAULT_MAX_INPUT_BYTES
     future_tolerance_seconds: int = _DEFAULT_FUTURE_TOLERANCE_SECONDS
+    database_url: str = _DEFAULT_DATABASE_URL
+    cors_origins: tuple[str, ...] = _DEFAULT_CORS_ORIGINS
+    enrichment_providers: tuple[str, ...] = ("mock",)
+    # Optional shared secret for the REST API (X-API-Key header). Excluded
+    # from repr so it never appears in logs or tracebacks.
+    api_key: str | None = field(default=None, repr=False)
 
     @classmethod
     def from_env(cls) -> Settings:
@@ -84,4 +92,26 @@ class Settings:
             future_tolerance_seconds=_int_env(
                 "FUTURE_TOLERANCE_SECONDS", _DEFAULT_FUTURE_TOLERANCE_SECONDS
             ),
+            database_url=os.environ.get(_PREFIX + "DATABASE_URL", "").strip()
+            or _DEFAULT_DATABASE_URL,
+            cors_origins=_list_env("CORS_ORIGINS", _DEFAULT_CORS_ORIGINS),
+            enrichment_providers=_list_env("ENRICHMENT_PROVIDERS", ("mock",)),
+            api_key=_api_key(),
         )
+
+
+def _list_env(name: str, default: tuple[str, ...]) -> tuple[str, ...]:
+    raw = os.environ.get(_PREFIX + name)
+    if raw is None or raw.strip() == "":
+        return default
+    values = tuple(v.strip() for v in raw.split(",") if v.strip())
+    if "*" in values:
+        raise ConfigError(f"{_PREFIX}{name} must list explicit values; '*' is not allowed")
+    return values
+
+
+def _api_key() -> str | None:
+    key = os.environ.get(_PREFIX + "API_KEY", "").strip()
+    if key and len(key) < 16:
+        raise ConfigError(f"{_PREFIX}API_KEY must be at least 16 characters")
+    return key or None

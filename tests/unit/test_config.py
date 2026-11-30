@@ -7,7 +7,15 @@ from cybersentinel.config import ConfigError, Settings, load_env_file
 
 
 def test_defaults_when_env_is_empty(monkeypatch: pytest.MonkeyPatch) -> None:
-    for name in ("LOG_LEVEL", "MAX_INPUT_BYTES", "FUTURE_TOLERANCE_SECONDS"):
+    for name in (
+        "LOG_LEVEL",
+        "MAX_INPUT_BYTES",
+        "FUTURE_TOLERANCE_SECONDS",
+        "DATABASE_URL",
+        "CORS_ORIGINS",
+        "ENRICHMENT_PROVIDERS",
+        "API_KEY",
+    ):
         monkeypatch.delenv(f"CYBERSENTINEL_{name}", raising=False)
     settings = Settings.from_env()
     assert settings == Settings()
@@ -65,3 +73,25 @@ def test_load_env_file(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
 
 def test_missing_env_file_is_ignored(tmp_path: Path) -> None:
     assert load_env_file(tmp_path / "absent.env") == []
+
+
+def test_api_and_database_settings(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("CYBERSENTINEL_DATABASE_URL", "sqlite:///test.db")
+    monkeypatch.setenv("CYBERSENTINEL_CORS_ORIGINS", "http://a.test, http://b.test")
+    monkeypatch.setenv("CYBERSENTINEL_ENRICHMENT_PROVIDERS", "mock,virustotal")
+    monkeypatch.setenv("CYBERSENTINEL_API_KEY", "k" * 32)
+    settings = Settings.from_env()
+    assert settings.database_url == "sqlite:///test.db"
+    assert settings.cors_origins == ("http://a.test", "http://b.test")
+    assert settings.enrichment_providers == ("mock", "virustotal")
+    assert settings.api_key == "k" * 32
+    assert "k" * 32 not in repr(settings)
+
+
+@pytest.mark.parametrize(("name", "value"), [("CORS_ORIGINS", "*"), ("API_KEY", "short")])
+def test_unsafe_api_settings_rejected(
+    monkeypatch: pytest.MonkeyPatch, name: str, value: str
+) -> None:
+    monkeypatch.setenv(f"CYBERSENTINEL_{name}", value)
+    with pytest.raises(ConfigError):
+        Settings.from_env()

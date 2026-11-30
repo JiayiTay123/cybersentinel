@@ -131,11 +131,23 @@ def test_key_order_does_not_defeat_duplicate_detection(tmp_path: Path) -> None:
         ('"just a string"', "must be an alert object"),
         ("42", "must be an alert object"),
         ("[" * 100_000 + "]" * 100_000, "nested too deeply"),
+        ("[" * 65 + "]" * 65, "nested too deeply"),
+        ('{"a":' * 65 + "1" + "}" * 65, "nested too deeply"),
     ],
 )
 def test_unusable_json_documents(tmp_path: Path, content: str, message: str) -> None:
     with pytest.raises(InputFileError, match=message):
         ingest_file(write(tmp_path, "a.json", content), now=NOW)
+
+
+def test_nesting_at_the_limit_is_allowed(tmp_path: Path) -> None:
+    # Wrapper list (1) + alert object (2) + 62 nested levels inside "raw" = 64.
+    nested: Any = "leaf"
+    for _ in range(62):
+        nested = {"n": nested}
+    doc = [alert(extra=nested)]
+    result = ingest_file(write(tmp_path, "a.json", json.dumps(doc)), now=NOW)
+    assert result.ok
 
 
 def test_duplicate_keys_in_json_lines_are_per_record(tmp_path: Path) -> None:

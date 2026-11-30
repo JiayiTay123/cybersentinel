@@ -31,6 +31,9 @@ from cybersentinel.ingestion.normalise import normalise_alert
 logger = logging.getLogger(__name__)
 
 JSON_LINES_SUFFIXES = frozenset({".jsonl", ".ndjson"})
+# Real alert exports are rarely more than a handful of levels deep; anything
+# beyond this is far more likely to be malformed or hostile input.
+MAX_JSON_DEPTH = 64
 
 
 class RecordError(BaseModel):
@@ -84,9 +87,28 @@ def _reject_constant(name: str) -> Any:
     raise ValueError(f"non-standard JSON constant {name} is not allowed")
 
 
+def _nesting_depth(value: Any) -> int:
+    """Return the container nesting depth of a decoded JSON value (iteratively)."""
+    deepest = 0
+    stack: list[tuple[Any, int]] = [(value, 1)]
+    while stack:
+        item, depth = stack.pop()
+        if isinstance(item, dict):
+            children: Any = item.values()
+        elif isinstance(item, list):
+            children = item
+        else:
+            continue
+        deepest = max(deepest, depth)
+        if deepest > MAX_JSON_DEPTH:
+            break
+        stack.extend((child, depth + 1) for child in children)
+    return deepest
+
+
 def _strict_loads(text: str) -> Any:
     try:
-        return json.loads(
+        value = json.loads(
             text,
             object_pairs_hook=_reject_duplicate_keys,
             parse_constant=_reject_constant,
@@ -95,6 +117,11 @@ def _strict_loads(text: str) -> Any:
         raise ValueError("JSON is nested too deeply") from exc
     except json.JSONDecodeError as exc:
         raise ValueError(f"invalid JSON at line {exc.lineno} column {exc.colno}") from exc
+    # Whether the parser itself hits a recursion limit depends on the Python
+    # version and platform, so enforce an explicit, predictable limit too.
+    if _nesting_depth(value) > MAX_JSON_DEPTH:
+        raise ValueError(f"JSON is nested too deeply (limit {MAX_JSON_DEPTH} levels)")
+    return value
 
 
 # --- file reading ----------------------------------------------------------

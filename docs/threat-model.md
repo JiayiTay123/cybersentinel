@@ -49,7 +49,7 @@ flowchart LR
 | ID | Threat (STRIDE) | Boundary | Mitigation | Status |
 |---|---|---|---|---|
 | T1 | Oversized file exhausts memory (DoS) | TB1 | Configurable max input size checked before reading | Implemented |
-| T2 | Deeply nested JSON triggers recursion errors (DoS) | TB1 | `RecursionError` caught and reported as invalid input | Implemented |
+| T2 | Deeply nested JSON triggers recursion errors (DoS) | TB1 | Explicit 64-level nesting limit, plus `RecursionError` caught and reported as invalid input | Implemented |
 | T3 | Duplicate JSON keys hide a value from one parser but not another (Tampering) | TB1 | Duplicate keys rejected | Implemented |
 | T4 | `NaN`/`Infinity` literals produce non-standard data | TB1 | Non-standard constants rejected | Implemented |
 | T5 | Malformed or oversized fields corrupt downstream processing | TB1 | Pydantic validation, length limits, unknown-severity rejection | Implemented |

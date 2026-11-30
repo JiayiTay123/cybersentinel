@@ -1,0 +1,39 @@
+[
+  {
+    "alert_id": "SYN-0301",
+    "timestamp": "2026-11-28T08:40:12Z",
+    "source": "email-gateway",
+    "severity": "medium",
+    "title": "Suspicious link in inbound email",
+    "description": "Reported phish from billing@pay-portal.example linking to hxxps://login[.]pay-portal[.]example/verify. Analyst note defanged the URL.",
+    "user": "CORP\\carol",
+    "domain": "login[.]pay-portal[.]example",
+    "tags": ["phishing"]
+  },
+  {
+    "alert_id": "SYN-0302",
+    "timestamp": "2026-11-28T08:52:47Z",
+    "source": "proxy",
+    "severity": "medium",
+    "title": "User visited newly observed domain",
+    "description": "GET https://login.pay-portal.example/verify resolved to 198.51.100.77",
+    "host": "ws-031.corp.example",
+    "user": "CORP\\carol",
+    "source_ip": "10.20.30.31",
+    "destination_ip": "198.51.100.77",
+    "destination_port": 443
+  },
+  {
+    "alert_id": "SYN-0303",
+    "timestamp": "2026-11-28T08:55:03Z",
+    "source": "edr",
+    "severity": "high",
+    "title": "Downloaded file executed from user profile",
+    "description": "invoice-8812.exe written to C:\\Users\\carol\\Downloads and executed. Version 10.0.19041.1 of the loader DLL was also present.",
+    "host": "ws-031.corp.example",
+    "user": "CORP\\carol",
+    "process_name": "invoice-8812.exe",
+    "command_line": "C:\\Users\\carol\\Downloads\\invoice-8812.exe /silent",
+    "file_hash": "MD5=44D88612FEA8A8F36DE82E1278ABB02F,SHA256=275A021BBFB6489E54D471899F7DB9D1663FC695EC2FE2A2C4538AABF651FD0F"
+  }
+]

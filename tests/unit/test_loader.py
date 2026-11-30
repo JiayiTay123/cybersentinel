@@ -200,3 +200,9 @@ def test_example_jsonl_behaves_as_documented() -> None:
     result = ingest_file(EXAMPLES / "sysmon_events.jsonl", now=NOW)
     assert [a.source_alert_id for a in result.alerts] == ["SYN-0201", "SYN-0202"]
     assert [e.location for e in result.errors] == ["line 4", "line 5"]
+
+
+def test_example_phishing_file_is_valid() -> None:
+    result = ingest_file(EXAMPLES / "phishing_defanged.json", now=NOW)
+    assert result.ok
+    assert len(result.alerts) == 3

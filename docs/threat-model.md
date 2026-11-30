@@ -56,6 +56,9 @@ flowchart LR
 | T6 | Path is a directory/device rather than a file | TB1 | Only regular files are read | Implemented |
 | T7 | Bad timestamps reorder a timeline (Tampering) | TB1 | Timezone normalisation, future-timestamp rejection, assumptions recorded | Implemented |
 | T8 | Alert content leaks into logs (Information disclosure) | TB1 | Logs record counts and error locations, not field values | Implemented |
+| T16 | ANSI/terminal escape sequences in alert text alter what the analyst sees in the CLI (Spoofing) | TB1 | Control characters escaped in all human-readable CLI output | Implemented |
+| T17 | Crafted text causes catastrophic regex backtracking during IOC extraction (DoS) | TB1 | Bounded, token-anchored patterns; field length limits; timing tests on pathological input | Implemented |
+| T18 | Attacker plants look-alike text so benign values are extracted as IOCs, or hides IOCs by obfuscation (Tampering) | TB1 | Validation with explained rejections; rejected candidates are reported, not silently dropped. Obfuscation beyond common defanging is not handled | Partial |
 | T9 | API keys committed or logged (Information disclosure) | TB4 | Keys only from env vars; `.env` git-ignored; never logged | Partially (enrichment planned) |
 | T10 | Malicious provider response or poisoned cache (Tampering) | TB2 | Schema-validate responses; store provider + timestamp; never treat reputation as proof | Planned |
 | T11 | Injection via alert text into Markdown/HTML reports (XSS) | TB1→reports | Escape untrusted text in reports and frontend | Planned |

@@ -8,8 +8,8 @@ An open-source security alert investigation platform for IOC extraction, threat
 intelligence enrichment, explainable detection, evidence correlation, MITRE
 ATT&CK mapping and incident reporting.
 
-> **Status: early development (pre-0.1).** Alert ingestion and its CLI work
-> today. Everything else is listed under [Roadmap](#roadmap) as planned.
+> **Status: early development (pre-0.1).** Alert ingestion and IOC extraction
+> work today, through the CLI. Everything else is listed under [Roadmap](#roadmap) as planned.
 > This README only describes features as implemented once they are.
 
 ## Overview
@@ -53,7 +53,8 @@ design principles:
 | Alert validation and normalisation (timestamps → UTC, severity vocabulary, field aliases) | ✅ Implemented |
 | Per-record error reporting and duplicate detection | ✅ Implemented |
 | `cybersentinel ingest` CLI | ✅ Implemented |
-| IOC extraction and validation | Planned |
+| IOC extraction (IPv4, domains, MD5/SHA-1/SHA-256) with validation, refanging and alert association | ✅ Implemented |
+| `cybersentinel iocs` CLI | ✅ Implemented |
 | Threat-intelligence enrichment (mock + real provider) | Planned |
 | Explainable detection rules | Planned |
 | Event correlation | Planned |
@@ -106,6 +107,7 @@ Configuration comes from environment variables; see [.env.example](.env.example)
 cybersentinel ingest examples/alerts/mixed_batch.json          # summary
 cybersentinel ingest examples/alerts/sysmon_events.jsonl --json # full JSON
 cybersentinel ingest exported.json --source splunk              # default source
+cybersentinel iocs examples/alerts/phishing_defanged.json --show-rejected
 ```
 
 Exit codes: `0` all records ingested, `1` some records invalid, `2` the file
@@ -137,6 +139,26 @@ Duplicates (skipped):
   record 3: same content as alert <alert_id>
 ```
 
+IOC extraction on the phishing example:
+
+```text
+$ cybersentinel iocs examples/alerts/phishing_defanged.json --show-rejected
+File: phishing_defanged.json  alerts: 3  invalid records: 0
+Indicators: 6  rejected candidates: 2
+
+TYPE    VALUE                                         SCOPE          ALERTS  FIELDS
+domain  login.pay-portal.example                      -                   2  domain,description (defanged)
+domain  pay-portal.example                            -                   1  description (defanged)
+ipv4    10.20.30.31                                   private             1  source_ip
+ipv4    198.51.100.77                                 documentation       1  destination_ip,description
+md5     44d88612fea8a8f36de82e1278abb02f              -                   1  file_hash
+sha256  275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f -                   1  file_hash
+
+Rejected candidates:
+  invoice-8812.exe                         [description] '.exe' looks like a file extension, not a domain
+  invoice-8812.exe                         [command_line] '.exe' looks like a file extension, not a domain
+```
+
 ## Screenshots
 
 Screenshots will be added when the dashboard exists. Until then, the CLI output
@@ -165,6 +187,11 @@ documented in `docs/research-methodology.md` and `docs/evaluation.md`.
 - Duplicate detection finds exact duplicates only.
 - Timezone-naive timestamps are assumed to be UTC (and flagged as such).
 - Numeric severities are rejected rather than guessed.
+- IOC extraction covers IPv4, domains and MD5/SHA-1/SHA-256 only (no IPv6,
+  URLs as a separate type, e-mail addresses or SHA-512 yet). Hash type is
+  inferred from length. Heuristics that avoid false positives (file-extension
+  suffixes, version strings) can also cause false negatives, e.g. a real
+  domain under the `.zip` TLD mentioned only in free text.
 - See [docs/threat-model.md](docs/threat-model.md) for security limitations.
 
 ## Roadmap
@@ -172,9 +199,10 @@ documented in `docs/research-methodology.md` and `docs/evaluation.md`.
 **Completed**
 - Project foundation, configuration and tooling
 - Alert ingestion, validation, normalisation and CLI
+- IOC extraction, validation, refanging and alert association
 
 **In progress**
-- IOC extraction and validation
+- Threat-intelligence enrichment (provider interface, mock provider)
 
 **Planned**
 - MVP: mock threat intelligence, detection rules, correlation, ATT&CK mapping, JSON/Markdown reports

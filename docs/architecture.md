@@ -35,7 +35,7 @@ flowchart LR
 | `config` | Environment-based settings with validation; no secrets in code | Implemented |
 | `ingestion` | Read alert files safely, validate structure, normalise fields, assign IDs, detect duplicates | Implemented |
 | `cli` | Command-line entry point (`cybersentinel ingest ...`) | Implemented |
-| `ioc` | Extract and validate IPv4, domains, MD5/SHA-1/SHA-256; handle defanged values | Planned |
+| `ioc` | Extract and validate IPv4, domains, MD5/SHA-1/SHA-256; handle defanged values | Implemented |
 | `enrichment` | Provider interface, mock provider, real provider, caching, rate limits | Planned |
 | `detection` | Rule engine producing evidence-backed, explainable findings | Planned |
 | `correlation` | Group related alerts by host, user, indicator and time window, with reasons | Planned |
@@ -85,6 +85,48 @@ Key decisions:
   guessing would introduce silent errors.
 - **One bad record does not fail a batch.** Errors are collected per record with
   the record index and the offending field.
+
+## IOC extraction design (Implemented)
+
+```mermaid
+flowchart TD
+    A[Alert] --> S[structured fields<br/>source_ip · destination_ip · domain · file_hash]
+    A --> T[free text<br/>title · description · command_line]
+    T --> R["refang<br/>evil[.]com → evil.com, hxxp → http"]
+    R --> C[candidate regexes]
+    S --> V
+    C --> V{validators}
+    V -->|valid| O[Observation<br/>indicator + alert_id + fields + defanged]
+    V -->|invalid| X[RejectedCandidate<br/>with reason]
+    O --> G[IndicatorSummary<br/>alerts · first/last observed]
+```
+
+Key decisions:
+
+- **Regexes find candidates; validators decide.** The patterns are permissive
+  and easy to read. Every decision about what *is* an indicator lives in
+  `ioc/validate.py`, which explains each rejection.
+- **IPv4 via `ipaddress`.** This rejects out-of-range octets and leading zeros
+  (`010.1.1.1` is ambiguous: decimal 10 or octal 8?). Each address gets a
+  *scope* (global, private, loopback, documentation, ...). Private addresses are
+  kept because they matter for correlation; later, only global ones will be
+  sent to public threat-intelligence services.
+- **Avoiding false positives.** In free text, names ending in common file
+  extensions (`powershell.exe`, `a.ps1`, `out.dmp`) are not treated as domains,
+  and internal-only suffixes (`.local`, `.corp`, ...) are excluded. Four-part
+  numbers inside longer dotted runs (version strings like `10.0.19041.1`) are
+  not IPs. Hex runs inside base64 are not hashes.
+- **Structured fields are trusted for type.** A value in the `domain` field
+  ending in `.zip` is accepted, because `.zip` is a real TLD and the field says
+  it is a domain; the same text in a description is treated as a file name.
+- **Defanged status is preserved.** Refanged indicators are flagged, because
+  "an analyst already wrote this up as malicious" is useful context.
+- **Association.** Each indicator is linked to every alert and field it was
+  seen in. `first_observed`/`last_observed` use the alerts' own timestamps
+  (when the activity happened), not processing time.
+- **Hash type is inferred from length only.** A 32-hex value is labelled MD5
+  even though other 128-bit identifiers look identical; SHA-512 and IPv6
+  indicators are not supported yet (IPv6 is reported as a rejected candidate).
 
 ## Data model (Implemented subset)
 

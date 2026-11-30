@@ -16,3 +16,15 @@ All notable changes to this project are documented here. The format follows
 - `cybersentinel ingest` command-line interface.
 - Synthetic example alerts.
 - Architecture documentation, threat model, contributing and security policy.
+- IOC validation (`ioc.validate`) for IPv4 (with scope), domains and
+  MD5/SHA-1/SHA-256, and `refang()` for common defanging styles.
+- IOC extraction from structured and free-text alert fields with
+  de-duplication, per-alert association, cross-alert summaries and reported
+  rejected candidates.
+- `cybersentinel iocs` command and a defanged phishing example.
+
+### Fixed
+- JSON nesting depth is limited explicitly (64 levels) on every Python version.
+
+### Security
+- Human-readable CLI output escapes control characters from alert content.

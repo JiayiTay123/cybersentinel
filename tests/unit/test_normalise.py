@@ -83,7 +83,7 @@ def test_field_aliases_are_mapped_case_insensitively() -> None:
     assert alert.command_line == "procdump.exe -ma lsass.exe out.dmp"
     assert alert.source_ip == IPv4Address("10.0.0.5")
     assert alert.destination_port == 445
-    assert "host mapped from source field 'ComputerName'" in alert.ingestion_notes
+    assert alert.ingestion_notes == ()
 
 
 def test_conflicting_aliases_are_noted() -> None:

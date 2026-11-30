@@ -1,0 +1,19 @@
+{
+  "alert_id": "SYN-0001",
+  "timestamp": "2026-11-28T09:15:42Z",
+  "source": "sysmon",
+  "severity": "medium",
+  "title": "PowerShell launched with encoded command",
+  "description": "powershell.exe started by winword.exe with -EncodedCommand. Synthetic example; the payload decodes to a harmless Write-Output.",
+  "host": "WS-042.corp.example",
+  "user": "CORP\\alice",
+  "process_name": "powershell.exe",
+  "process_id": 7304,
+  "parent_process_name": "winword.exe",
+  "command_line": "powershell.exe -NoProfile -EncodedCommand VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAAnAEMAeQBiAGUAcgBTAGUAbgB0AGkAbgBlAGwAIABzAHkAbgB0AGgAZQB0AGkAYwAgAHQAZQBzAHQAJwA=",
+  "source_ip": "10.20.30.42",
+  "destination_ip": "203.0.113.50",
+  "destination_port": 443,
+  "domain": "updates.example-cdn.test",
+  "tags": ["execution", "powershell"]
+}

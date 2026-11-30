@@ -1,0 +1,5 @@
+{"id": "SYN-0201", "UtcTime": "2026-11-28T11:00:03Z", "product": "sysmon", "level": "informational", "name": "Process created: cmd.exe", "Computer": "ws-017", "User": "CORP\\bob", "Image": "cmd.exe", "ParentImage": "explorer.exe", "CommandLine": "cmd.exe /c whoami /all"}
+{"id": "SYN-0202", "UtcTime": 1795863663, "product": "sysmon", "level": "low", "name": "DNS query", "Computer": "ws-017", "User": "CORP\\bob", "QueryName": "login.example-portal.test"}
+
+{"id": "SYN-0203", "UtcTime": "2026-11-28T11:01:30Z", "product": "sysmon", "level": 4, "name": "Numeric level is rejected on purpose", "Computer": "ws-017"}
+{"this line is not valid JSON"

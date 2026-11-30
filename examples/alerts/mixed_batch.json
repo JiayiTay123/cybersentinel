@@ -1,0 +1,44 @@
+{
+  "alerts": [
+    {
+      "alert_id": "SYN-0101",
+      "@timestamp": "2026-11-28T10:02:11+08:00",
+      "log_source": "edr",
+      "severity_label": "high",
+      "rule_name": "LSASS memory access by unsigned process",
+      "ComputerName": "DC01",
+      "UserName": "svc_backup",
+      "CommandLine": "procdump.exe -accepteula -ma lsass.exe C:\\Windows\\Temp\\out.dmp",
+      "file_hash": "44d88612fea8a8f36de82e1278abb02f"
+    },
+    {
+      "alert_id": "SYN-0102",
+      "timestamp": "2026-11-28 10:05:00",
+      "source": "firewall",
+      "severity": "low",
+      "title": "Outbound connection to rarely seen destination",
+      "host": "ws-042.corp.example",
+      "src_ip": "10.20.30.42",
+      "dest_ip": "198.51.100.23",
+      "dest_port": 8080
+    },
+    {
+      "alert_id": "SYN-0103",
+      "timestamp": "not a timestamp",
+      "source": "sysmon",
+      "severity": "urgent",
+      "title": "Malformed example: bad timestamp and severity"
+    },
+    {
+      "alert_id": "SYN-0102",
+      "timestamp": "2026-11-28 10:05:00",
+      "source": "firewall",
+      "severity": "low",
+      "title": "Outbound connection to rarely seen destination",
+      "host": "ws-042.corp.example",
+      "src_ip": "10.20.30.42",
+      "dest_ip": "198.51.100.23",
+      "dest_port": 8080
+    }
+  ]
+}

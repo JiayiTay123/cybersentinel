@@ -76,8 +76,8 @@ def _map_fields(record: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
             continue
         chosen = present[0]
         mapped[canonical] = record[chosen]
-        if chosen != canonical:
-            notes.append(f"{canonical} mapped from source field '{chosen}'")
+        # Plain renames are not noted (the original record is kept in
+        # ``raw``); only ambiguity that affects the evidence is.
         for other in present[1:]:
             if record[other] != record[chosen]:
                 notes.append(

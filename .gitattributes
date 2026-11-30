@@ -1,0 +1,3 @@
+# Store text files with LF endings regardless of the contributor OS.
+* text=auto eol=lf
+*.bat text eol=crlf

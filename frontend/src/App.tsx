@@ -3,6 +3,7 @@ import Layout from './components/Layout.tsx'
 import { AlertDetailPage, AlertList } from './pages/Alerts.tsx'
 import Dashboard from './pages/Dashboard.tsx'
 import { IndicatorDetailPage, IndicatorList } from './pages/Indicators.tsx'
+import { InvestigationList, InvestigationWorkspace } from './pages/Investigations.tsx'
 
 function NotFound() {
   return (
@@ -22,6 +23,8 @@ export function AppRoutes() {
         <Route path="alerts/:alertId" element={<AlertDetailPage />} />
         <Route path="indicators" element={<IndicatorList />} />
         <Route path="indicators/:indicatorId" element={<IndicatorDetailPage />} />
+        <Route path="investigations" element={<InvestigationList />} />
+        <Route path="investigations/:investigationId" element={<InvestigationWorkspace />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

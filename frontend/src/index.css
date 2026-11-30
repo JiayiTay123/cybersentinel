@@ -570,6 +570,52 @@ details summary {
   color: var(--ink-2);
 }
 
+/* --- investigation workspace ----------------------------------------------- */
+
+.grow {
+  flex: 1;
+  min-width: 240px;
+}
+
+.grow input {
+  width: 100%;
+}
+
+label.inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.88rem;
+  color: var(--ink-2);
+}
+
+input.narrow {
+  width: 80px;
+}
+
+.warning {
+  background: #fff8c5;
+  border: 1px solid #eedc82;
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+
+.group {
+  border-top: 1px solid var(--grid);
+  padding-top: 8px;
+}
+
+.group h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.group li {
+  margin-bottom: 6px;
+}
+
 @media (max-width: 800px) {
   .layout {
     grid-template-columns: 1fr;

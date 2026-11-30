@@ -23,6 +23,13 @@ All notable changes to this project are documented here. The format follows
   rejected candidates.
 - `cybersentinel iocs` command and a defanged phishing example.
 
+- Threat-intelligence enrichment: normalised `EnrichmentResult` (lookup status
+  separate from a descriptive assessment), offline `MockProvider` with bundled
+  synthetic data, `VirusTotalProvider` (API v3), sliding-window rate limiter,
+  TTL-based SQLite cache and an `Enricher` that never sends private IPs or
+  reserved domains to external providers.
+- `cybersentinel enrich` command and `.env` file loading.
+
 ### Fixed
 - JSON nesting depth is limited explicitly (64 levels) on every Python version.
 

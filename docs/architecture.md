@@ -36,7 +36,7 @@ flowchart LR
 | `ingestion` | Read alert files safely, validate structure, normalise fields, assign IDs, detect duplicates | Implemented |
 | `cli` | Command-line entry point (`cybersentinel ingest ...`) | Implemented |
 | `ioc` | Extract and validate IPv4, domains, MD5/SHA-1/SHA-256; handle defanged values | Implemented |
-| `enrichment` | Provider interface, mock provider, real provider, caching, rate limits | Planned |
+| `enrichment` | Provider interface, mock provider, VirusTotal provider, caching, rate limits | Implemented |
 | `detection` | Rule engine producing evidence-backed, explainable findings | Planned |
 | `correlation` | Group related alerts by host, user, indicator and time window, with reasons | Planned |
 | `attack` | Data-driven MITRE ATT&CK technique metadata and rule mappings | Planned |
@@ -127,6 +127,66 @@ Key decisions:
 - **Hash type is inferred from length only.** A 32-hex value is labelled MD5
   even though other 128-bit identifiers look identical; SHA-512 and IPv6
   indicators are not supported yet (IPv6 is reported as a rejected candidate).
+
+## Threat-intelligence enrichment design (Implemented)
+
+```mermaid
+flowchart TD
+    I[Indicator] --> E{Enricher}
+    E -->|type unsupported| U[unsupported]
+    E -->|"private IP / reserved domain<br/>and provider is external"| S[skipped]
+    E -->|fresh found/not_found in cache| C[cached result]
+    E -->|over per-run budget| B[skipped]
+    E --> P[provider.lookup]
+    P --> RL{"rate limiter<br/>4/min · 500/day"}
+    RL -->|would exceed| R[rate_limited]
+    RL --> H[HTTPS request]
+    H --> N[normalised EnrichmentResult]
+    N -->|found / not_found| K[(SQLite cache, TTL)]
+```
+
+Key decisions:
+
+- **Status and assessment are separate fields.** `status` says what happened
+  to the lookup (`found`, `not_found`, `skipped`, `unsupported`,
+  `rate_limited`, `error`). `assessment` describes what the provider reported
+  (`flagged`, `not_flagged`, `unknown`). Every failure and every "no record"
+  is `unknown`, never benign.
+- **"Flagged" is evidence, not a verdict.** It means at least one engine or
+  source reported malicious or suspicious. The raw counts (`detections`,
+  `suspicious`, `total_sources`) are kept so a one-in-ninety detection cannot
+  be mistaken for a consensus. Thresholds belong to the detection engine.
+- **Privacy before lookup.** Private, loopback and documentation IPs, and
+  RFC 2606/6761 reserved domains (`.example`, `.test`, ...), are never sent to
+  an external provider. Sending them would leak internal network details
+  and cannot return useful intelligence.
+- **Quota protection in three layers.** A sliding-window rate limiter matches
+  VirusTotal's documented public limits, a cache avoids repeat lookups, and a
+  per-run budget (`--max-lookups`) caps spending. Only definitive answers are
+  cached; errors and rate limits are retried on the next run.
+- **Provider attribution and time.** Every result carries the provider name,
+  the lookup time (preserved when served from cache), the provider's own last
+  analysis time when available, and a reference URL (`links.self`).
+- **Mock provider.** Offline, deterministic and backed by bundled synthetic
+  records so the tool and its tests work without credentials. Its results
+  are labelled `[mock data]`.
+
+### VirusTotal provider
+
+Built from the official API v3 documentation (reviewed 2026-11-30):
+`GET /ip_addresses/{ip}`, `/domains/{domain}`, `/files/{hash}`; `x-apikey`
+header; public limits of 4 requests/minute and 500/day. Documented error
+codes map to statuses (404 to `not_found`, 429 to `rate_limited`,
+401/403/5xx to `error`). `total_sources` counts only engines that gave a
+verdict (malicious, suspicious, harmless, undetected). For files, timeouts,
+failures and unsupported-type results are kept in `details` instead.
+
+Not assumed because undocumented: a URL format for VirusTotal's web report
+pages, and `Retry-After` behaviour (requests are not automatically retried).
+
+**Terms of use:** VirusTotal's Public API must not be used in commercial
+products or services. CyberSentinel is a non-commercial open-source project;
+anyone deploying it commercially needs a premium licence.
 
 ## Data model (Implemented subset)
 

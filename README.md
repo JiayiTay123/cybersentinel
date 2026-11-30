@@ -8,8 +8,9 @@ An open-source security alert investigation platform for IOC extraction, threat
 intelligence enrichment, explainable detection, evidence correlation, MITRE
 ATT&CK mapping and incident reporting.
 
-> **Status: early development (pre-0.1).** Alert ingestion and IOC extraction
-> work today, through the CLI. Everything else is listed under [Roadmap](#roadmap) as planned.
+> **Status: early development (pre-0.1).** Alert ingestion, IOC extraction and
+> threat-intelligence enrichment work today, through the CLI. Everything else
+> is listed under [Roadmap](#roadmap) as planned.
 > This README only describes features as implemented once they are.
 
 ## Overview
@@ -55,7 +56,8 @@ design principles:
 | `cybersentinel ingest` CLI | ✅ Implemented |
 | IOC extraction (IPv4, domains, MD5/SHA-1/SHA-256) with validation, refanging and alert association | ✅ Implemented |
 | `cybersentinel iocs` CLI | ✅ Implemented |
-| Threat-intelligence enrichment (mock + real provider) | Planned |
+| Threat-intelligence enrichment: offline mock provider, VirusTotal provider, SQLite cache, rate limiting | ✅ Implemented |
+| `cybersentinel enrich` CLI | ✅ Implemented |
 | Explainable detection rules | Planned |
 | Event correlation | Planned |
 | MITRE ATT&CK mapping | Planned |
@@ -100,6 +102,23 @@ Configuration comes from environment variables; see [.env.example](.env.example)
 | `CYBERSENTINEL_LOG_LEVEL` | `INFO` | Log verbosity (logs go to stderr) |
 | `CYBERSENTINEL_MAX_INPUT_BYTES` | `10485760` | Largest alert file accepted |
 | `CYBERSENTINEL_FUTURE_TOLERANCE_SECONDS` | `300` | Allowed clock skew for future timestamps |
+| `VIRUSTOTAL_API_KEY` | none | Needed only for `--provider virustotal` |
+
+The CLI also reads a `.env` file in the current directory (it is git-ignored).
+Variables already set in the environment take precedence.
+
+### Using VirusTotal
+
+1. Create a free VirusTotal account and copy your API key from your profile.
+2. Copy `.env.example` to `.env` and set `VIRUSTOTAL_API_KEY=...`. Never
+   commit this file.
+3. Run with `--provider virustotal --cache enrichment-cache.sqlite`.
+
+The free Public API allows 4 requests per minute and 500 per day, and
+**must not be used in commercial products or services**. CyberSentinel waits
+between requests to stay inside the minute limit, caches results, and caps
+requests per run (`--max-lookups`, default 20). Private IPs and reserved
+documentation domains are never sent.
 
 ## Usage
 
@@ -108,6 +127,8 @@ cybersentinel ingest examples/alerts/mixed_batch.json          # summary
 cybersentinel ingest examples/alerts/sysmon_events.jsonl --json # full JSON
 cybersentinel ingest exported.json --source splunk              # default source
 cybersentinel iocs examples/alerts/phishing_defanged.json --show-rejected
+cybersentinel enrich examples/alerts/phishing_defanged.json                     # offline mock data
+cybersentinel enrich alerts.json --provider virustotal --cache enrichment-cache.sqlite
 ```
 
 Exit codes: `0` all records ingested, `1` some records invalid, `2` the file
@@ -159,6 +180,22 @@ Rejected candidates:
   invoice-8812.exe                         [command_line] '.exe' looks like a file extension, not a domain
 ```
 
+Enrichment with the offline mock provider (synthetic data, abbreviated):
+
+```text
+$ cybersentinel enrich examples/alerts/phishing_defanged.json
+File: phishing_defanged.json  alerts: 3  indicators: 6  provider requests: 6
+NOTE: 'mock' results come from bundled SYNTHETIC data, not real intelligence.
+
+domain  login.pay-portal.example
+  mock        found         flagged      [mock data] 7 of 90 synthetic sources report malicious, 1 suspicious
+
+ipv4    10.20.30.31
+  mock        not_found     unknown      [mock data] no record for this indicator; unknown is not the same as benign
+...
+'flagged' means a provider reported detections; it is evidence to weigh, not proof of compromise. 'unknown' is never evidence of safety.
+```
+
 ## Screenshots
 
 Screenshots will be added when the dashboard exists. Until then, the CLI output
@@ -187,6 +224,12 @@ documented in `docs/research-methodology.md` and `docs/evaluation.md`.
 - Duplicate detection finds exact duplicates only.
 - Timezone-naive timestamps are assumed to be UTC (and flagged as such).
 - Numeric severities are rejected rather than guessed.
+- Enrichment has one real provider (VirusTotal). Its free tier is slow
+  (4 lookups/minute) and limited to non-commercial use. Results reflect the
+  provider's data at lookup time; cached results can be up to 24 hours old.
+- Reputation counts are reported, not interpreted. CyberSentinel does not yet
+  decide whether a detection count is significant (that is the detection
+  milestone).
 - IOC extraction covers IPv4, domains and MD5/SHA-1/SHA-256 only (no IPv6,
   URLs as a separate type, e-mail addresses or SHA-512 yet). Hash type is
   inferred from length. Heuristics that avoid false positives (file-extension
@@ -200,13 +243,14 @@ documented in `docs/research-methodology.md` and `docs/evaluation.md`.
 - Project foundation, configuration and tooling
 - Alert ingestion, validation, normalisation and CLI
 - IOC extraction, validation, refanging and alert association
+- Threat-intelligence enrichment (mock + VirusTotal), caching, rate limiting
 
 **In progress**
-- Threat-intelligence enrichment (provider interface, mock provider)
+- Explainable detection rules
 
 **Planned**
-- MVP: mock threat intelligence, detection rules, correlation, ATT&CK mapping, JSON/Markdown reports
-- 0.2: database persistence, investigations, enrichment caching, external provider, REST API
+- MVP: correlation, ATT&CK mapping, JSON/Markdown reports
+- 0.2: database persistence, investigations, additional providers (e.g. AbuseIPDB), REST API
 - 0.3: dashboard, IOC explorer, investigation timeline, report viewer, Docker
 - 0.4: evaluation dataset, research metrics, robustness testing, evaluation report
 - 1.0: released only when functionality, tests and documentation are complete

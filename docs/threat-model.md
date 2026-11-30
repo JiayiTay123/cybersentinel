@@ -59,8 +59,11 @@ flowchart LR
 | T16 | ANSI/terminal escape sequences in alert text alter what the analyst sees in the CLI (Spoofing) | TB1 | Control characters escaped in all human-readable CLI output | Implemented |
 | T17 | Crafted text causes catastrophic regex backtracking during IOC extraction (DoS) | TB1 | Bounded, token-anchored patterns; field length limits; timing tests on pathological input | Implemented |
 | T18 | Attacker plants look-alike text so benign values are extracted as IOCs, or hides IOCs by obfuscation (Tampering) | TB1 | Validation with explained rejections; rejected candidates are reported, not silently dropped. Obfuscation beyond common defanging is not handled | Partial |
-| T9 | API keys committed or logged (Information disclosure) | TB4 | Keys only from env vars; `.env` git-ignored; never logged | Partially (enrichment planned) |
-| T10 | Malicious provider response or poisoned cache (Tampering) | TB2 | Schema-validate responses; store provider + timestamp; never treat reputation as proof | Planned |
+| T9 | API keys committed or logged (Information disclosure) | TB4 | Keys only from env vars or a git-ignored `.env`; existing env wins; key redacted from `repr` and never placed in results or logs; HTTPS only | Implemented |
+| T10 | Malicious or malformed provider response (Tampering) | TB2 | Responses parsed defensively; malformed data becomes an `error` result; only short identifier-like provider error codes are echoed; provider + timestamps stored; reputation never treated as proof | Implemented |
+| T19 | Internal IPs/hostnames leaked to third-party services (Information disclosure) | TB2 | Private/reserved IPs and reserved domains are never sent to external providers | Implemented |
+| T20 | Cache poisoning or stale intelligence misleads later investigations (Tampering) | TB2 | Only definitive results cached; TTL expiry; cached results flagged `from_cache` with the original lookup time; local file under the user's control | Partial: cache file is not integrity-protected |
+| T21 | Quota exhaustion or account suspension from excessive requests (DoS) | TB2 | Client-side rate limiter (4/min, 500/day), cache, per-run lookup budget | Implemented |
 | T11 | Injection via alert text into Markdown/HTML reports (XSS) | TB1→reports | Escape untrusted text in reports and frontend | Planned |
 | T12 | SQL injection | TB3 | SQLAlchemy parameterised queries only | Planned |
 | T13 | Unauthenticated API access / overly broad CORS | TB3 | Local-only default bind, explicit CORS allow-list | Planned |
@@ -80,3 +83,7 @@ flowchart LR
 - The local process can read any file the user points it at; it does not
   sandbox the filesystem beyond requiring a regular file.
 - Duplicate detection only finds exact duplicates of the raw record.
+- The enrichment cache is a plain SQLite file. Anyone who can write to it can
+  alter cached results.
+- Sending a public IP, domain or hash to VirusTotal discloses that it was
+  observed. Analysts should consider this before enriching sensitive cases.

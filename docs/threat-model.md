@@ -1,0 +1,79 @@
+# CyberSentinel Threat Model
+
+A security tool processes attacker-influenced data by design: alert fields such
+as command lines, file names and URLs are often written by the attacker being
+investigated. This threat model treats **all alert content as untrusted input**.
+
+This is a living document. It is reviewed at each milestone; the
+"Status" column states whether a mitigation exists today or is planned.
+
+## Assets
+
+| Asset | Why it matters |
+|---|---|
+| Alert data and original events | Evidence; may contain hostnames, usernames, internal IPs |
+| Investigation conclusions and reports | Drive analyst decisions; integrity is critical |
+| Threat-intelligence API keys | Abuse could exhaust quotas or leak query history |
+| Enrichment cache / database | Poisoning it would mislead future investigations |
+| Detection rules and ATT&CK mappings | Tampering could hide real activity |
+
+## Trust boundaries
+
+```mermaid
+flowchart LR
+    subgraph Untrusted
+        AF[Alert files / SIEM exports]
+        TI[Threat-intel provider responses]
+        U[API / browser clients]
+    end
+    subgraph CyberSentinel process
+        ING[ingestion]
+        CORE[ioc · detection · correlation · reporting]
+        DB[(SQLite)]
+    end
+    ENV[Environment variables<br/>secrets]
+    AF -->|TB1| ING --> CORE
+    TI -->|TB2| CORE
+    U -->|TB3| CORE
+    ENV -->|TB4| CORE
+    CORE --> DB
+```
+
+- **TB1** alert input → ingestion
+- **TB2** external provider responses → enrichment (planned)
+- **TB3** HTTP clients → API (planned)
+- **TB4** environment/configuration → application
+
+## Threats and mitigations
+
+| ID | Threat (STRIDE) | Boundary | Mitigation | Status |
+|---|---|---|---|---|
+| T1 | Oversized file exhausts memory (DoS) | TB1 | Configurable max input size checked before reading | Implemented |
+| T2 | Deeply nested JSON triggers recursion errors (DoS) | TB1 | `RecursionError` caught and reported as invalid input | Implemented |
+| T3 | Duplicate JSON keys hide a value from one parser but not another (Tampering) | TB1 | Duplicate keys rejected | Implemented |
+| T4 | `NaN`/`Infinity` literals produce non-standard data | TB1 | Non-standard constants rejected | Implemented |
+| T5 | Malformed or oversized fields corrupt downstream processing | TB1 | Pydantic validation, length limits, unknown-severity rejection | Implemented |
+| T6 | Path is a directory/device rather than a file | TB1 | Only regular files are read | Implemented |
+| T7 | Bad timestamps reorder a timeline (Tampering) | TB1 | Timezone normalisation, future-timestamp rejection, assumptions recorded | Implemented |
+| T8 | Alert content leaks into logs (Information disclosure) | TB1 | Logs record counts and error locations, not field values | Implemented |
+| T9 | API keys committed or logged (Information disclosure) | TB4 | Keys only from env vars; `.env` git-ignored; never logged | Partially (enrichment planned) |
+| T10 | Malicious provider response or poisoned cache (Tampering) | TB2 | Schema-validate responses; store provider + timestamp; never treat reputation as proof | Planned |
+| T11 | Injection via alert text into Markdown/HTML reports (XSS) | TB1→reports | Escape untrusted text in reports and frontend | Planned |
+| T12 | SQL injection | TB3 | SQLAlchemy parameterised queries only | Planned |
+| T13 | Unauthenticated API access / overly broad CORS | TB3 | Local-only default bind, explicit CORS allow-list | Planned |
+| T14 | Internal errors expose stack traces | TB3 | Generic error responses; details only in server logs | Planned |
+| T15 | Over-trusting automated verdicts (analyst misled) | All | Evidence-backed explanations; unknown ≠ benign; reputation ≠ malicious | Design principle |
+
+## Security assumptions
+
+- CyberSentinel runs on an analyst-controlled machine or trusted internal host.
+- Input data is synthetic, public, or from an environment the user is
+  authorised to analyse.
+- The operating system and Python runtime are patched and trusted.
+
+## Known limitations
+
+- No authentication or multi-user access control yet (API not built).
+- The local process can read any file the user points it at; it does not
+  sandbox the filesystem beyond requiring a regular file.
+- Duplicate detection only finds exact duplicates of the raw record.

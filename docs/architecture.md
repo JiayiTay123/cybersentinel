@@ -1,0 +1,115 @@
+# CyberSentinel Architecture
+
+CyberSentinel is a **modular monolith**: one Python package, split into modules
+with clear responsibilities, that runs as a single process. This keeps the system
+easy to run, test and reason about while still allowing individual modules to be
+replaced (for example, swapping the JSON alert source for a Splunk source).
+
+> This document describes the target design. Sections are marked
+> **Implemented** or **Planned** so that the document never overstates progress.
+
+## Investigation pipeline
+
+```mermaid
+flowchart LR
+    A[Alert sources<br/>JSON / JSONL] --> B[ingestion<br/>parse · validate · normalise]
+    B --> C[ioc<br/>extract · validate · dedupe]
+    C --> D[enrichment<br/>threat-intel providers]
+    B --> E[detection<br/>explainable rules]
+    D --> E
+    B --> F[correlation<br/>shared entities · time windows]
+    C --> F
+    E --> G[attack<br/>ATT&CK mappings]
+    E --> H[reporting<br/>JSON · Markdown]
+    F --> H
+    G --> H
+    I[(storage<br/>SQLite via SQLAlchemy)] -.- B & C & D & E & F & H
+    J[api<br/>FastAPI] --> I
+    K[frontend<br/>React + TS] --> J
+```
+
+## Modules
+
+| Module | Responsibility | Status |
+|---|---|---|
+| `config` | Environment-based settings with validation; no secrets in code | Implemented |
+| `ingestion` | Read alert files safely, validate structure, normalise fields, assign IDs, detect duplicates | Implemented |
+| `cli` | Command-line entry point (`cybersentinel ingest ...`) | Implemented |
+| `ioc` | Extract and validate IPv4, domains, MD5/SHA-1/SHA-256; handle defanged values | Planned |
+| `enrichment` | Provider interface, mock provider, real provider, caching, rate limits | Planned |
+| `detection` | Rule engine producing evidence-backed, explainable findings | Planned |
+| `correlation` | Group related alerts by host, user, indicator and time window, with reasons | Planned |
+| `attack` | Data-driven MITRE ATT&CK technique metadata and rule mappings | Planned |
+| `reporting` | Investigation reports separating observed facts from conclusions | Planned |
+| `storage` | SQLAlchemy models and persistence | Planned |
+| `api` | REST endpoints (thin layer over the modules above) | Planned |
+
+**Design rule:** business logic lives in the domain modules. The CLI and the
+future API are thin adapters that call into them, so every capability can be
+unit-tested without a web server or database.
+
+## Ingestion design (Implemented)
+
+```mermaid
+flowchart TD
+    F[file path] --> R[read_alert_file<br/>size limit · UTF-8 · strict JSON]
+    R -->|object / list / alerts-wrapper / JSONL| L[list of raw records]
+    L --> N[normalise_alert<br/>field aliases · Pydantic validation]
+    N -->|valid| A[Alert]
+    N -->|invalid| E[IngestionError<br/>record index + field issues]
+    A --> D{fingerprint seen?}
+    D -->|no| OK[IngestionResult.alerts]
+    D -->|yes| DUP[IngestionResult.duplicates]
+```
+
+Key decisions:
+
+- **Two identifiers.** Each alert gets a CyberSentinel `alert_id` (UUID4) so IDs
+  are unique even across sources. The source system's own ID is preserved as
+  `source_alert_id`, because analysts need it to pivot back to the SIEM.
+- **Original event is preserved.** The full input record is stored unchanged in
+  `raw`. Normalisation must never destroy evidence.
+- **Content fingerprint.** A SHA-256 of the canonicalised raw record detects
+  exact duplicates (for example, the same alert exported twice). Duplicates are
+  reported rather than silently dropped.
+- **Field aliases.** Common source field names (`hostname`, `ComputerName`,
+  `@timestamp`, ...) map onto one schema. This is the seam where future
+  Splunk/Elastic/Sysmon adapters plug in.
+- **Timestamps are normalised to UTC.** Timezone-naive timestamps are *assumed*
+  UTC, and that assumption is recorded in `ingestion_notes` so the report can
+  show it. Timestamps too far in the future are rejected as likely clock or
+  parsing errors.
+- **Severity uses a fixed vocabulary** (`informational`, `low`, `medium`,
+  `high`, `critical`) with a small alias table (`info`, `crit`, ...). Numeric
+  severities are rejected because vendors disagree on what the numbers mean;
+  guessing would introduce silent errors.
+- **One bad record does not fail a batch.** Errors are collected per record with
+  the record index and the offending field.
+
+## Data model (Implemented subset)
+
+`Alert` (see `src/cybersentinel/ingestion/models.py`):
+
+| Field | Type | Notes |
+|---|---|---|
+| `alert_id` | UUID | Assigned by CyberSentinel |
+| `source_alert_id` | str? | ID from the originating system |
+| `timestamp` | datetime (UTC) | Required |
+| `source` | str | Required, lower-cased (e.g. `sysmon`) |
+| `severity` | enum | Required |
+| `title` | str | Required, ≤ 512 chars |
+| `description` | str? | ≤ 10 000 chars |
+| `host`, `user` | str? | Host lower-cased; user case preserved |
+| `process_name`, `process_id`, `parent_process_name`, `command_line` | optional | Process context |
+| `source_ip`, `destination_ip` | IP? | Validated with `ipaddress` |
+| `destination_port` | int? | 0–65535 |
+| `domain`, `file_hash` | str? | Validated in the IOC milestone |
+| `tags` | list[str] | De-duplicated |
+| `raw` | dict | Original record, unmodified |
+| `fingerprint` | str | SHA-256 of canonical raw JSON |
+| `ingested_at` | datetime (UTC) | When CyberSentinel processed it |
+| `ingestion_notes` | list[str] | Assumptions made during normalisation |
+
+The relational schema (Alert, Indicator, EnrichmentResult, DetectionResult,
+Investigation, Report, ...) will be documented here when the storage milestone
+is implemented.

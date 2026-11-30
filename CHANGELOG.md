@@ -47,7 +47,16 @@ All notable changes to this project are documented here. The format follows
   timezone caveats.
 - `cybersentinel correlate` command for one or more alert files.
 
+- MITRE ATT&CK® mapping: pinned, checksummed extract of Enterprise ATT&CK v20.1
+  with a deterministic build script; rules declare mappings with fit,
+  rationale and evidence requirements; findings map to techniques only when
+  that evidence is observed, with confidence = min(finding, fit).
+- `cybersentinel attack` coverage command; ATT&CK details in `detect` output.
+- `docs/attack-mapping.md`, `NOTICE` and MITRE's licence terms.
+
 ### Fixed
+- CLI output no longer crashes on characters the console encoding cannot
+  represent.
 - JSON nesting depth is limited explicitly (64 levels) on every Python version.
 
 ### Security

@@ -39,7 +39,7 @@ flowchart LR
 | `enrichment` | Provider interface, mock provider, VirusTotal provider, caching, rate limits | Implemented |
 | `detection` | YAML rule engine producing evidence-backed, explainable findings | Implemented |
 | `correlation` | Link and group related alerts by host, user, indicator, process lineage and time window, with reasons | Implemented |
-| `attack` | Data-driven MITRE ATT&CK technique metadata and rule mappings | Planned |
+| `attack` | Pinned MITRE ATT&CK® v20.1 technique data and evidence-based mapping | Implemented |
 | `reporting` | Investigation reports separating observed facts from conclusions | Planned |
 | `storage` | SQLAlchemy models and persistence | Planned |
 | `api` | REST endpoints (thin layer over the modules above) | Planned |
@@ -258,6 +258,14 @@ Key decisions:
   mode) are returned with every result.
 - **Cost.** Alerts are sorted and each is compared only with later alerts
   inside the window, so the work grows with alerts x alerts-per-window.
+
+## ATT&CK mapping design (Implemented)
+
+Technique metadata comes from a pinned, checksummed extract of the official
+Enterprise ATT&CK v20.1 STIX bundle. Rules declare mappings with a `fit`,
+a rationale and optional evidence requirements. A technique is attached to
+a finding only when that evidence was observed, and mapping confidence is the
+lower of finding confidence and fit. See [attack-mapping.md](attack-mapping.md).
 
 ## Data model (Implemented subset)
 

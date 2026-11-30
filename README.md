@@ -9,8 +9,8 @@ intelligence enrichment, explainable detection, evidence correlation, MITRE
 ATT&CK mapping and incident reporting.
 
 > **Status: early development (pre-0.1).** Alert ingestion, IOC extraction,
-> threat-intelligence enrichment, explainable detection and event correlation
-> work today, through the CLI. Everything else is listed under [Roadmap](#roadmap) as planned.
+> threat-intelligence enrichment, explainable detection, event correlation and
+> MITRE ATT&CK® mapping work today, through the CLI. Everything else is listed under [Roadmap](#roadmap) as planned.
 > This README only describes features as implemented once they are.
 
 ## Overview
@@ -62,7 +62,8 @@ design principles:
 | `cybersentinel detect` and `cybersentinel rules` CLI | ✅ Implemented |
 | Event correlation: confirmed/potential links with reasons, time window, grouping, timelines | ✅ Implemented |
 | `cybersentinel correlate` CLI (multiple files) | ✅ Implemented |
-| MITRE ATT&CK mapping | Planned |
+| MITRE ATT&CK® mapping: pinned official v20.1 data, evidence-based mappings, coverage view | ✅ Implemented |
+| `cybersentinel attack` coverage CLI | ✅ Implemented |
 | JSON / Markdown reports | Planned |
 | REST API, database, dashboard | Planned |
 
@@ -135,6 +136,7 @@ cybersentinel detect examples/alerts/powershell_encoded.json                    
 cybersentinel detect alerts.json --no-enrich --json                             # rules only, JSON
 cybersentinel rules                                                             # list rules
 cybersentinel correlate export1.json export2.jsonl --window 30                 # related alerts
+cybersentinel attack                                                            # ATT&CK coverage
 ```
 
 Exit codes: `0` all records ingested, `1` some records invalid, `2` the file
@@ -219,11 +221,14 @@ $ cybersentinel detect examples/alerts/powershell_encoded.json
   Confidence: base low; raised to high by 3 corroborating observation(s): ...
   Missing:    The decoded script is not part of the alert. Decode the Base64 (UTF-16LE) ...
   Next step:  Decode the encoded command offline and review what it does.
-  ATT&CK:     T1059.001, T1027
+  ATT&CK:     T1059.001 Command and Scripting Interpreter: PowerShell [Execution] - high (...)
+  ATT&CK:     T1027.010 Obfuscated Files or Information: Command Obfuscation [Stealth] - medium
+              (lower of finding confidence (high) and mapping fit (medium))
 ```
 
 See [docs/detection-rules.md](docs/detection-rules.md) for the rule format and
-catalogue.
+catalogue, and [docs/attack-mapping.md](docs/attack-mapping.md) for how ATT&CK
+mappings are decided.
 
 Correlation of the phishing example. Every link states why the alerts are
 related, and how strongly:
@@ -281,6 +286,8 @@ documented in `docs/research-methodology.md` and `docs/evaluation.md`.
   been evaluated for precision or recall, confidence levels are an ordinal
   step rule rather than calibrated probabilities, and the reputation
   thresholds (3 and 10 sources) are judgements, not measured optima.
+- ATT&CK coverage is 5 techniques across 4 tactics; mapping fit values are
+  the rule author's judgement and have not yet been validated.
 - Correlation compares alerts pairwise within one time window; process
   lineage uses names only (no process IDs), same-named accounts in different
   domains are treated as one user, and grouping can chain alerts that are
@@ -306,12 +313,12 @@ documented in `docs/research-methodology.md` and `docs/evaluation.md`.
 - Threat-intelligence enrichment (mock + VirusTotal), caching, rate limiting
 - Explainable rule-based detection with embedded rule tests
 - Explainable event correlation with timelines
+- Evidence-based MITRE ATT&CK mapping (official v20.1 data)
 
 **In progress**
-- MITRE ATT&CK mapping
+- JSON and Markdown investigation reports
 
 **Planned**
-- MVP: JSON/Markdown investigation reports
 - 0.2: database persistence, investigations, additional providers (e.g. AbuseIPDB), REST API
 - 0.3: dashboard, IOC explorer, investigation timeline, report viewer, Docker
 - 0.4: evaluation dataset, research metrics, robustness testing, evaluation report
@@ -323,4 +330,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Security issues: see [SECURITY.md](SECUR
 
 ## License
 
-[MIT](LICENSE)
+CyberSentinel is released under the [MIT License](LICENSE). It includes an
+extract of MITRE ATT&CK® data: © 2026 The MITRE Corporation. This work is
+reproduced and distributed with the permission of The MITRE Corporation. See
+[NOTICE](NOTICE). CyberSentinel is not affiliated with or endorsed by MITRE.

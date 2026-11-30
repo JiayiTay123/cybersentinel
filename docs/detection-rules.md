@@ -30,7 +30,7 @@ A **finding** (`DetectionResult`) contains:
 | `missing_information` | Data the rule could not check for this alert |
 | `recommendations` | What an analyst should investigate next |
 | `limitations` | Known false-positive and false-negative sources |
-| `attack_techniques` | MITRE ATT&CK technique IDs the rule is designed around |
+| `attack_techniques` | MITRE ATT&CK® technique IDs whose mapping evidence was observed (details via the `attack` module) |
 
 ## Severity, confidence and evidence are separate
 
@@ -60,7 +60,11 @@ severity: medium               # informational | low | medium | high | critical
 confidence:
   base: low                    # starting level when only required conditions match
   max: high                    # ceiling after corroboration
-attack: [T1059.001]            # technique IDs (validated format)
+attack:                        # evidence-based ATT&CK mappings (see attack-mapping.md)
+  - technique: T1059.001
+    fit: high                  # how directly the evidence demonstrates the technique
+    rationale: Why this evidence shows the technique.
+    requires: []               # corroborating condition descriptions that must match
 
 required:                      # ALL must match for the rule to trigger
   - field: process_name
@@ -117,16 +121,15 @@ fails if evaluation is slow.
 
 | ID | Title | Severity | Confidence (base → max) | ATT&CK |
 |---|---|---|---|---|
-| CS-WIN-001 | PowerShell started with an encoded command | medium | low → high | T1059.001, T1027 |
+| CS-WIN-001 | PowerShell started with an encoded command | medium | low → high | T1059.001; T1027.010 if a payload is present |
 | CS-WIN-002 | Possible LSASS memory dump (credential access) | high | medium → high | T1003.001 |
 | CS-WIN-003 | Office application started a script interpreter or system utility | high | medium → high | T1204.002 |
 | CS-WIN-004 | User and privilege discovery with whoami | low | low → medium | T1033 |
-| CS-WIN-005 | Executable run from a user's Downloads or Temp folder | medium | low → high | T1204.002 |
+| CS-WIN-005 | Executable run from a user's Downloads or Temp folder | medium | low → high | T1204.002 if the hash is flagged |
 | CS-TI-001 | Indicator reported malicious by multiple threat-intelligence sources | medium | medium → high | none (reputation is not a behaviour) |
 
-ATT&CK IDs here record what each rule was designed to detect. Validating
-them against the official ATT&CK dataset, and mapping only when the evidence
-supports it, is the next milestone.
+Mappings are validated against the official ATT&CK v20.1 data and applied
+only when their evidence is observed; see [attack-mapping.md](attack-mapping.md).
 
 ### Threshold choices
 
@@ -142,10 +145,12 @@ detection counts from different providers are not comparable.
    a new unique ID.
 2. Write the rationale and limitations first: what makes the behaviour
    suspicious, and when it is legitimate.
-3. Add `tests` covering a clear trigger, a near-miss that must not trigger,
+3. Declare ATT&CK mappings with a fit and rationale, then regenerate the
+   ATT&CK extract (`scripts/build_attack_subset.py`) if you used a new technique.
+4. Add `tests` covering a clear trigger, a near-miss that must not trigger,
    and (if relevant) the expected confidence.
-4. Run `pytest tests/unit/test_detection_rules.py`.
-5. Check the rule with `cybersentinel rules` and an example alert using
+5. Run `pytest tests/unit/test_detection_rules.py tests/unit/test_attack_mapping.py`.
+6. Check the rule with `cybersentinel rules` and an example alert using
    `cybersentinel detect`.
 
 Rules can also be loaded from another directory:

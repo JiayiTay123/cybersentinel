@@ -1,6 +1,8 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout.tsx'
+import { AlertDetailPage, AlertList } from './pages/Alerts.tsx'
 import Dashboard from './pages/Dashboard.tsx'
+import { IndicatorDetailPage, IndicatorList } from './pages/Indicators.tsx'
 
 function NotFound() {
   return (
@@ -16,6 +18,10 @@ export function AppRoutes() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Dashboard />} />
+        <Route path="alerts" element={<AlertList />} />
+        <Route path="alerts/:alertId" element={<AlertDetailPage />} />
+        <Route path="indicators" element={<IndicatorList />} />
+        <Route path="indicators/:indicatorId" element={<IndicatorDetailPage />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

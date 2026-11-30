@@ -8,10 +8,11 @@ An open-source security alert investigation platform for IOC extraction, threat
 intelligence enrichment, explainable detection, evidence correlation, MITRE
 ATT&CK mapping and incident reporting.
 
-> **Status: MVP complete (pre-release).** The full investigation pipeline
-> works through the CLI: ingestion, IOC extraction, threat-intelligence
-> enrichment, explainable detection, correlation, MITRE ATT&CK® mapping and
-> JSON/Markdown reports. Persistence, the REST API and the dashboard are planned. Everything else is listed under [Roadmap](#roadmap) as planned.
+> **Status: MVP complete; version 0.2 in progress.** The full investigation
+> pipeline works through the CLI and a REST API with SQLite persistence:
+> ingestion, IOC extraction, threat-intelligence enrichment, explainable
+> detection, correlation, MITRE ATT&CK® mapping and JSON/Markdown reports.
+> The dashboard is planned. Everything else is listed under [Roadmap](#roadmap) as planned.
 > This README only describes features as implemented once they are.
 
 ## Overview
@@ -67,7 +68,10 @@ design principles:
 | `cybersentinel attack` coverage CLI | ✅ Implemented |
 | JSON and Markdown investigation reports (facts vs analysis, evidence hashes, safe Markdown) | ✅ Implemented |
 | `cybersentinel report` CLI | ✅ Implemented |
-| REST API, database, dashboard | Planned |
+| SQLite persistence (SQLAlchemy) for alerts, indicators, enrichment, findings, investigations, reports | ✅ Implemented |
+| REST API (FastAPI) with OpenAPI docs, pagination, validation, optional API key | ✅ Implemented |
+| `cybersentinel import` and `cybersentinel serve` | ✅ Implemented |
+| Web dashboard | Planned |
 
 ## Architecture
 
@@ -107,6 +111,10 @@ Configuration comes from environment variables; see [.env.example](.env.example)
 | `CYBERSENTINEL_LOG_LEVEL` | `INFO` | Log verbosity (logs go to stderr) |
 | `CYBERSENTINEL_MAX_INPUT_BYTES` | `10485760` | Largest alert file accepted |
 | `CYBERSENTINEL_FUTURE_TOLERANCE_SECONDS` | `300` | Allowed clock skew for future timestamps |
+| `CYBERSENTINEL_DATABASE_URL` | `sqlite:///cybersentinel.db` | Database for `import` and the API |
+| `CYBERSENTINEL_CORS_ORIGINS` | Vite dev server | Browser origins allowed to call the API |
+| `CYBERSENTINEL_ENRICHMENT_PROVIDERS` | `mock` | Providers the API uses by default |
+| `CYBERSENTINEL_API_KEY` | none | Optional `X-API-Key` secret; required for non-loopback `serve` |
 | `VIRUSTOTAL_API_KEY` | none | Needed only for `--provider virustotal` |
 
 The CLI also reads a `.env` file in the current directory (it is git-ignored).
@@ -140,7 +148,13 @@ cybersentinel rules                                                             
 cybersentinel correlate export1.json export2.jsonl --window 30                 # related alerts
 cybersentinel attack                                                            # ATT&CK coverage
 cybersentinel report alerts.json --format both --output reports/                # investigation report
+cybersentinel import alerts.json                                                # store in the database
+cybersentinel serve                                                             # REST API, docs at /docs
 ```
+
+The REST API exposes the same pipeline for stored alerts and investigations;
+see [docs/api.md](docs/api.md) and the database schema in
+[docs/database.md](docs/database.md).
 
 Exit codes: `0` all records ingested, `1` some records invalid, `2` the file
 could not be used.
@@ -301,6 +315,8 @@ documented in `docs/research-methodology.md` and `docs/evaluation.md`.
   thresholds (3 and 10 sources) are judgements, not measured optima.
 - ATT&CK coverage is 5 techniques across 4 tactics; mapping fit values are
   the rule author's judgement and have not yet been validated.
+- The API has at most one shared key (no user accounts or roles), no TLS of
+  its own and no client rate limiting; schema migrations are not set up yet.
 - Reports cover one analysis run; there is no stored case history yet, and
   no PDF output.
 - Correlation compares alerts pairwise within one time window; process
@@ -330,12 +346,13 @@ documented in `docs/research-methodology.md` and `docs/evaluation.md`.
 - Explainable event correlation with timelines
 - Evidence-based MITRE ATT&CK mapping (official v20.1 data)
 - JSON and Markdown investigation reports (**MVP complete**)
+- SQLite persistence and REST API
 
 **In progress**
-- Version 0.2: database persistence and REST API
+- Version 0.3: web dashboard
 
 **Planned**
-- 0.2: database persistence, investigations, additional providers (e.g. AbuseIPDB), REST API
+- 0.2 (remaining): additional threat-intelligence providers (e.g. AbuseIPDB)
 - 0.3: dashboard, IOC explorer, investigation timeline, report viewer, Docker
 - 0.4: evaluation dataset, research metrics, robustness testing, evaluation report
 - 1.0: released only when functionality, tests and documentation are complete

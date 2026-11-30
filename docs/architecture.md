@@ -42,8 +42,9 @@ flowchart LR
 | `attack` | Pinned MITRE ATT&CK® v20.1 technique data and evidence-based mapping | Implemented |
 | `pipeline` | Chains all stages; shared by CLI, reports and the future API | Implemented |
 | `reporting` | JSON and Markdown investigation reports separating observed facts from conclusions | Implemented |
-| `storage` | SQLAlchemy models and persistence | Planned |
-| `api` | REST endpoints (thin layer over the modules above) | Planned |
+| `storage` | SQLAlchemy models, repository and SQLite persistence | Implemented |
+| `service` | Application operations used by the API (import, enrich, investigate, report) | Implemented |
+| `api` | FastAPI REST endpoints (thin layer over the service layer) | Implemented |
 
 **Design rule:** business logic lives in the domain modules. The CLI and the
 future API are thin adapters that call into them, so every capability can be
@@ -276,6 +277,22 @@ sections, generated limitations, evidence references and reproducibility
 data; renderers produce JSON or safely escaped Markdown. See
 [reporting.md](reporting.md).
 
+## Persistence and API design (Implemented)
+
+```mermaid
+flowchart LR
+    C[HTTP client] --> M[middleware<br/>size limit · CORS · headers · API key]
+    M --> R[routes<br/>validation · schemas]
+    R --> S[service<br/>one unit of work per call]
+    S --> P[pipeline / domain modules]
+    S --> D[repository] --> DB[(SQLite)]
+```
+
+Routes contain no business logic; the service layer validates with the
+domain modules, persists through the repository and commits. The same
+pipeline that powers the CLI analyses investigations, so API and CLI results
+match. See [api.md](api.md) and [database.md](database.md).
+
 ## Data model (Implemented subset)
 
 `Alert` (see `src/cybersentinel/ingestion/models.py`):
@@ -300,6 +317,5 @@ data; renderers produce JSON or safely escaped Markdown. See
 | `ingested_at` | datetime (UTC) | When CyberSentinel processed it |
 | `ingestion_notes` | list[str] | Assumptions made during normalisation |
 
-The relational schema (Alert, Indicator, EnrichmentResult, DetectionResult,
-Investigation, Report, ...) will be documented here when the storage milestone
-is implemented.
+The relational schema is documented in [database.md](database.md) and the
+REST API in [api.md](api.md).

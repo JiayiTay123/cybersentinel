@@ -63,6 +63,18 @@ All notable changes to this project are documented here. The format follows
 - `cybersentinel report` command and a sample report in `examples/reports/`.
 - SHA-256 and size of each ingested file.
 
+- SQLite persistence (SQLAlchemy 2.0): alerts, indicators and associations,
+  enrichment history, rules, detection results, investigations and reports,
+  with foreign keys, indexes and idempotent import by event fingerprint.
+- Service layer for import, enrichment (with 24-hour reuse), investigations,
+  analysis and report generation.
+- REST API (FastAPI) with the documented endpoints, pagination, OpenAPI docs,
+  uniform error responses, optional API key, CORS allow-list, body-size
+  limits and security headers.
+- `cybersentinel import` and `cybersentinel serve` (loopback by default;
+  network binding requires an API key).
+- `docs/api.md` and `docs/database.md`.
+
 ### Fixed
 - CLI output no longer crashes on characters the console encoding cannot
   represent.

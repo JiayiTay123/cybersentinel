@@ -8,6 +8,7 @@ Usage::
     cybersentinel enrich examples/alerts/phishing_defanged.json --provider mock
     cybersentinel detect examples/alerts/phishing_defanged.json
     cybersentinel rules
+    cybersentinel correlate export1.json export2.jsonl --window 30
 
 Exit codes: 0 = every record ingested, 1 = some records were invalid,
 2 = the file (or configuration) could not be used at all.
@@ -22,10 +23,17 @@ import re
 import sys
 import uuid
 from collections.abc import Sequence
+from datetime import timedelta
 from pathlib import Path
 
 from cybersentinel import __version__
 from cybersentinel.config import ConfigError, Settings, load_env_file
+from cybersentinel.correlation import (
+    CorrelationResult,
+    CorrelationSettings,
+    Correlator,
+    LinkStrength,
+)
 from cybersentinel.detection import (
     DetectionEngine,
     DetectionResult,
@@ -134,6 +142,36 @@ def _build_parser() -> argparse.ArgumentParser:
 
     rules = commands.add_parser("rules", help="list the detection rules that would be used")
     add_rules_argument(rules)
+
+    correlate = commands.add_parser(
+        "correlate", help="group related alerts from one or more files, with reasons"
+    )
+    correlate.add_argument("paths", nargs="+", metavar="path", help="alert file(s)")
+    correlate.add_argument(
+        "--source", help="source name to use for alerts that do not specify one (e.g. splunk)"
+    )
+    correlate.add_argument(
+        "--json", action="store_true", help="print the full result as JSON instead of a summary"
+    )
+    correlate.add_argument(
+        "--window",
+        type=int,
+        default=60,
+        metavar="MINUTES",
+        help="maximum time between two alerts for them to be linked (default: 60)",
+    )
+    correlate.add_argument(
+        "--confirmed-only",
+        action="store_true",
+        help="build groups from confirmed links only (potential links are still listed)",
+    )
+    correlate.add_argument(
+        "--ignore-indicator",
+        action="append",
+        default=[],
+        metavar="TYPE:VALUE",
+        help="indicator that must not link alerts, e.g. domain:windowsupdate.com (repeatable)",
+    )
     return parser
 
 
@@ -370,6 +408,83 @@ def _run_detect(args: argparse.Namespace, ingestion: IngestionResult) -> None:
     )
 
 
+def _short(alert_id: uuid.UUID) -> str:
+    return str(alert_id)[:8]
+
+
+def _print_correlation(
+    files: list[str], alerts: dict[uuid.UUID, Alert], result: CorrelationResult
+) -> None:
+    confirmed = sum(1 for link in result.links if link.strength is LinkStrength.CONFIRMED)
+    window = int(result.settings.window.total_seconds() // 60)
+    print(
+        f"Files: {safe(', '.join(files))}  alerts: {result.alerts_considered}  "
+        f"window: {window} min  groups: {len(result.groups)}  "
+        f"unrelated: {len(result.unrelated_alert_ids)}  links: {len(result.links)} "
+        f"({confirmed} confirmed, {len(result.links) - confirmed} potential)"
+    )
+    for number, group in enumerate(result.groups, start=1):
+        print(f"\nGroup {number} [{group.strength.value.upper()}] {safe(group.summary)}")
+        print("  Timeline:")
+        for entry in group.timeline:
+            context = [f"host={entry.host}"] if entry.host else []
+            if entry.user:
+                context.append(f"user={entry.user}")
+            print(
+                safe(
+                    f"    {entry.timestamp:%Y-%m-%dT%H:%M:%SZ}  [{_short(entry.alert_id)}] "
+                    f"{entry.source:<14} {entry.title}  " + " ".join(context)
+                ).rstrip()
+            )
+        print("  Why these alerts are linked:")
+        for link in group.links:
+            minutes, seconds = divmod(int(link.time_gap_seconds), 60)
+            print(
+                f"    [{_short(link.earlier)}] -> [{_short(link.later)}] "
+                f"(+{minutes}m {seconds}s) {link.strength.value}"
+            )
+            for reason in link.reasons:
+                print(safe(f"      - {reason.kind.value}: {reason.detail}"))
+            for note in link.notes:
+                print(f"      ! {note}")
+    if result.unrelated_alert_ids:
+        print("\nUnrelated alerts (no link to any other alert within the window):")
+        for alert_id in result.unrelated_alert_ids:
+            a = alerts[alert_id]
+            print(safe(f"    {a.timestamp:%Y-%m-%dT%H:%M:%SZ}  [{_short(alert_id)}] {a.title}"))
+    print(
+        "\nconfirmed = a specific shared fact links the alerts; potential = shared context "
+        "only.\nNeither establishes that the alerts are malicious or part of one incident."
+    )
+
+
+def _run_correlate(args: argparse.Namespace, settings: Settings) -> int:
+    if args.window < 0:
+        raise _UsageError("error: --window must be zero or more minutes")
+    invalid = False
+    alerts: list[Alert] = []
+    for path in args.paths:
+        ingestion = ingest_file(path, settings=settings, default_source=args.source)
+        invalid = invalid or not ingestion.ok
+        alerts.extend(ingestion.alerts)
+
+    correlator = Correlator(
+        CorrelationSettings(
+            window=timedelta(minutes=args.window),
+            group_potential_links=not args.confirmed_only,
+            ignored_indicators=frozenset(v.strip().lower() for v in args.ignore_indicator),
+        )
+    )
+    result = correlator.correlate(alerts, extract_from_alerts(alerts).observations)
+    if args.json:
+        print(result.model_dump_json(indent=2))
+    else:
+        _print_correlation(
+            [Path(p).name for p in args.paths], {a.alert_id: a for a in alerts}, result
+        )
+    return EXIT_INVALID_RECORDS if invalid else EXIT_OK
+
+
 def _run_rules(args: argparse.Namespace) -> None:
     for rule in _load_rule_set(args):
         attack = ", ".join(rule.attack) or "-"
@@ -399,6 +514,8 @@ def main(argv: Sequence[str] | None = None, *, env_file: str | None = ".env") ->
         if args.command == "rules":
             _run_rules(args)
             return EXIT_OK
+        if args.command == "correlate":
+            return _run_correlate(args, settings)
         ingestion = ingest_file(args.path, settings=settings, default_source=args.source)
         _dispatch(args, ingestion)
     except InputFileError as exc:

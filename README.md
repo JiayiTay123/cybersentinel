@@ -8,11 +8,12 @@ An open-source security alert investigation platform for IOC extraction, threat
 intelligence enrichment, explainable detection, evidence correlation, MITRE
 ATT&CK mapping and incident reporting.
 
-> **Status: MVP complete; version 0.2 in progress.** The full investigation
-> pipeline works through the CLI and a REST API with SQLite persistence:
-> ingestion, IOC extraction, threat-intelligence enrichment, explainable
-> detection, correlation, MITRE ATT&CK® mapping and JSON/Markdown reports.
-> The dashboard is planned. Everything else is listed under [Roadmap](#roadmap) as planned.
+> **Status: pre-release (versions 0.1-0.3 features largely complete).** The full
+> investigation pipeline works through the CLI, a REST API with SQLite
+> persistence and a React dashboard: ingestion, IOC extraction,
+> threat-intelligence enrichment, explainable detection, correlation, MITRE
+> ATT&CK® mapping and JSON/Markdown reports. Docker packaging and the research
+> evaluation are planned. Everything else is listed under [Roadmap](#roadmap) as planned.
 > This README only describes features as implemented once they are.
 
 ## Overview
@@ -71,7 +72,7 @@ design principles:
 | SQLite persistence (SQLAlchemy) for alerts, indicators, enrichment, findings, investigations, reports | ✅ Implemented |
 | REST API (FastAPI) with OpenAPI docs, pagination, validation, optional API key | ✅ Implemented |
 | `cybersentinel import` and `cybersentinel serve` | ✅ Implemented |
-| Web dashboard | Planned |
+| Web dashboard (React + TypeScript): overview, alert and IOC explorers, investigation workspace, report viewer | ✅ Implemented |
 
 ## Architecture
 
@@ -100,6 +101,15 @@ cd cybersentinel
 python -m venv .venv
 # Windows: .venv\Scripts\activate    Linux/macOS: source .venv/bin/activate
 pip install -e ".[dev]"
+```
+
+### Dashboard (optional)
+
+Requires Node.js LTS. See [docs/dashboard.md](docs/dashboard.md).
+
+```bash
+cybersentinel serve            # terminal 1: API on 127.0.0.1:8000
+cd frontend && npm ci && npm run dev   # terminal 2: http://127.0.0.1:5173
 ```
 
 ## Configuration
@@ -283,16 +293,24 @@ phishing example:
 
 ## Screenshots
 
-Screenshots will be added when the dashboard exists. Until then, the CLI output
-above is the interface.
+The dashboard below shows only the synthetic example data from `examples/`.
+
+![Dashboard overview](docs/screenshots/dashboard.jpg)
+
+![Investigation workspace: related activity with link reasons](docs/screenshots/investigation-correlation.jpg)
+
+![Investigation workspace: evidence-based ATT&CK mapping and recommendations](docs/screenshots/investigation-attack.jpg)
+
+![Report viewer with SHA-256 integrity check](docs/screenshots/report-viewer.jpg)
 
 ## Testing
 
 ```bash
-pytest            # unit tests
+pytest            # backend unit and API integration tests
 ruff check .      # lint (includes bandit security rules)
 ruff format --check .
 mypy              # strict type checking
+cd frontend && npm run typecheck && npm run lint && npm test   # dashboard
 ```
 
 ## Research methodology
@@ -315,6 +333,8 @@ documented in `docs/research-methodology.md` and `docs/evaluation.md`.
   thresholds (3 and 10 sources) are judgements, not measured optima.
 - ATT&CK coverage is 5 techniques across 4 tactics; mapping fit values are
   the rule author's judgement and have not yet been validated.
+- The dashboard runs from the Vite dev server (no production hosting yet) and
+  keeps an API key, if used, in sessionStorage.
 - The API has at most one shared key (no user accounts or roles), no TLS of
   its own and no client rate limiting; schema migrations are not set up yet.
 - Reports cover one analysis run; there is no stored case history yet, and
@@ -347,13 +367,13 @@ documented in `docs/research-methodology.md` and `docs/evaluation.md`.
 - Evidence-based MITRE ATT&CK mapping (official v20.1 data)
 - JSON and Markdown investigation reports (**MVP complete**)
 - SQLite persistence and REST API
+- Web dashboard: overview, alert and IOC explorers, investigation workspace, report viewer
 
 **In progress**
-- Version 0.3: web dashboard
+- Version 0.3 (remaining): Docker packaging
 
 **Planned**
 - 0.2 (remaining): additional threat-intelligence providers (e.g. AbuseIPDB)
-- 0.3: dashboard, IOC explorer, investigation timeline, report viewer, Docker
 - 0.4: evaluation dataset, research metrics, robustness testing, evaluation report
 - 1.0: released only when functionality, tests and documentation are complete
 

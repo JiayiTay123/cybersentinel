@@ -45,6 +45,7 @@ flowchart LR
 | `storage` | SQLAlchemy models, repository and SQLite persistence | Implemented |
 | `service` | Application operations used by the API (import, enrich, investigate, report) | Implemented |
 | `api` | FastAPI REST endpoints (thin layer over the service layer) | Implemented |
+| `frontend/` | React + TypeScript dashboard consuming the REST API | Implemented |
 
 **Design rule:** business logic lives in the domain modules. The CLI and the
 future API are thin adapters that call into them, so every capability can be
@@ -292,6 +293,12 @@ Routes contain no business logic; the service layer validates with the
 domain modules, persists through the repository and commits. The same
 pipeline that powers the CLI analyses investigations, so API and CLI results
 match. See [api.md](api.md) and [database.md](database.md).
+
+## Dashboard (Implemented)
+
+A React + TypeScript single-page app (Vite) in `frontend/` calls the REST
+API under `/api`, which the dev server proxies to `cybersentinel serve`.
+See [dashboard.md](dashboard.md).
 
 ## Data model (Implemented subset)
 

@@ -75,7 +75,17 @@ All notable changes to this project are documented here. The format follows
   network binding requires an API key).
 - `docs/api.md` and `docs/database.md`.
 
+- `GET /stats` dashboard statistics endpoint.
+- React + TypeScript dashboard (`frontend/`): overview with severity bar
+  lists, alert explorer, IOC explorer with on-demand enrichment,
+  investigation workspace (analysis, timeline, correlation, findings,
+  ATT&CK, recommendations, reports) and a report viewer with in-browser
+  SHA-256 verification and downloads; component tests with Vitest.
+- CI job for the dashboard (audit, type check, lint, tests, build).
+- `docs/dashboard.md` and README screenshots.
+
 ### Fixed
+- API-generated Markdown reports explain why there are no evidence files.
 - CLI output no longer crashes on characters the console encoding cannot
   represent.
 - JSON nesting depth is limited explicitly (64 levels) on every Python version.

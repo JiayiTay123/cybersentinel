@@ -104,4 +104,4 @@ belong to the same ground-truth incident.
 
 - Alerts ingested: 530 of 530 valid records (all valid ingested: True; no malformed record ingested: True)
 - Invalid records reported: 25 (expected 25); duplicates reported: 20 (expected 20)
-- Pipeline wall-clock (enrich, detect, map, correlate): median 0.0599 s over 5 runs (0.113 ms per alert); ingestion 0.1078 s
+- Pipeline wall-clock (enrich, detect, map, correlate): median 0.0615 s over 5 runs (0.116 ms per alert); ingestion 0.1252 s

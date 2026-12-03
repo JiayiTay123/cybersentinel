@@ -332,7 +332,10 @@ def evaluate(dataset: Dataset, alerts_path: Path, *, repeats: int = 3) -> Evalua
     benign_mapped = [i for i in ids if not labels[i].malicious and predicted_techniques[i]]
     out_of_coverage = Counter(t for i in ids for t in labels[i].out_of_coverage_techniques)
     attack_summary = {
-        "micro": overlap_all.summary(),
+        # tn and the false-positive rate are undefined for open label sets.
+        "micro": {
+            k: v for k, v in overlap_all.summary().items() if k not in {"tn", "false_positive_rate"}
+        },
         "malicious_alerts": len(malicious_ids),
         "exact_match_malicious": exact,
         "exact_match_rate_malicious": round(exact / len(malicious_ids), 4),

@@ -407,12 +407,10 @@
   "micro": {
    "tp": 132,
    "fp": 70,
-   "tn": 0,
    "fn": 38,
    "precision": 0.6535,
    "recall": 0.7765,
-   "f1": 0.7097,
-   "false_positive_rate": 1.0
+   "f1": 0.7097
   },
   "malicious_alerts": 170,
   "exact_match_malicious": 147,
@@ -429,16 +427,16 @@
  },
  "timing": {
   "repeats": 5,
-  "pipeline_seconds_median": 0.0584,
+  "pipeline_seconds_median": 0.0607,
   "pipeline_seconds_all": [
-   0.0637,
-   0.0674,
-   0.0584,
-   0.0583,
-   0.0576
+   0.0643,
+   0.0676,
+   0.0589,
+   0.0598,
+   0.0607
   ],
-  "per_alert_ms_median": 0.11,
-  "ingestion_seconds": 0.0718,
+  "per_alert_ms_median": 0.114,
+  "ingestion_seconds": 0.0943,
   "note": "Wall-clock time on the machine below; not comparable across machines."
  }
 }

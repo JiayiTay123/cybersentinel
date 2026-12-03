@@ -23,6 +23,8 @@ jobs:
           cache: pip
       - name: Install
         run: pip install -e ".[dev]"
+      - name: Audit dependencies for known vulnerabilities
+        run: pip-audit --skip-editable
       - name: Lint
         run: |
           ruff check .

@@ -37,6 +37,7 @@ dev = [
     "mypy>=1.10",
     "types-PyYAML",
     "httpx2",  # preferred by starlette.testclient for API tests
+    "pip-audit",
 ]
 
 [project.scripts]

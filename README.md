@@ -103,6 +103,11 @@ python -m venv .venv
 pip install -e ".[dev]"
 ```
 
+On Windows with several Python versions installed, choose one explicitly,
+for example `py -3.12 -m venv .venv`.
+
+A walkthrough for presenting the project is in [docs/demo.md](docs/demo.md).
+
 ### Dashboard (optional)
 
 Requires Node.js LTS. See [docs/dashboard.md](docs/dashboard.md).

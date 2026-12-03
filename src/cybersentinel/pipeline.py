@@ -102,9 +102,14 @@ def enrichment_by_alert(
 
 
 def run_enrichment(
-    options: PipelineOptions, extraction: ExtractionResult
+    options: PipelineOptions,
+    extraction: ExtractionResult,
+    providers: Sequence[ThreatIntelProvider] | None = None,
 ) -> tuple[list[EnrichmentResult], int]:
-    providers = build_providers(options.providers)
+    """Enrich every extracted indicator. ``providers`` overrides the
+    providers named in ``options`` (used by the evaluation harness)."""
+    if providers is None:
+        providers = build_providers(options.providers)
     cache = EnrichmentCache(options.cache_path) if options.cache_path else EnrichmentCache()
     try:
         enricher = Enricher(providers, cache, max_lookups=options.max_lookups)
@@ -147,6 +152,7 @@ def analyze_alerts(
     inputs: Sequence[IngestionResult] = (),
     rules: Sequence[DetectionRule] | None = None,
     started: datetime | None = None,
+    providers: Sequence[ThreatIntelProvider] | None = None,
 ) -> AnalysisResult:
     """Run every stage after ingestion over already-validated alerts
     (e.g. alerts loaded from the database by the REST API)."""
@@ -160,7 +166,7 @@ def analyze_alerts(
     enrichment: list[EnrichmentResult] = []
     requests = 0
     if options.enrich:
-        enrichment, requests = run_enrichment(options, extraction)
+        enrichment, requests = run_enrichment(options, extraction, providers)
     per_alert = enrichment_by_alert(alerts, extraction, enrichment)
 
     engine = DetectionEngine(rules)

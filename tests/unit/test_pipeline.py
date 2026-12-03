@@ -58,3 +58,17 @@ def test_options_validation() -> None:
         PipelineOptions(max_lookups=-1)
     with pytest.raises(ValueError, match="unknown provider"):
         build_providers(["shodan"])
+
+
+def test_analyze_alerts_accepts_provider_objects() -> None:
+    from cybersentinel.enrichment.mock import MockProvider, MockRecord
+    from cybersentinel.ingestion.loader import ingest_file
+    from cybersentinel.pipeline import analyze_alerts
+
+    alerts = ingest_file(PHISHING, now=NOW).alerts
+    custom = MockProvider(
+        [MockRecord(type="domain", value="pay-portal.example", detections=9, total_sources=10)]
+    )
+    result = analyze_alerts(alerts, PipelineOptions(max_lookups=None), providers=[custom])
+    flagged = {r.indicator.value for r in result.enrichment if r.detections}
+    assert flagged == {"pay-portal.example"}

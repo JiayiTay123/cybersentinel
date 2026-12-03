@@ -74,3 +74,15 @@ def test_serve_allows_network_bind_with_api_key(monkeypatch: pytest.MonkeyPatch)
     )
     assert main(["serve", "--host", "0.0.0.0", "--port", "9000"], env_file=None) == EXIT_OK
     assert calls["port"] == 9000
+
+
+def test_serve_unauthenticated_network_bind_requires_explicit_opt_in(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    calls: dict[str, Any] = {}
+    monkeypatch.setattr("uvicorn.run", lambda app, **kwargs: calls.update(kwargs))
+    monkeypatch.setattr(cli.Settings, "from_env", classmethod(lambda cls: Settings()))
+    code = main(["serve", "--host", "0.0.0.0", "--allow-unauthenticated"], env_file=None)
+    assert code == EXIT_OK
+    assert calls["host"] == "0.0.0.0"
+    assert "WARNING: listening on 0.0.0.0 without an API key" in capsys.readouterr().err

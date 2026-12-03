@@ -189,6 +189,12 @@ def _build_parser() -> argparse.ArgumentParser:
     serve = commands.add_parser("serve", help="run the REST API server")
     serve.add_argument("--host", default="127.0.0.1", help="bind address (default: 127.0.0.1)")
     serve.add_argument("--port", type=int, default=8000, help="port (default: 8000)")
+    serve.add_argument(
+        "--allow-unauthenticated",
+        action="store_true",
+        help="allow a non-loopback bind without an API key; ONLY for a private container "
+        "network whose port is not published (e.g. behind the Docker Compose dashboard)",
+    )
 
     correlate = commands.add_parser(
         "correlate", help="group related alerts from one or more files, with reasons"
@@ -556,9 +562,15 @@ def _run_import(args: argparse.Namespace, settings: Settings) -> int:
 
 def _run_serve(args: argparse.Namespace, settings: Settings) -> int:
     if args.host not in _LOOPBACK and settings.api_key is None:
-        raise _UsageError(
-            f"refusing to listen on {args.host} without authentication: set "
-            "CYBERSENTINEL_API_KEY (16+ characters) or bind to 127.0.0.1"
+        if not args.allow_unauthenticated:
+            raise _UsageError(
+                f"refusing to listen on {args.host} without authentication: set "
+                "CYBERSENTINEL_API_KEY (16+ characters) or bind to 127.0.0.1"
+            )
+        print(
+            f"WARNING: listening on {args.host} without an API key. This is only safe on a "
+            "private container network whose port is not published.",
+            file=sys.stderr,
         )
     import uvicorn
 

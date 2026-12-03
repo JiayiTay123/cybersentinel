@@ -8,11 +8,10 @@ An open-source security alert investigation platform for IOC extraction, threat
 intelligence enrichment, explainable detection, evidence correlation, MITRE
 ATT&CK mapping and incident reporting.
 
-> **Status: pre-release (versions 0.1-0.3 complete).** The full investigation
+> **Status: pre-release (versions 0.1-0.4 complete).** The full investigation
 > pipeline works through the CLI, a REST API with SQLite persistence, a React
-> dashboard and Docker Compose: ingestion, IOC extraction, threat-intelligence
-> enrichment, explainable detection, correlation, MITRE ATT&CK® mapping and
-> JSON/Markdown reports. The research evaluation is next; see [Roadmap](#roadmap).
+> dashboard and Docker Compose, and has been evaluated on a labelled synthetic
+> dataset ([results](docs/evaluation.md)). See [Roadmap](#roadmap) for what is next.
 > This README only describes features as implemented once they are.
 
 ## Overview
@@ -73,6 +72,7 @@ design principles:
 | `cybersentinel import` and `cybersentinel serve` | ✅ Implemented |
 | Web dashboard (React + TypeScript): overview, alert and IOC explorers, investigation workspace, report viewer | ✅ Implemented |
 | Docker images and Compose stack (hardened containers, smoke-tested in CI) | ✅ Implemented |
+| Reproducible evaluation: labelled synthetic dataset generator, six experiments, `cybersentinel evaluate` | ✅ Implemented |
 
 ## Architecture
 
@@ -339,11 +339,45 @@ cd frontend && npm run typecheck && npm run lint && npm test   # dashboard
 
 ## Research methodology
 
-Planned research question: *Can automated IOC enrichment and evidence
-correlation improve security investigation efficiency while maintaining
-acceptable detection accuracy?* The methodology, dataset and results will be
-documented in `docs/research-methodology.md` and `docs/evaluation.md`.
-**No evaluation has been performed yet**, so no results are reported.
+Research question: *Can automated IOC enrichment and evidence correlation
+improve security investigation efficiency while maintaining acceptable
+detection accuracy?*
+
+CyberSentinel is evaluated offline on a deterministic, labelled synthetic
+dataset (530 valid alerts per seed: 170 malicious in 95 incidents, 360 benign
+including deliberate look-alikes, plus malformed records, broken lines and
+duplicates). It runs through the same pipeline as the CLI and API. Six
+experiments measure detection accuracy, the effect of enrichment, robustness
+to enrichment failures, correlation quality, ATT&CK mapping accuracy, and
+ingestion and processing time. See
+[docs/research-methodology.md](docs/research-methodology.md) and the full
+[research report](docs/research-report.md).
+
+```bash
+cybersentinel evaluate --seed 42 --repeats 5   # regenerates data/evaluation/ and evaluation/results/
+```
+
+## Evaluation
+
+Measured on seed 42 (ranges over seeds 42, 7 and 2026 in
+[docs/evaluation.md](docs/evaluation.md)):
+
+| Measure | Result |
+|---|---|
+| Detection at confidence ≥ medium | precision 0.820, recall 0.806, F1 0.813, false-positive rate 0.083 |
+| Same, without threat-intelligence enrichment | precision 0.765, recall 0.382, F1 0.510 |
+| Correlation, 60 min, confirmed links only | pair precision 1.000, recall 0.500, 9.4% fewer triage units |
+| Correlation, 60 min, all links | pair precision 0.709, recall 1.000, 20.6% fewer triage units |
+| Link precision: confirmed vs potential | 1.000 vs 0.588 |
+| ATT&CK mapping | precision 0.657, recall 0.788 |
+| Obfuscated PowerShell (evasion) | 0 of 15 detected |
+| Processing time | about 0.11 ms per alert (excluding network and API rate limits) |
+
+The evaluation also found a real bug: a dump file name was extracted as a
+domain and linked unrelated incidents; it was fixed. **These results come from
+synthetic data written by the same author as the rules.** They show the
+system behaves as designed, not that it detects real attacks, and analyst
+efficiency was not measured. See [docs/limitations.md](docs/limitations.md).
 
 ## Limitations
 
@@ -351,12 +385,14 @@ documented in `docs/research-methodology.md` and `docs/evaluation.md`.
 - Duplicate detection finds exact duplicates only.
 - Timezone-naive timestamps are assumed to be UTC (and flagged as such).
 - Numeric severities are rejected rather than guessed.
-- Detection uses six hand-written rules over single alerts. It has not yet
-  been evaluated for precision or recall, confidence levels are an ordinal
-  step rule rather than calibrated probabilities, and the reputation
-  thresholds (3 and 10 sources) are judgements, not measured optima.
+- Detection uses six hand-written rules over single alerts. Confidence
+  levels are an ordinal step rule rather than calibrated probabilities, and
+  the reputation thresholds (3 and 10 sources) are judgements, not measured
+  optima. Obfuscated command lines evade the rules (0 of 15 in the evaluation).
 - ATT&CK coverage is 5 techniques across 4 tactics; mapping fit values are
-  the rule author's judgement and have not yet been validated.
+  the rule author's judgement.
+- The evaluation uses synthetic data only; see
+  [docs/limitations.md](docs/limitations.md) for what it can and cannot show.
 - The dashboard keeps an API key, if used, in sessionStorage. The Docker
   stack serves plain HTTP on loopback; add a TLS-terminating proxy before
   exposing it to a network.
@@ -395,12 +431,13 @@ documented in `docs/research-methodology.md` and `docs/evaluation.md`.
 - Web dashboard: overview, alert and IOC explorers, investigation workspace, report viewer
 - Docker images and Compose stack, smoke-tested in CI (**version 0.3 complete**)
 
+- Reproducible research evaluation and report (**version 0.4 complete**)
+
 **In progress**
-- Version 0.4: research evaluation
+- Release preparation (1.0 criteria review)
 
 **Planned**
 - 0.2 (remaining): additional threat-intelligence providers (e.g. AbuseIPDB)
-- 0.4: evaluation dataset, research metrics, robustness testing, evaluation report
 - 1.0: released only when functionality, tests and documentation are complete
 
 ## Contributing

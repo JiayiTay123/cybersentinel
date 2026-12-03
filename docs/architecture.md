@@ -46,6 +46,7 @@ flowchart LR
 | `service` | Application operations used by the API (import, enrich, investigate, report) | Implemented |
 | `api` | FastAPI REST endpoints (thin layer over the service layer) | Implemented |
 | `frontend/` | React + TypeScript dashboard consuming the REST API | Implemented |
+| `evaluation` | Labelled synthetic dataset generator, metrics and experiment runner (`cybersentinel evaluate`) | Implemented |
 | `Dockerfile`, `frontend/Dockerfile`, `docker-compose.yml` | Hardened API and dashboard containers; only the dashboard is published | Implemented |
 
 **Design rule:** business logic lives in the domain modules. The CLI and the

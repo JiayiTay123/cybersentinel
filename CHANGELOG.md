@@ -91,7 +91,18 @@ All notable changes to this project are documented here. The format follows
 - `cybersentinel serve --allow-unauthenticated` for private container networks.
 - CI job that builds the images and smoke-tests the running stack.
 
+- Reproducible evaluation (`cybersentinel evaluate`): deterministic labelled
+  synthetic dataset generator, six experiments (detection, enrichment
+  ablation, robustness to enrichment failures, correlation, ATT&CK mapping,
+  ingestion and timing), published datasets for seeds 42, 7 and 2026 with
+  their results.
+- `docs/research-methodology.md`, `docs/evaluation.md`, `docs/limitations.md`
+  and `docs/research-report.md`.
+- Pipeline accepts threat-intelligence provider objects (for the harness).
+
 ### Fixed
+- `.bin`/`.raw` dump file names are no longer extracted as domains (found by
+  the evaluation: a false indicator linked unrelated incidents).
 - API-generated Markdown reports explain why there are no evidence files.
 - CLI output no longer crashes on characters the console encoding cannot
   represent.

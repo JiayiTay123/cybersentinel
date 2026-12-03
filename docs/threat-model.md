@@ -40,8 +40,8 @@ flowchart LR
 ```
 
 - **TB1** alert input → ingestion
-- **TB2** external provider responses → enrichment (planned)
-- **TB3** HTTP clients → API (planned)
+- **TB2** external provider responses → enrichment
+- **TB3** HTTP clients (dashboard, scripts) → API
 - **TB4** environment/configuration → application
 
 ## Threats and mitigations

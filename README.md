@@ -430,7 +430,6 @@ efficiency was not measured. See [docs/limitations.md](docs/limitations.md).
 - SQLite persistence and REST API
 - Web dashboard: overview, alert and IOC explorers, investigation workspace, report viewer
 - Docker images and Compose stack, smoke-tested in CI (**version 0.3 complete**)
-
 - Reproducible research evaluation and report (**version 0.4 complete**)
 
 **In progress**

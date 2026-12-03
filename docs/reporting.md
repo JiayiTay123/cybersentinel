@@ -84,8 +84,9 @@ are created exclusively, so an existing report is never overwritten.
 
 ## Limitations
 
-- Reports describe one analysis run; there is no case management or
-  persistent investigation state yet (planned with the database and API).
+- A report describes one analysis run. Investigations and their reports are
+  stored by the API, but there is no case-management workflow (assignment,
+  notes, closure).
 - PDF output is not implemented.
 - Report quality depends on the rules and enrichment used; the limitations
   section lists what each run could not see.

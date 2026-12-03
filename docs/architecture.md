@@ -217,8 +217,9 @@ Key decisions:
   alert, never against indicators from other alerts.
 - **Rules carry their own tests**, and every rule must include at least one
   case that triggers and one that does not.
-- **Results are not yet persisted.** Findings are returned and printed as
-  JSON or text; database storage arrives with the persistence milestone.
+- **Results are persisted per investigation.** The CLI prints findings as
+  text or JSON; through the API they are stored in `detection_results` with
+  their evidence (see [database.md](database.md)).
 
 ## Correlation design (Implemented)
 

@@ -25,6 +25,14 @@ The dev server proxies `/api/*` to the API (`CYBERSENTINEL_API_URL`,
 default `http://127.0.0.1:8000`), so the browser talks to one origin.
 If the API has `CYBERSENTINEL_API_KEY` set, enter the key in the sidebar.
 
+### With Docker
+
+`docker compose up --build` builds the bundle and serves it from an
+unprivileged nginx on `http://127.0.0.1:8080`, which also proxies `/api/` to
+the API container and sends a strict Content-Security-Policy
+(`script-src 'self'`, `style-src 'self'`, `connect-src 'self'`,
+`frame-ancestors 'none'`). See the README's Docker section.
+
 ## Pages
 
 | Page | What it shows | API calls |
@@ -74,8 +82,8 @@ If the API has `CYBERSENTINEL_API_KEY` set, enter the key in the sidebar.
 **Limitations:** `sessionStorage` is readable by any script running on the
 page, so the key is only as safe as the page itself; the dashboard is meant
 for local use or behind an authenticating proxy. There is no production
-deployment or static-file hosting yet (planned with Docker), and no user
-accounts.
+TLS of its own (the Docker stack serves plain HTTP on 127.0.0.1), and no
+user accounts.
 
 ## Development
 

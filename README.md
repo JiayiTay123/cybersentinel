@@ -8,12 +8,11 @@ An open-source security alert investigation platform for IOC extraction, threat
 intelligence enrichment, explainable detection, evidence correlation, MITRE
 ATT&CK mapping and incident reporting.
 
-> **Status: pre-release (versions 0.1-0.3 features largely complete).** The full
-> investigation pipeline works through the CLI, a REST API with SQLite
-> persistence and a React dashboard: ingestion, IOC extraction,
-> threat-intelligence enrichment, explainable detection, correlation, MITRE
-> ATT&CK® mapping and JSON/Markdown reports. Docker packaging and the research
-> evaluation are planned. Everything else is listed under [Roadmap](#roadmap) as planned.
+> **Status: pre-release (versions 0.1-0.3 complete).** The full investigation
+> pipeline works through the CLI, a REST API with SQLite persistence, a React
+> dashboard and Docker Compose: ingestion, IOC extraction, threat-intelligence
+> enrichment, explainable detection, correlation, MITRE ATT&CK® mapping and
+> JSON/Markdown reports. The research evaluation is next; see [Roadmap](#roadmap).
 > This README only describes features as implemented once they are.
 
 ## Overview
@@ -73,6 +72,7 @@ design principles:
 | REST API (FastAPI) with OpenAPI docs, pagination, validation, optional API key | ✅ Implemented |
 | `cybersentinel import` and `cybersentinel serve` | ✅ Implemented |
 | Web dashboard (React + TypeScript): overview, alert and IOC explorers, investigation workspace, report viewer | ✅ Implemented |
+| Docker images and Compose stack (hardened containers, smoke-tested in CI) | ✅ Implemented |
 
 ## Architecture
 
@@ -111,6 +111,30 @@ Requires Node.js LTS. See [docs/dashboard.md](docs/dashboard.md).
 cybersentinel serve            # terminal 1: API on 127.0.0.1:8000
 cd frontend && npm ci && npm run dev   # terminal 2: http://127.0.0.1:5173
 ```
+
+### Docker (optional)
+
+With Docker installed, the API and dashboard run without a local Python or
+Node.js installation:
+
+```bash
+docker compose up --build        # dashboard: http://127.0.0.1:8080
+docker compose exec api cybersentinel import examples/alerts/phishing_defanged.json
+docker compose down              # add --volumes to delete the database
+```
+
+Only the dashboard is published, on `127.0.0.1:8080`; the API is reachable
+only through the dashboard's `/api` proxy on the private Compose network.
+Both containers run as non-root users with read-only filesystems, no Linux
+capabilities and `no-new-privileges`. Optional settings
+(`CYBERSENTINEL_API_KEY`, `VIRUSTOTAL_API_KEY`,
+`CYBERSENTINEL_ENRICHMENT_PROVIDERS`) are read from your environment or a
+`.env` file next to `docker-compose.yml`, which is never copied into an image.
+
+The images are built, started and smoke-tested on every push by the
+`docker` CI job (pages, SPA routing, CSP, API through the proxy, CLI import
+inside the container, non-root users, read-only filesystem, unpublished API
+port). They have been verified in CI, not on the author's machine.
 
 ## Configuration
 
@@ -333,8 +357,9 @@ documented in `docs/research-methodology.md` and `docs/evaluation.md`.
   thresholds (3 and 10 sources) are judgements, not measured optima.
 - ATT&CK coverage is 5 techniques across 4 tactics; mapping fit values are
   the rule author's judgement and have not yet been validated.
-- The dashboard runs from the Vite dev server (no production hosting yet) and
-  keeps an API key, if used, in sessionStorage.
+- The dashboard keeps an API key, if used, in sessionStorage. The Docker
+  stack serves plain HTTP on loopback; add a TLS-terminating proxy before
+  exposing it to a network.
 - The API has at most one shared key (no user accounts or roles), no TLS of
   its own and no client rate limiting; schema migrations are not set up yet.
 - Reports cover one analysis run; there is no stored case history yet, and
@@ -368,9 +393,10 @@ documented in `docs/research-methodology.md` and `docs/evaluation.md`.
 - JSON and Markdown investigation reports (**MVP complete**)
 - SQLite persistence and REST API
 - Web dashboard: overview, alert and IOC explorers, investigation workspace, report viewer
+- Docker images and Compose stack, smoke-tested in CI (**version 0.3 complete**)
 
 **In progress**
-- Version 0.3 (remaining): Docker packaging
+- Version 0.4: research evaluation
 
 **Planned**
 - 0.2 (remaining): additional threat-intelligence providers (e.g. AbuseIPDB)

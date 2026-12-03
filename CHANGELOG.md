@@ -84,6 +84,13 @@ All notable changes to this project are documented here. The format follows
 - CI job for the dashboard (audit, type check, lint, tests, build).
 - `docs/dashboard.md` and README screenshots.
 
+- Docker images for the API (Python 3.13 slim, non-root, health check) and
+  the dashboard (unprivileged nginx with CSP and an /api reverse proxy), and a
+  Compose stack publishing only the dashboard on 127.0.0.1:8080 with
+  read-only, capability-free containers.
+- `cybersentinel serve --allow-unauthenticated` for private container networks.
+- CI job that builds the images and smoke-tests the running stack.
+
 ### Fixed
 - API-generated Markdown reports explain why there are no evidence files.
 - CLI output no longer crashes on characters the console encoding cannot

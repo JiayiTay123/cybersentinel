@@ -1,0 +1,28 @@
+# Keep the API build context small and free of secrets and local state.
+.git
+.github
+.claude
+.venv
+venv
+**/__pycache__
+**/*.py[cod]
+.pytest_cache
+.mypy_cache
+.ruff_cache
+*.egg-info
+build
+dist
+
+# Secrets and local databases must never enter an image.
+.env
+.env.*
+*.db
+*.sqlite
+*.sqlite3
+
+# Not needed by the API image (the dashboard has its own build context).
+frontend
+docs
+tests
+scripts
+reports

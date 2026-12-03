@@ -1,0 +1,45 @@
+# CyberSentinel: API + dashboard.
+#
+#   docker compose up --build
+#   open http://127.0.0.1:8080
+#
+# Only the dashboard is published, and only on the host's loopback address.
+# The API is reachable solely through the dashboard's /api proxy on the
+# private compose network.
+
+services:
+  api:
+    build: .
+    image: cybersentinel-api:local
+    environment:
+      CYBERSENTINEL_ENRICHMENT_PROVIDERS: ${CYBERSENTINEL_ENRICHMENT_PROVIDERS:-mock}
+      # Optional: require an API key (enter it in the dashboard sidebar).
+      CYBERSENTINEL_API_KEY: ${CYBERSENTINEL_API_KEY:-}
+      # Optional: real threat intelligence (non-commercial use only).
+      VIRUSTOTAL_API_KEY: ${VIRUSTOTAL_API_KEY:-}
+    volumes:
+      - cybersentinel-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+  dashboard:
+    build: ./frontend
+    image: cybersentinel-dashboard:local
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+volumes:
+  cybersentinel-data:

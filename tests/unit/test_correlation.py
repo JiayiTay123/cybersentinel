@@ -269,3 +269,13 @@ def test_many_alerts_are_handled_efficiently() -> None:
     assert time.perf_counter() - start < 5
     # Same host recurs every 100 minutes, outside the 60-minute window.
     assert result.links == []
+
+
+def test_settings_serialise_ignore_lists_in_sorted_order() -> None:
+    # Sets iterate in a hash-dependent order; reports must be reproducible.
+    dumped = CorrelationSettings(ignored_hosts=frozenset({"zeta", "alpha", "mid"})).model_dump(
+        mode="json"
+    )
+    assert dumped["ignored_hosts"] == ["alpha", "mid", "zeta"]
+    assert dumped["ignored_users"] == sorted(dumped["ignored_users"])
+    assert CorrelationSettings.model_validate(dumped).ignored_hosts == {"alpha", "mid", "zeta"}

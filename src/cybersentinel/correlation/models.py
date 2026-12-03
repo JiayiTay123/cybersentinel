@@ -22,7 +22,7 @@ import uuid
 from datetime import datetime, timedelta
 from enum import StrEnum
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_serializer
 
 
 class LinkStrength(StrEnum):
@@ -100,6 +100,11 @@ class CorrelationSettings(BaseModel):
     )
     ignored_hosts: frozenset[str] = frozenset({"localhost", "-", "n/a", "unknown"})
     ignored_indicators: frozenset[str] = frozenset()  # e.g. "domain:windowsupdate.com"
+
+    @field_serializer("ignored_users", "ignored_hosts", "ignored_indicators")
+    def _sorted(self, values: frozenset[str]) -> list[str]:
+        # Sets have no stable order; sorting keeps reports reproducible.
+        return sorted(values)
 
 
 class CorrelationResult(BaseModel):

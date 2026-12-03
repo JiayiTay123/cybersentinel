@@ -244,3 +244,14 @@ def test_pathological_input_is_fast(text: str) -> None:
     start = time.perf_counter()
     extract_from_alert(alert)
     assert time.perf_counter() - start < timedelta(seconds=2).total_seconds()
+
+
+def test_dump_file_names_are_not_domains() -> None:
+    """Regression: the evaluation found "l.bin" extracted as a domain, which
+    then linked unrelated credential-dumping incidents as 'confirmed'."""
+    alert = make_alert(
+        command_line=r"rundll32.exe C:\Windows\System32\comsvcs.dll, MiniDump 712 "
+        r"C:\Temp\l.bin full"
+    )
+    assert found(alert) == {}
+    assert "file extension" in rejected(alert)["l.bin"]

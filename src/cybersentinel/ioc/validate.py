@@ -44,6 +44,9 @@ FILE_EXTENSION_TLDS = frozenset(
         "xlsx", "xlsm", "ppt", "pptx", "rtf", "zip", "rar", "gz", "tar", "iso",
         "img", "vhd", "png", "jpg", "jpeg", "gif", "bmp", "mov", "mp4", "mp3",
         "wav", "html", "htm", "db", "sqlite",
+        # Raw dumps/payloads, e.g. "comsvcs.dll, MiniDump <pid> C:\Temp\l.bin".
+        # Found by the evaluation: "l.bin" was extracted as a domain.
+        "bin", "raw",
     }
 )  # fmt: skip
 

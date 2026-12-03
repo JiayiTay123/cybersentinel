@@ -100,6 +100,9 @@ All notable changes to this project are documented here. The format follows
   and `docs/research-report.md`.
 - Pipeline accepts threat-intelligence provider objects (for the harness).
 
+- Dark theme for the dashboard (default), with a light-theme toggle; a
+  separately validated dark severity ramp and contrast-checked colours.
+
 ### Fixed
 - `.bin`/`.raw` dump file names are no longer extracted as domains (found by
   the evaluation: a false indicator linked unrelated incidents).

@@ -57,11 +57,17 @@ the API container and sends a strict Content-Security-Policy
 - **Same semantics as the backend.** Severity, confidence, *confirmed* vs
   *potential* links, "unknown is not benign", and "no findings is not
   benign" are shown with the same wording as the CLI and reports.
+- **Themes.** Dark is the default, and a sidebar button switches to light;
+  the choice is remembered in `localStorage` (a harmless preference, unlike
+  the API key). Both themes use the same colour tokens, and every
+  text/background pair was checked for at least 4.5:1 contrast.
 - **Visualisation.** Severity counts are bar lists drawn with one ordinal
-  blue ramp (light = informational, dark = critical), validated for
-  monotone lightness and contrast against the card surface. Every bar has
-  its severity name and count beside it, so colour never carries meaning on
-  its own. Severity badges meet 4.5:1 text contrast.
+  blue ramp per theme, each validated for monotone lightness and contrast
+  against its own card surface. On light, informational is the lightest step
+  and critical the darkest; on dark the order is reversed, so severity always
+  increases away from the background. Every bar has its severity name and
+  count beside it, so colour never carries meaning on its own. Severity
+  badges meet 4.5:1 text contrast in both themes.
 - **State in the URL.** Alert and indicator filters and the page number
   live in the query string, so a filtered view can be bookmarked or shared.
 - **Small dependency surface.** React, React Router, and react-markdown with

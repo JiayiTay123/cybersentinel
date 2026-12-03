@@ -1,4 +1,6 @@
 import { screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { applyTheme, storedTheme } from '../lib/theme.ts'
 import { STATS } from '../test/fixtures.ts'
 import { mockApi, renderAt } from '../test/utils.tsx'
 
@@ -52,4 +54,19 @@ test('unknown routes show a not-found page inside the layout', async () => {
   renderAt('/nope')
   expect(screen.getByRole('heading', { name: 'Not found' })).toBeInTheDocument()
   expect(screen.getByRole('navigation', { name: 'Main' })).toBeInTheDocument()
+})
+
+test('the theme toggle switches between dark and light and remembers the choice', async () => {
+  applyTheme(storedTheme())
+  expect(document.documentElement.dataset.theme).toBe('dark') // default
+
+  mockApi({ 'GET /stats': STATS })
+  renderAt('/')
+  await userEvent.click(await screen.findByRole('button', { name: 'Switch to light theme' }))
+  expect(document.documentElement.dataset.theme).toBe('light')
+  expect(storedTheme()).toBe('light')
+
+  await userEvent.click(screen.getByRole('button', { name: 'Switch to dark theme' }))
+  expect(document.documentElement.dataset.theme).toBe('dark')
+  expect(storedTheme()).toBe('dark')
 })

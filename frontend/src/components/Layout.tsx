@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
 import { getApiKey, setApiKey } from '../api/client.ts'
+import { applyTheme, storedTheme, type Theme } from '../lib/theme.ts'
 
 const NAV = [
   { to: '/', label: 'Dashboard', end: true },
@@ -38,6 +39,24 @@ function ApiKeyForm() {
   )
 }
 
+function ThemeToggle() {
+  const [theme, setTheme] = useState<Theme>(storedTheme)
+  const next: Theme = theme === 'dark' ? 'light' : 'dark'
+  return (
+    <button
+      type="button"
+      className="theme-toggle"
+      aria-label={`Switch to ${next} theme`}
+      onClick={() => {
+        applyTheme(next)
+        setTheme(next)
+      }}
+    >
+      {next === 'light' ? 'Light theme' : 'Dark theme'}
+    </button>
+  )
+}
+
 export default function Layout() {
   return (
     <div className="layout">
@@ -54,6 +73,7 @@ export default function Layout() {
           ))}
         </nav>
         <ApiKeyForm />
+        <ThemeToggle />
         <p className="sidebar-note">
           Automated findings are decision support. Validate them against the original events.
         </p>

@@ -1,8 +1,76 @@
 /* CyberSentinel dashboard styles.
- * Severity uses one validated ordinal blue ramp (light -> dark = informational
- * -> critical), always paired with a text label. */
+ *
+ * Two themes share one set of tokens: dark (default) and light
+ * (html[data-theme="light"]). Every text/background pair was checked for at
+ * least 4.5:1 contrast. Severity uses one ordinal blue ramp per theme, each
+ * validated against its own card surface: on light, informational is the
+ * lightest step and critical the darkest; on dark the order is reversed, so
+ * severity always increases away from the background. Severity is always
+ * labelled with text, never shown by colour alone. */
 
 :root {
+  color-scheme: dark;
+
+  --ink: #e6edf3;
+  --ink-2: #9da7b3;
+  --ink-3: #8b949e;
+  --surface: #161b22;
+  --canvas: #0d1117;
+  --border: #30363d;
+  --grid: #21262d;
+  --accent: #4493f8;
+  --accent-strong: #1f6feb;
+  --on-accent: #ffffff;
+  --danger-bg: #3d1c1f;
+  --danger-border: #6e2b2f;
+  --danger-ink: #ff7b72;
+  --ok: #3fb950;
+  --ok-bg: #12261e;
+  --ok-border: #1f4f2e;
+  --warn-bg: #2e2611;
+  --warn-border: #5c4a16;
+  --warn-ink: #e3b341;
+  --role-required-bg: #e6edf3;
+  --role-required-ink: #0d1117;
+
+  --sidebar-bg: #010409;
+  --sidebar-ink: #c9d1d9;
+  --sidebar-strong: #ffffff;
+  --sidebar-muted: #8b949e;
+  --sidebar-hover: #161b22;
+  --sidebar-input: #0d1117;
+  --sidebar-border: #30363d;
+
+  /* Dark ramp: deep (informational) -> bright (critical). */
+  --ramp-informational: #1c5cab;
+  --ramp-low: #2a78d6;
+  --ramp-medium: #5598e7;
+  --ramp-high: #86b6ef;
+  --ramp-critical: #b7d3f6;
+
+  /* Badge colours: a ramp step that carries readable text (>= 4.5:1). */
+  --badge-informational-bg: transparent;
+  --badge-informational-ink: #86b6ef;
+  --badge-informational-border: #1c5cab;
+  --badge-low-bg: #256abf;
+  --badge-low-ink: #ffffff;
+  --badge-medium-bg: #5598e7;
+  --badge-medium-ink: #0d1117;
+  --badge-high-bg: #86b6ef;
+  --badge-high-ink: #0d1117;
+  --badge-critical-bg: #b7d3f6;
+  --badge-critical-ink: #0d1117;
+
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink);
+  background: var(--canvas);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
   --ink: #1f2328;
   --ink-2: #57606a;
   --ink-3: #6e7781;
@@ -11,21 +79,41 @@
   --border: #d0d7de;
   --grid: #eaeef2;
   --accent: #1f6feb;
+  --accent-strong: #1f6feb;
   --danger-bg: #ffebe9;
+  --danger-border: #ffcecb;
   --danger-ink: #82071e;
   --ok: #1a7f37;
+  --ok-bg: #dafbe1;
+  --ok-border: #aceebb;
+  --warn-bg: #fff8c5;
+  --warn-border: #eedc82;
+  --warn-ink: #1f2328;
+  --role-required-bg: #1f2328;
+  --role-required-ink: #ffffff;
 
+  --sidebar-bg: #0d1117;
+  --sidebar-hover: #161b22;
+  --sidebar-input: #161b22;
+
+  /* Light ramp: light (informational) -> dark (critical). */
   --ramp-informational: #86b6ef;
   --ramp-low: #5598e7;
   --ramp-medium: #2a78d6;
   --ramp-high: #1c5cab;
   --ramp-critical: #104281;
 
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  font-size: 15px;
-  line-height: 1.45;
-  color: var(--ink);
-  background: var(--canvas);
+  --badge-informational-bg: #86b6ef;
+  --badge-informational-ink: #1f2328;
+  --badge-informational-border: transparent;
+  --badge-low-bg: #5598e7;
+  --badge-low-ink: #1f2328;
+  --badge-medium-bg: #256abf;
+  --badge-medium-ink: #ffffff;
+  --badge-high-bg: #1c5cab;
+  --badge-high-ink: #ffffff;
+  --badge-critical-bg: #104281;
+  --badge-critical-ink: #ffffff;
 }
 
 * {
@@ -86,10 +174,14 @@ button {
   cursor: pointer;
 }
 
+button {
+  color: var(--ink);
+}
+
 button.primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: var(--on-accent);
 }
 
 button:disabled {
@@ -115,8 +207,9 @@ select {
 }
 
 .sidebar {
-  background: #0d1117;
-  color: #c9d1d9;
+  background: var(--sidebar-bg);
+  color: var(--sidebar-ink);
+  border-right: 1px solid var(--sidebar-border);
   padding: 20px 16px;
   display: flex;
   flex-direction: column;
@@ -129,7 +222,7 @@ select {
   gap: 10px;
   font-weight: 600;
   font-size: 1.15rem;
-  color: #fff;
+  color: var(--sidebar-strong);
 }
 
 .sidebar nav {
@@ -139,19 +232,19 @@ select {
 }
 
 .sidebar nav a {
-  color: #c9d1d9;
+  color: var(--sidebar-ink);
   padding: 8px 10px;
   border-radius: 6px;
 }
 
 .sidebar nav a:hover {
-  background: #161b22;
+  background: var(--sidebar-hover);
   text-decoration: none;
 }
 
 .sidebar nav a.active {
-  background: #1f6feb;
-  color: #fff;
+  background: var(--accent-strong);
+  color: var(--on-accent);
 }
 
 .api-key {
@@ -162,14 +255,14 @@ select {
 }
 
 .api-key input {
-  background: #161b22;
-  border-color: #30363d;
-  color: #fff;
+  background: var(--sidebar-input);
+  border-color: var(--sidebar-border);
+  color: var(--sidebar-strong);
 }
 
 .api-key .muted,
 .sidebar-note {
-  color: #8b949e;
+  color: var(--sidebar-muted);
   font-size: 0.8rem;
 }
 
@@ -223,7 +316,7 @@ select {
 .error {
   background: var(--danger-bg);
   color: var(--danger-ink);
-  border: 1px solid #ffcecb;
+  border: 1px solid var(--danger-border);
   border-radius: 8px;
   padding: 12px 14px;
   margin-bottom: 16px;
@@ -246,28 +339,29 @@ select {
 }
 
 .badge-sev-informational {
-  background: var(--ramp-informational);
+  background: var(--badge-informational-bg);
+  color: var(--badge-informational-ink);
+  border-color: var(--badge-informational-border);
 }
 
 .badge-sev-low {
-  background: var(--ramp-low);
-  /* dark ink: white on this step is only 3:1 */
+  background: var(--badge-low-bg);
+  color: var(--badge-low-ink);
 }
 
 .badge-sev-medium {
-  /* one ramp step darker than the bar so white text clears 4.5:1 */
-  background: #256abf;
-  color: #fff;
+  background: var(--badge-medium-bg);
+  color: var(--badge-medium-ink);
 }
 
 .badge-sev-high {
-  background: var(--ramp-high);
-  color: #fff;
+  background: var(--badge-high-bg);
+  color: var(--badge-high-ink);
 }
 
 .badge-sev-critical {
-  background: var(--ramp-critical);
-  color: #fff;
+  background: var(--badge-critical-bg);
+  color: var(--badge-critical-ink);
 }
 
 .badge-conf-low,
@@ -283,14 +377,22 @@ select {
 .badge-conf-high,
 .badge-confirmed,
 .badge-analyzed {
-  background: #dafbe1;
+  background: var(--ok-bg);
   color: var(--ok);
-  border-color: #aceebb;
+  border-color: var(--ok-border);
 }
 
 .badge-flagged {
   background: var(--danger-bg);
   color: var(--danger-ink);
+  border-color: var(--danger-border);
+}
+
+.theme-toggle {
+  background: transparent;
+  border-color: var(--sidebar-border);
+  color: var(--sidebar-ink);
+  font-size: 0.85rem;
 }
 
 .fields {
@@ -553,8 +655,8 @@ details summary {
 }
 
 .badge-role-required {
-  background: var(--ink);
-  color: #fff;
+  background: var(--role-required-bg);
+  color: var(--role-required-ink);
 }
 
 .badge-role-corroborating {
@@ -594,8 +696,9 @@ input.narrow {
 }
 
 .warning {
-  background: #fff8c5;
-  border: 1px solid #eedc82;
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  border: 1px solid var(--warn-border);
   border-radius: 6px;
   padding: 8px 12px;
 }

@@ -1,8 +1,8 @@
 # Investigation report: Executable run from a user's Downloads or Temp folder on ws-031.corp.example (+3 other findings)
 
-- **Investigation ID:** `8ec9d2f0-1903-42fe-a9a5-2cb2eb1434ce`
-- **Report ID:** `159fef8d-beb6-4d11-b8bd-be099ec56900` (format 1.0)
-- **Generated:** 2026-11-30 16:42:32Z by CyberSentinel 0.1.0.dev0
+- **Investigation ID:** `df223e6d-d17d-44bf-9d3e-fb19c2868859`
+- **Report ID:** `db3b6ef5-dc52-48b4-85d8-6d927e952248` (format 1.0)
+- **Generated:** 2026-12-03 12:50:13Z by CyberSentinel 1.0.0
 - **Severity:** medium (highest severity among 4 triggered rule(s) (CS-WIN-005); describes potential impact, not likelihood)
 - **Status:** automated analysis complete - pending analyst review
 
@@ -42,14 +42,14 @@ They contain no judgement by CyberSentinel.
 
 #### Suspicious link in inbound email
 
-- **Alert ID:** `01f6b1ca-b619-477d-a378-83949b76be0c` (source ID: `SYN-0301`)
+- **Alert ID:** `8d2beb0e-7fe2-4364-9fa8-ef8b5442e7b3` (source ID: `SYN-0301`)
 - **Time:** 2026-11-28 08:40:12Z | **Source:** `email-gateway` | **Reported severity:** medium
 - **User:** `CORP\carol`
 - **Domain:** `login[.]pay-portal[.]example`
 
 #### User visited newly observed domain
 
-- **Alert ID:** `bd85e10d-9d60-4ddc-a20b-93afb8586a3f` (source ID: `SYN-0302`)
+- **Alert ID:** `355cbf60-047a-4479-a5f7-93edf9047f6e` (source ID: `SYN-0302`)
 - **Time:** 2026-11-28 08:52:47Z | **Source:** `proxy` | **Reported severity:** medium
 - **Host:** `ws-031.corp.example`
 - **User:** `CORP\carol`
@@ -58,7 +58,7 @@ They contain no judgement by CyberSentinel.
 
 #### Downloaded file executed from user profile
 
-- **Alert ID:** `b3f5139b-c0fa-4552-b7cf-0dc78db3d52a` (source ID: `SYN-0303`)
+- **Alert ID:** `0bd90977-f051-4f02-8009-ec50bf8c3515` (source ID: `SYN-0303`)
 - **Time:** 2026-11-28 08:55:03Z | **Source:** `edr` | **Reported severity:** high
 - **Host:** `ws-031.corp.example`
 - **User:** `CORP\carol`
@@ -90,12 +90,12 @@ not benign.
 
 | Indicator | Provider | Status | Assessment | Provider summary | Looked up |
 |---|---|---|---|---|---|
-| `domain:login.pay-portal.example` | `mock` | found | flagged | \[mock data\] 7 of 90 synthetic sources report malicious, 1 suspicious | 2026-11-30 16:42:32Z |
-| `domain:pay-portal.example` | `mock` | found | flagged | \[mock data\] 0 of 90 synthetic sources report malicious, 2 suspicious | 2026-11-30 16:42:32Z |
-| `ipv4:10.20.30.31` | `mock` | not_found | unknown | \[mock data\] no record for this indicator; unknown is not the same as benign | 2026-11-30 16:42:32Z |
-| `ipv4:198.51.100.77` | `mock` | found | flagged | \[mock data\] 3 of 90 synthetic sources report malicious, 0 suspicious | 2026-11-30 16:42:32Z |
-| `md5:44d88612fea8a8f36de82e1278abb02f` | `mock` | found | flagged | \[mock data\] 60 of 72 synthetic sources report malicious, 0 suspicious | 2026-11-30 16:42:32Z |
-| `sha256:275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f` | `mock` | found | flagged | \[mock data\] 60 of 72 synthetic sources report malicious, 0 suspicious | 2026-11-30 16:42:32Z |
+| `domain:login.pay-portal.example` | `mock` | found | flagged | \[mock data\] 7 of 90 synthetic sources report malicious, 1 suspicious | 2026-12-03 12:50:13Z |
+| `domain:pay-portal.example` | `mock` | found | flagged | \[mock data\] 0 of 90 synthetic sources report malicious, 2 suspicious | 2026-12-03 12:50:13Z |
+| `ipv4:10.20.30.31` | `mock` | not_found | unknown | \[mock data\] no record for this indicator; unknown is not the same as benign | 2026-12-03 12:50:13Z |
+| `ipv4:198.51.100.77` | `mock` | found | flagged | \[mock data\] 3 of 90 synthetic sources report malicious, 0 suspicious | 2026-12-03 12:50:13Z |
+| `md5:44d88612fea8a8f36de82e1278abb02f` | `mock` | found | flagged | \[mock data\] 60 of 72 synthetic sources report malicious, 0 suspicious | 2026-12-03 12:50:13Z |
+| `sha256:275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f` | `mock` | found | flagged | \[mock data\] 60 of 72 synthetic sources report malicious, 0 suspicious | 2026-12-03 12:50:13Z |
 
 ## 3. Analysis (automated conclusions)
 
@@ -103,54 +103,54 @@ not benign.
 
 | Time | Alert | Source | Title | Host | User | Findings |
 |---|---|---|---|---|---|---|
-| 2026-11-28 08:40:12Z | `01f6b1ca` | `email-gateway` | Suspicious link in inbound email | - | `CORP\carol` | CS-TI-001 |
-| 2026-11-28 08:52:47Z | `bd85e10d` | `proxy` | User visited newly observed domain | `ws-031.corp.example` | `CORP\carol` | CS-TI-001 |
-| 2026-11-28 08:55:03Z | `b3f5139b` | `edr` | Downloaded file executed from user profile | `ws-031.corp.example` | `CORP\carol` | CS-WIN-005, CS-TI-001 |
+| 2026-11-28 08:40:12Z | `8d2beb0e` | `email-gateway` | Suspicious link in inbound email | - | `CORP\carol` | CS-TI-001 |
+| 2026-11-28 08:52:47Z | `355cbf60` | `proxy` | User visited newly observed domain | `ws-031.corp.example` | `CORP\carol` | CS-TI-001 |
+| 2026-11-28 08:55:03Z | `0bd90977` | `edr` | Downloaded file executed from user profile | `ws-031.corp.example` | `CORP\carol` | CS-WIN-005, CS-TI-001 |
 
 ### 3.2 Detection findings
 
 #### CS-WIN-005: Executable run from a user's Downloads or Temp folder
 
 - **Severity:** medium | **Confidence:** high (base low; raised to high by 2 corroborating observation(s)\: The file hash is reported malicious by at least 3 threat-intelligence sources; The file hash is reported malicious by at least 10 sources (broad agreement))
-- **Alert:** `b3f5139b-c0fa-4552-b7cf-0dc78db3d52a`
+- **Alert:** `0bd90977-f051-4f02-8009-ec50bf8c3515`
 - **Why it matters:** Malware delivered by phishing or drive-by download usually starts from these locations. Users also run legitimate installers from Downloads, so this is weak evidence unless the file itself has a bad reputation.
 - **Evidence:**
-  - [required] `command_line` = `\Users\carol\Downloads\invoice-8812.exe`: Executable path is inside a user's Downloads or Temp folder (alert b3f5139b-c0fa-4552-b7cf-0dc78db3d52a)
-  - [corroborating] `md5:44d88612fea8a8f36de82e1278abb02f` = `[mock data] 60 of 72 synthetic sources report malicious, 0 suspicious`: The file hash is reported malicious by at least 3 threat-intelligence sources (mock lookup at 2026-11-30T16\:42\:32Z)
-  - [corroborating] `sha256:275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f` = `[mock data] 60 of 72 synthetic sources report malicious, 0 suspicious`: The file hash is reported malicious by at least 3 threat-intelligence sources (mock lookup at 2026-11-30T16\:42\:32Z)
-  - [corroborating] `md5:44d88612fea8a8f36de82e1278abb02f` = `[mock data] 60 of 72 synthetic sources report malicious, 0 suspicious`: The file hash is reported malicious by at least 10 sources (broad agreement) (mock lookup at 2026-11-30T16\:42\:32Z)
-  - [corroborating] `sha256:275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f` = `[mock data] 60 of 72 synthetic sources report malicious, 0 suspicious`: The file hash is reported malicious by at least 10 sources (broad agreement) (mock lookup at 2026-11-30T16\:42\:32Z)
+  - [required] `command_line` = `\Users\carol\Downloads\invoice-8812.exe`: Executable path is inside a user's Downloads or Temp folder (alert 0bd90977-f051-4f02-8009-ec50bf8c3515)
+  - [corroborating] `md5:44d88612fea8a8f36de82e1278abb02f` = `[mock data] 60 of 72 synthetic sources report malicious, 0 suspicious`: The file hash is reported malicious by at least 3 threat-intelligence sources (mock lookup at 2026-12-03T12\:50\:13Z)
+  - [corroborating] `sha256:275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f` = `[mock data] 60 of 72 synthetic sources report malicious, 0 suspicious`: The file hash is reported malicious by at least 3 threat-intelligence sources (mock lookup at 2026-12-03T12\:50\:13Z)
+  - [corroborating] `md5:44d88612fea8a8f36de82e1278abb02f` = `[mock data] 60 of 72 synthetic sources report malicious, 0 suspicious`: The file hash is reported malicious by at least 10 sources (broad agreement) (mock lookup at 2026-12-03T12\:50\:13Z)
+  - [corroborating] `sha256:275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f` = `[mock data] 60 of 72 synthetic sources report malicious, 0 suspicious`: The file hash is reported malicious by at least 10 sources (broad agreement) (mock lookup at 2026-12-03T12\:50\:13Z)
 - **Missing:** Whether the user intended to download and run this file is not recorded; confirm with the user or browser history.
 
 #### CS-TI-001: Indicator reported malicious by multiple threat-intelligence sources
 
 - **Severity:** medium | **Confidence:** high (base medium; raised to high by 1 corroborating observation(s)\: Indicator reported malicious by at least 10 sources (broad agreement))
-- **Alert:** `b3f5139b-c0fa-4552-b7cf-0dc78db3d52a`
+- **Alert:** `0bd90977-f051-4f02-8009-ec50bf8c3515`
 - **Why it matters:** Reputation is evidence about an indicator's history, not proof of what happened in this alert. Requiring several independent sources reduces the effect of single-engine false positives. The threshold of 3 is an explicit judgement that can be tuned; it has not been empirically calibrated.
 - **Evidence:**
-  - [required] `md5:44d88612fea8a8f36de82e1278abb02f` = `[mock data] 60 of 72 synthetic sources report malicious, 0 suspicious`: Indicator reported malicious by at least 3 sources (mock lookup at 2026-11-30T16\:42\:32Z)
-  - [required] `sha256:275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f` = `[mock data] 60 of 72 synthetic sources report malicious, 0 suspicious`: Indicator reported malicious by at least 3 sources (mock lookup at 2026-11-30T16\:42\:32Z)
-  - [corroborating] `md5:44d88612fea8a8f36de82e1278abb02f` = `[mock data] 60 of 72 synthetic sources report malicious, 0 suspicious`: Indicator reported malicious by at least 10 sources (broad agreement) (mock lookup at 2026-11-30T16\:42\:32Z)
-  - [corroborating] `sha256:275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f` = `[mock data] 60 of 72 synthetic sources report malicious, 0 suspicious`: Indicator reported malicious by at least 10 sources (broad agreement) (mock lookup at 2026-11-30T16\:42\:32Z)
+  - [required] `md5:44d88612fea8a8f36de82e1278abb02f` = `[mock data] 60 of 72 synthetic sources report malicious, 0 suspicious`: Indicator reported malicious by at least 3 sources (mock lookup at 2026-12-03T12\:50\:13Z)
+  - [required] `sha256:275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f` = `[mock data] 60 of 72 synthetic sources report malicious, 0 suspicious`: Indicator reported malicious by at least 3 sources (mock lookup at 2026-12-03T12\:50\:13Z)
+  - [corroborating] `md5:44d88612fea8a8f36de82e1278abb02f` = `[mock data] 60 of 72 synthetic sources report malicious, 0 suspicious`: Indicator reported malicious by at least 10 sources (broad agreement) (mock lookup at 2026-12-03T12\:50\:13Z)
+  - [corroborating] `sha256:275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f` = `[mock data] 60 of 72 synthetic sources report malicious, 0 suspicious`: Indicator reported malicious by at least 10 sources (broad agreement) (mock lookup at 2026-12-03T12\:50\:13Z)
 - **Missing:** Reputation does not show whether the activity succeeded. Confirm in host or network logs that a connection was made or a file executed.
 
 #### CS-TI-001: Indicator reported malicious by multiple threat-intelligence sources
 
 - **Severity:** medium | **Confidence:** medium (base medium; no corroborating observations)
-- **Alert:** `01f6b1ca-b619-477d-a378-83949b76be0c`
+- **Alert:** `8d2beb0e-7fe2-4364-9fa8-ef8b5442e7b3`
 - **Why it matters:** Reputation is evidence about an indicator's history, not proof of what happened in this alert. Requiring several independent sources reduces the effect of single-engine false positives. The threshold of 3 is an explicit judgement that can be tuned; it has not been empirically calibrated.
 - **Evidence:**
-  - [required] `domain:login.pay-portal.example` = `[mock data] 7 of 90 synthetic sources report malicious, 1 suspicious`: Indicator reported malicious by at least 3 sources (mock lookup at 2026-11-30T16\:42\:32Z)
+  - [required] `domain:login.pay-portal.example` = `[mock data] 7 of 90 synthetic sources report malicious, 1 suspicious`: Indicator reported malicious by at least 3 sources (mock lookup at 2026-12-03T12\:50\:13Z)
 - **Missing:** Reputation does not show whether the activity succeeded. Confirm in host or network logs that a connection was made or a file executed.
 
 #### CS-TI-001: Indicator reported malicious by multiple threat-intelligence sources
 
 - **Severity:** medium | **Confidence:** medium (base medium; no corroborating observations)
-- **Alert:** `bd85e10d-9d60-4ddc-a20b-93afb8586a3f`
+- **Alert:** `355cbf60-047a-4479-a5f7-93edf9047f6e`
 - **Why it matters:** Reputation is evidence about an indicator's history, not proof of what happened in this alert. Requiring several independent sources reduces the effect of single-engine false positives. The threshold of 3 is an explicit judgement that can be tuned; it has not been empirically calibrated.
 - **Evidence:**
-  - [required] `ipv4:198.51.100.77` = `[mock data] 3 of 90 synthetic sources report malicious, 0 suspicious`: Indicator reported malicious by at least 3 sources (mock lookup at 2026-11-30T16\:42\:32Z)
-  - [required] `domain:login.pay-portal.example` = `[mock data] 7 of 90 synthetic sources report malicious, 1 suspicious`: Indicator reported malicious by at least 3 sources (mock lookup at 2026-11-30T16\:42\:32Z)
+  - [required] `ipv4:198.51.100.77` = `[mock data] 3 of 90 synthetic sources report malicious, 0 suspicious`: Indicator reported malicious by at least 3 sources (mock lookup at 2026-12-03T12\:50\:13Z)
+  - [required] `domain:login.pay-portal.example` = `[mock data] 7 of 90 synthetic sources report malicious, 1 suspicious`: Indicator reported malicious by at least 3 sources (mock lookup at 2026-12-03T12\:50\:13Z)
 - **Missing:** Reputation does not show whether the activity succeeded. Confirm in host or network logs that a connection was made or a file executed.
 
 ### 3.3 Correlation
@@ -162,9 +162,9 @@ only. Neither means the alerts are malicious or part of one incident.
 
 #### Group 1 (potential): 3 alerts over 14m 51s involving host(s) ws-031 and user(s) carol; shared indicators\: domain\:login.pay-portal.example
 
-- `01f6b1ca` -> `bd85e10d` (+755s, confirmed): shared\_indicator\: both contain domain login.pay-portal.example; shared\_user\: both involve user carol
-- `01f6b1ca` -> `b3f5139b` (+891s, potential): shared\_user\: both involve user carol
-- `bd85e10d` -> `b3f5139b` (+136s, potential): shared\_host\: both on host ws-031; shared\_user\: both involve user carol
+- `8d2beb0e` -> `355cbf60` (+755s, confirmed): shared\_indicator\: both contain domain login.pay-portal.example; shared\_user\: both involve user carol
+- `8d2beb0e` -> `0bd90977` (+891s, potential): shared\_user\: both involve user carol
+- `355cbf60` -> `0bd90977` (+136s, potential): shared\_host\: both on host ws-031; shared\_user\: both involve user carol
 
 ### 3.4 MITRE ATT&CK® techniques (v20.1)
 
@@ -202,24 +202,24 @@ only. Neither means the alerts are malicious or part of one incident.
 
 | Alert ID | Source alert ID | Fingerprint (SHA-256) |
 |---|---|---|
-| `01f6b1ca-b619-477d-a378-83949b76be0c` | `SYN-0301` | `b091dff765710623cb78f8b2e5e8b3faa9553760adf4ae8913b35f5329f62e7f` |
-| `bd85e10d-9d60-4ddc-a20b-93afb8586a3f` | `SYN-0302` | `928ddeb6f466fa5dc9b2b834cf776413562a581dc6f755714bfd5fd5592a0917` |
-| `b3f5139b-c0fa-4552-b7cf-0dc78db3d52a` | `SYN-0303` | `8fa63bcdcb919889d5d1968cd1dd8d21730c9c432ef79033275d5e1f6f5e0d91` |
+| `8d2beb0e-7fe2-4364-9fa8-ef8b5442e7b3` | `SYN-0301` | `b091dff765710623cb78f8b2e5e8b3faa9553760adf4ae8913b35f5329f62e7f` |
+| `355cbf60-047a-4479-a5f7-93edf9047f6e` | `SYN-0302` | `928ddeb6f466fa5dc9b2b834cf776413562a581dc6f755714bfd5fd5592a0917` |
+| `0bd90977-f051-4f02-8009-ec50bf8c3515` | `SYN-0303` | `8fa63bcdcb919889d5d1968cd1dd8d21730c9c432ef79033275d5e1f6f5e0d91` |
 
 - **Rules triggered:** CS-TI-001, CS-WIN-005
 - **Rules evaluated:** CS-TI-001, CS-WIN-001, CS-WIN-002, CS-WIN-003, CS-WIN-004, CS-WIN-005
 - **Enrichment records:**
-  - `mock:domain:login.pay-portal.example status=found at 2026-11-30T16:42:32Z`
-  - `mock:domain:pay-portal.example status=found at 2026-11-30T16:42:32Z`
-  - `mock:ipv4:10.20.30.31 status=not_found at 2026-11-30T16:42:32Z`
-  - `mock:ipv4:198.51.100.77 status=found at 2026-11-30T16:42:32Z`
-  - `mock:md5:44d88612fea8a8f36de82e1278abb02f status=found at 2026-11-30T16:42:32Z`
-  - `mock:sha256:275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f status=found at 2026-11-30T16:42:32Z`
+  - `mock:domain:login.pay-portal.example status=found at 2026-12-03T12:50:13Z`
+  - `mock:domain:pay-portal.example status=found at 2026-12-03T12:50:13Z`
+  - `mock:ipv4:10.20.30.31 status=not_found at 2026-12-03T12:50:13Z`
+  - `mock:ipv4:198.51.100.77 status=found at 2026-12-03T12:50:13Z`
+  - `mock:md5:44d88612fea8a8f36de82e1278abb02f status=found at 2026-12-03T12:50:13Z`
+  - `mock:sha256:275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f status=found at 2026-12-03T12:50:13Z`
 
 ## 8. Reproducibility
 
-- Tool: \0.1.0.dev0
-- Analysis: 2026-11-30 16:42:32Z to 2026-11-30 16:42:32Z
+- Tool: \1.0.0
+- Analysis: 2026-12-03 12:50:13Z to 2026-12-03 12:50:13Z
 - Options:
 
 ```json
@@ -228,19 +228,19 @@ only. Neither means the alerts are malicious or part of one incident.
   "correlation": {
     "group_potential_links": true,
     "ignored_hosts": [
-      "unknown",
       "-",
       "localhost",
-      "n/a"
+      "n/a",
+      "unknown"
     ],
     "ignored_indicators": [],
     "ignored_users": [
       "-",
-      "network service",
-      "n/a",
-      "system",
       "local service",
-      "nt authority\\system"
+      "n/a",
+      "network service",
+      "nt authority\\system",
+      "system"
     ],
     "window": "PT1H"
   },

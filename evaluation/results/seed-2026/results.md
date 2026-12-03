@@ -6,7 +6,7 @@ machine-specific. Interpret with the limitations in `docs/limitations.md`.
 
 ## Setup
 
-- CyberSentinel 0.1.0.dev0, rules: CS-TI-001, CS-WIN-001, CS-WIN-002, CS-WIN-003, CS-WIN-004, CS-WIN-005, ATT&CK v20.1
+- CyberSentinel 1.0.0, rules: CS-TI-001, CS-WIN-001, CS-WIN-002, CS-WIN-003, CS-WIN-004, CS-WIN-005, ATT&CK v20.1
 - Dataset: seed 2026, scale 1, 550 alert records (+20 exact duplicates, 5 broken JSON lines; 20 of the records are malformed)
 - Environment: Python 3.14.0 on Windows-11-10.0.26200-SP0
 
@@ -104,4 +104,4 @@ belong to the same ground-truth incident.
 
 - Alerts ingested: 530 of 530 valid records (all valid ingested: True; no malformed record ingested: True)
 - Invalid records reported: 25 (expected 25); duplicates reported: 20 (expected 20)
-- Pipeline wall-clock (enrich, detect, map, correlate): median 0.0607 s over 5 runs (0.114 ms per alert); ingestion 0.0943 s
+- Pipeline wall-clock (enrich, detect, map, correlate): median 0.0616 s over 5 runs (0.116 ms per alert); ingestion 0.0902 s

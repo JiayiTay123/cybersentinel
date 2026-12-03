@@ -6,6 +6,14 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-03
+
+First release: the complete investigation pipeline (ingestion, IOC
+extraction, enrichment, explainable detection, correlation, ATT&CK mapping,
+reports) through a CLI, REST API, web dashboard and Docker Compose, with a
+reproducible evaluation on synthetic data. Release notes:
+[docs/releases/v1.0.0.md](docs/releases/v1.0.0.md).
+
 ### Added
 - Project skeleton, tooling (ruff, mypy, pytest) and environment-based settings.
 - `Alert` schema and `normalise_alert()`: field aliases, UTC timestamp
@@ -103,7 +111,11 @@ All notable changes to this project are documented here. The format follows
 - Dark theme for the dashboard (default), with a light-theme toggle; a
   separately validated dark severity ramp and contrast-checked colours.
 
+- `docs/demo.md`: a guided demonstration of the platform.
+
 ### Fixed
+- Correlation ignore lists are serialised in sorted order, so repeated
+  report runs on the same input produce the same settings section.
 - `.bin`/`.raw` dump file names are no longer extracted as domains (found by
   the evaluation: a false indicator linked unrelated incidents).
 - API-generated Markdown reports explain why there are no evidence files.
@@ -113,3 +125,7 @@ All notable changes to this project are documented here. The format follows
 
 ### Security
 - Human-readable CLI output escapes control characters from alert content.
+- CI audits Python (pip-audit) and npm dependencies for known vulnerabilities.
+
+[Unreleased]: https://github.com/JiayiTay123/cybersentinel/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/JiayiTay123/cybersentinel/releases/tag/v1.0.0

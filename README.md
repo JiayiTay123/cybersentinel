@@ -8,11 +8,12 @@ An open-source security alert investigation platform for IOC extraction, threat
 intelligence enrichment, explainable detection, evidence correlation, MITRE
 ATT&CK mapping and incident reporting.
 
-> **Status: pre-release (versions 0.1-0.4 complete).** The full investigation
-> pipeline works through the CLI, a REST API with SQLite persistence, a React
-> dashboard and Docker Compose, and has been evaluated on a labelled synthetic
-> dataset ([results](docs/evaluation.md)). See [Roadmap](#roadmap) for what is next.
-> This README only describes features as implemented once they are.
+> **Status: version 1.0.0** ([release notes](docs/releases/v1.0.0.md),
+> [changelog](CHANGELOG.md)). The full investigation pipeline works through
+> the CLI, a REST API with SQLite persistence, a React dashboard and Docker
+> Compose, and has been evaluated on a labelled synthetic dataset
+> ([results](docs/evaluation.md)). It is a research and learning project,
+> not a production security product; read the [limitations](#limitations).
 
 ## Overview
 
@@ -403,8 +404,9 @@ efficiency was not measured. See [docs/limitations.md](docs/limitations.md).
   exposing it to a network.
 - The API has at most one shared key (no user accounts or roles), no TLS of
   its own and no client rate limiting; schema migrations are not set up yet.
-- Reports cover one analysis run; there is no stored case history yet, and
-  no PDF output.
+- Reports cover one analysis run. Investigations and reports are stored, but
+  there is no case-management workflow (assignment, notes, closure) and no
+  PDF output.
 - Correlation compares alerts pairwise within one time window; process
   lineage uses names only (no process IDs), same-named accounts in different
   domains are treated as one user, and grouping can chain alerts that are
@@ -414,6 +416,9 @@ efficiency was not measured. See [docs/limitations.md](docs/limitations.md).
 - Enrichment has one real provider (VirusTotal). Its free tier is slow
   (4 lookups/minute) and limited to non-commercial use. Results reflect the
   provider's data at lookup time; cached results can be up to 24 hours old.
+  The VirusTotal client is tested against recorded-format responses served
+  by a mock HTTP transport; it has not been exercised against the live API
+  with a real key.
 - IOC extraction covers IPv4, domains and MD5/SHA-1/SHA-256 only (no IPv6,
   URLs as a separate type, e-mail addresses or SHA-512 yet). Hash type is
   inferred from length. Heuristics that avoid false positives (file-extension
@@ -436,13 +441,13 @@ efficiency was not measured. See [docs/limitations.md](docs/limitations.md).
 - Web dashboard: overview, alert and IOC explorers, investigation workspace, report viewer
 - Docker images and Compose stack, smoke-tested in CI (**version 0.3 complete**)
 - Reproducible research evaluation and report (**version 0.4 complete**)
+- Release 1.0.0: criteria review, demonstration guide, release notes
 
-**In progress**
-- Release preparation (1.0 criteria review)
-
-**Planned**
-- 0.2 (remaining): additional threat-intelligence providers (e.g. AbuseIPDB)
-- 1.0: released only when functionality, tests and documentation are complete
+**Possible future work** (not scheduled)
+- Additional threat-intelligence providers (e.g. AbuseIPDB)
+- Evaluation on public or real (anonymised) datasets
+- Process IDs in lineage correlation; command-line de-obfuscation
+- Database schema migrations; user accounts and roles for the API
 
 ## Contributing
 

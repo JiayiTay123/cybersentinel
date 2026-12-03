@@ -70,7 +70,9 @@ lookups per minute).
 
 - Six detection rules, all hand-written; no learning from feedback.
 - One real threat-intelligence provider (VirusTotal), limited to
-  non-commercial use on its free tier.
+  non-commercial use on its free tier. Its client is tested against mock
+  HTTP responses in the API's documented format, not against the live
+  service.
 - Correlation is pairwise within one time window. Groups can chain alerts
   that are only indirectly related.
 - The REST API supports at most one shared key: no user accounts, roles or

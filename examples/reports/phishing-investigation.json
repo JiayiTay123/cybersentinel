@@ -1,10 +1,10 @@
 {
-  "report_id": "159fef8d-beb6-4d11-b8bd-be099ec56900",
+  "report_id": "db3b6ef5-dc52-48b4-85d8-6d927e952248",
   "report_format_version": "1.0",
-  "generated_at": "2026-11-30T16:42:32.747865Z",
-  "generator": "CyberSentinel 0.1.0.dev0",
+  "generated_at": "2026-12-03T12:50:13.844442Z",
+  "generator": "CyberSentinel 1.0.0",
   "summary": {
-    "investigation_id": "8ec9d2f0-1903-42fe-a9a5-2cb2eb1434ce",
+    "investigation_id": "df223e6d-d17d-44bf-9d3e-fb19c2868859",
     "title": "Executable run from a user's Downloads or Temp folder on ws-031.corp.example (+3 other findings)",
     "severity": "medium",
     "severity_basis": "highest severity among 4 triggered rule(s) (CS-WIN-005); describes potential impact, not likelihood",
@@ -39,7 +39,7 @@
     ],
     "alerts": [
       {
-        "alert_id": "01f6b1ca-b619-477d-a378-83949b76be0c",
+        "alert_id": "8d2beb0e-7fe2-4364-9fa8-ef8b5442e7b3",
         "source_alert_id": "SYN-0301",
         "timestamp": "2026-11-28T08:40:12Z",
         "source": "email-gateway",
@@ -60,7 +60,7 @@
         "fingerprint": "b091dff765710623cb78f8b2e5e8b3faa9553760adf4ae8913b35f5329f62e7f"
       },
       {
-        "alert_id": "bd85e10d-9d60-4ddc-a20b-93afb8586a3f",
+        "alert_id": "355cbf60-047a-4479-a5f7-93edf9047f6e",
         "source_alert_id": "SYN-0302",
         "timestamp": "2026-11-28T08:52:47Z",
         "source": "proxy",
@@ -81,7 +81,7 @@
         "fingerprint": "928ddeb6f466fa5dc9b2b834cf776413562a581dc6f755714bfd5fd5592a0917"
       },
       {
-        "alert_id": "b3f5139b-c0fa-4552-b7cf-0dc78db3d52a",
+        "alert_id": "0bd90977-f051-4f02-8009-ec50bf8c3515",
         "source_alert_id": "SYN-0303",
         "timestamp": "2026-11-28T08:55:03Z",
         "source": "edr",
@@ -110,8 +110,8 @@
         "ip_scope": null,
         "validation": "valid",
         "alert_ids": [
-          "01f6b1ca-b619-477d-a378-83949b76be0c",
-          "bd85e10d-9d60-4ddc-a20b-93afb8586a3f"
+          "8d2beb0e-7fe2-4364-9fa8-ef8b5442e7b3",
+          "355cbf60-047a-4479-a5f7-93edf9047f6e"
         ],
         "fields": [
           "domain",
@@ -127,7 +127,7 @@
         "ip_scope": null,
         "validation": "valid",
         "alert_ids": [
-          "01f6b1ca-b619-477d-a378-83949b76be0c"
+          "8d2beb0e-7fe2-4364-9fa8-ef8b5442e7b3"
         ],
         "fields": [
           "description"
@@ -142,7 +142,7 @@
         "ip_scope": "private",
         "validation": "valid",
         "alert_ids": [
-          "bd85e10d-9d60-4ddc-a20b-93afb8586a3f"
+          "355cbf60-047a-4479-a5f7-93edf9047f6e"
         ],
         "fields": [
           "source_ip"
@@ -157,7 +157,7 @@
         "ip_scope": "documentation",
         "validation": "valid",
         "alert_ids": [
-          "bd85e10d-9d60-4ddc-a20b-93afb8586a3f"
+          "355cbf60-047a-4479-a5f7-93edf9047f6e"
         ],
         "fields": [
           "destination_ip",
@@ -173,7 +173,7 @@
         "ip_scope": null,
         "validation": "valid",
         "alert_ids": [
-          "b3f5139b-c0fa-4552-b7cf-0dc78db3d52a"
+          "0bd90977-f051-4f02-8009-ec50bf8c3515"
         ],
         "fields": [
           "file_hash"
@@ -188,7 +188,7 @@
         "ip_scope": null,
         "validation": "valid",
         "alert_ids": [
-          "b3f5139b-c0fa-4552-b7cf-0dc78db3d52a"
+          "0bd90977-f051-4f02-8009-ec50bf8c3515"
         ],
         "fields": [
           "file_hash"
@@ -200,13 +200,13 @@
     ],
     "rejected_candidates": [
       {
-        "alert_id": "b3f5139b-c0fa-4552-b7cf-0dc78db3d52a",
+        "alert_id": "0bd90977-f051-4f02-8009-ec50bf8c3515",
         "field": "description",
         "candidate": "invoice-8812.exe",
         "reason": "'.exe' looks like a file extension, not a domain"
       },
       {
-        "alert_id": "b3f5139b-c0fa-4552-b7cf-0dc78db3d52a",
+        "alert_id": "0bd90977-f051-4f02-8009-ec50bf8c3515",
         "field": "command_line",
         "candidate": "invoice-8812.exe",
         "reason": "'.exe' looks like a file extension, not a domain"
@@ -223,7 +223,7 @@
         "status": "found",
         "assessment": "flagged",
         "summary": "[mock data] 7 of 90 synthetic sources report malicious, 1 suspicious",
-        "looked_up_at": "2026-11-30T16:42:32.746936Z",
+        "looked_up_at": "2026-12-03T12:50:13.843300Z",
         "from_cache": false,
         "detections": 7,
         "suspicious": 1,
@@ -249,7 +249,7 @@
         "status": "found",
         "assessment": "flagged",
         "summary": "[mock data] 0 of 90 synthetic sources report malicious, 2 suspicious",
-        "looked_up_at": "2026-11-30T16:42:32.747025Z",
+        "looked_up_at": "2026-12-03T12:50:13.843387Z",
         "from_cache": false,
         "detections": 0,
         "suspicious": 2,
@@ -273,7 +273,7 @@
         "status": "not_found",
         "assessment": "unknown",
         "summary": "[mock data] no record for this indicator; unknown is not the same as benign",
-        "looked_up_at": "2026-11-30T16:42:32.747050Z",
+        "looked_up_at": "2026-12-03T12:50:13.843413Z",
         "from_cache": false,
         "detections": null,
         "suspicious": null,
@@ -295,7 +295,7 @@
         "status": "found",
         "assessment": "flagged",
         "summary": "[mock data] 3 of 90 synthetic sources report malicious, 0 suspicious",
-        "looked_up_at": "2026-11-30T16:42:32.747068Z",
+        "looked_up_at": "2026-12-03T12:50:13.843432Z",
         "from_cache": false,
         "detections": 3,
         "suspicious": 0,
@@ -319,7 +319,7 @@
         "status": "found",
         "assessment": "flagged",
         "summary": "[mock data] 60 of 72 synthetic sources report malicious, 0 suspicious",
-        "looked_up_at": "2026-11-30T16:42:32.747083Z",
+        "looked_up_at": "2026-12-03T12:50:13.843449Z",
         "from_cache": false,
         "detections": 60,
         "suspicious": 0,
@@ -344,7 +344,7 @@
         "status": "found",
         "assessment": "flagged",
         "summary": "[mock data] 60 of 72 synthetic sources report malicious, 0 suspicious",
-        "looked_up_at": "2026-11-30T16:42:32.747098Z",
+        "looked_up_at": "2026-12-03T12:50:13.843464Z",
         "from_cache": false,
         "detections": 60,
         "suspicious": 0,
@@ -364,10 +364,10 @@
   "analysis": {
     "findings": [
       {
-        "result_id": "0425b2e2-da1d-4b91-b3c2-8408659225bd",
+        "result_id": "546ed34a-33b1-45be-921b-4e8cbec0e3c8",
         "rule_id": "CS-WIN-005",
         "title": "Executable run from a user's Downloads or Temp folder",
-        "alert_id": "b3f5139b-c0fa-4552-b7cf-0dc78db3d52a",
+        "alert_id": "0bd90977-f051-4f02-8009-ec50bf8c3515",
         "severity": "medium",
         "confidence": "high",
         "confidence_reason": "base low; raised to high by 2 corroborating observation(s): The file hash is reported malicious by at least 3 threat-intelligence sources; The file hash is reported malicious by at least 10 sources (broad agreement)",
@@ -379,7 +379,7 @@
             "role": "required",
             "field": "command_line",
             "observed": "\\Users\\carol\\Downloads\\invoice-8812.exe",
-            "reference": "alert b3f5139b-c0fa-4552-b7cf-0dc78db3d52a"
+            "reference": "alert 0bd90977-f051-4f02-8009-ec50bf8c3515"
           },
           {
             "kind": "threat_intel",
@@ -387,7 +387,7 @@
             "role": "corroborating",
             "field": "md5:44d88612fea8a8f36de82e1278abb02f",
             "observed": "[mock data] 60 of 72 synthetic sources report malicious, 0 suspicious",
-            "reference": "mock lookup at 2026-11-30T16:42:32Z"
+            "reference": "mock lookup at 2026-12-03T12:50:13Z"
           },
           {
             "kind": "threat_intel",
@@ -395,7 +395,7 @@
             "role": "corroborating",
             "field": "sha256:275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f",
             "observed": "[mock data] 60 of 72 synthetic sources report malicious, 0 suspicious",
-            "reference": "mock lookup at 2026-11-30T16:42:32Z"
+            "reference": "mock lookup at 2026-12-03T12:50:13Z"
           },
           {
             "kind": "threat_intel",
@@ -403,7 +403,7 @@
             "role": "corroborating",
             "field": "md5:44d88612fea8a8f36de82e1278abb02f",
             "observed": "[mock data] 60 of 72 synthetic sources report malicious, 0 suspicious",
-            "reference": "mock lookup at 2026-11-30T16:42:32Z"
+            "reference": "mock lookup at 2026-12-03T12:50:13Z"
           },
           {
             "kind": "threat_intel",
@@ -411,7 +411,7 @@
             "role": "corroborating",
             "field": "sha256:275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f",
             "observed": "[mock data] 60 of 72 synthetic sources report malicious, 0 suspicious",
-            "reference": "mock lookup at 2026-11-30T16:42:32Z"
+            "reference": "mock lookup at 2026-12-03T12:50:13Z"
           }
         ],
         "missing_information": [
@@ -429,13 +429,13 @@
         "attack_techniques": [
           "T1204.002"
         ],
-        "evaluated_at": "2026-11-30T16:42:32.747327Z"
+        "evaluated_at": "2026-12-03T12:50:13.843899Z"
       },
       {
-        "result_id": "40eb4123-1ecc-4d76-89fc-221dc2ce69d2",
+        "result_id": "0f322070-aee6-4e6b-b255-68bab240671a",
         "rule_id": "CS-TI-001",
         "title": "Indicator reported malicious by multiple threat-intelligence sources",
-        "alert_id": "b3f5139b-c0fa-4552-b7cf-0dc78db3d52a",
+        "alert_id": "0bd90977-f051-4f02-8009-ec50bf8c3515",
         "severity": "medium",
         "confidence": "high",
         "confidence_reason": "base medium; raised to high by 1 corroborating observation(s): Indicator reported malicious by at least 10 sources (broad agreement)",
@@ -447,7 +447,7 @@
             "role": "required",
             "field": "md5:44d88612fea8a8f36de82e1278abb02f",
             "observed": "[mock data] 60 of 72 synthetic sources report malicious, 0 suspicious",
-            "reference": "mock lookup at 2026-11-30T16:42:32Z"
+            "reference": "mock lookup at 2026-12-03T12:50:13Z"
           },
           {
             "kind": "threat_intel",
@@ -455,7 +455,7 @@
             "role": "required",
             "field": "sha256:275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f",
             "observed": "[mock data] 60 of 72 synthetic sources report malicious, 0 suspicious",
-            "reference": "mock lookup at 2026-11-30T16:42:32Z"
+            "reference": "mock lookup at 2026-12-03T12:50:13Z"
           },
           {
             "kind": "threat_intel",
@@ -463,7 +463,7 @@
             "role": "corroborating",
             "field": "md5:44d88612fea8a8f36de82e1278abb02f",
             "observed": "[mock data] 60 of 72 synthetic sources report malicious, 0 suspicious",
-            "reference": "mock lookup at 2026-11-30T16:42:32Z"
+            "reference": "mock lookup at 2026-12-03T12:50:13Z"
           },
           {
             "kind": "threat_intel",
@@ -471,7 +471,7 @@
             "role": "corroborating",
             "field": "sha256:275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f",
             "observed": "[mock data] 60 of 72 synthetic sources report malicious, 0 suspicious",
-            "reference": "mock lookup at 2026-11-30T16:42:32Z"
+            "reference": "mock lookup at 2026-12-03T12:50:13Z"
           }
         ],
         "missing_information": [
@@ -488,13 +488,13 @@
           "Detection counts are not comparable across providers."
         ],
         "attack_techniques": [],
-        "evaluated_at": "2026-11-30T16:42:32.747240Z"
+        "evaluated_at": "2026-12-03T12:50:13.843805Z"
       },
       {
-        "result_id": "18fd45f5-7cea-4b03-9009-ac9ae8bd4ab4",
+        "result_id": "cbd9f224-02a1-4e0d-9075-3aa32a073ab9",
         "rule_id": "CS-TI-001",
         "title": "Indicator reported malicious by multiple threat-intelligence sources",
-        "alert_id": "01f6b1ca-b619-477d-a378-83949b76be0c",
+        "alert_id": "8d2beb0e-7fe2-4364-9fa8-ef8b5442e7b3",
         "severity": "medium",
         "confidence": "medium",
         "confidence_reason": "base medium; no corroborating observations",
@@ -506,7 +506,7 @@
             "role": "required",
             "field": "domain:login.pay-portal.example",
             "observed": "[mock data] 7 of 90 synthetic sources report malicious, 1 suspicious",
-            "reference": "mock lookup at 2026-11-30T16:42:32Z"
+            "reference": "mock lookup at 2026-12-03T12:50:13Z"
           }
         ],
         "missing_information": [
@@ -523,13 +523,13 @@
           "Detection counts are not comparable across providers."
         ],
         "attack_techniques": [],
-        "evaluated_at": "2026-11-30T16:42:32.747181Z"
+        "evaluated_at": "2026-12-03T12:50:13.843725Z"
       },
       {
-        "result_id": "a740960e-6ace-45bc-b9fe-09f02aa5317f",
+        "result_id": "0a731975-1a4f-447b-8994-365babfc484c",
         "rule_id": "CS-TI-001",
         "title": "Indicator reported malicious by multiple threat-intelligence sources",
-        "alert_id": "bd85e10d-9d60-4ddc-a20b-93afb8586a3f",
+        "alert_id": "355cbf60-047a-4479-a5f7-93edf9047f6e",
         "severity": "medium",
         "confidence": "medium",
         "confidence_reason": "base medium; no corroborating observations",
@@ -541,7 +541,7 @@
             "role": "required",
             "field": "ipv4:198.51.100.77",
             "observed": "[mock data] 3 of 90 synthetic sources report malicious, 0 suspicious",
-            "reference": "mock lookup at 2026-11-30T16:42:32Z"
+            "reference": "mock lookup at 2026-12-03T12:50:13Z"
           },
           {
             "kind": "threat_intel",
@@ -549,7 +549,7 @@
             "role": "required",
             "field": "domain:login.pay-portal.example",
             "observed": "[mock data] 7 of 90 synthetic sources report malicious, 1 suspicious",
-            "reference": "mock lookup at 2026-11-30T16:42:32Z"
+            "reference": "mock lookup at 2026-12-03T12:50:13Z"
           }
         ],
         "missing_information": [
@@ -566,7 +566,7 @@
           "Detection counts are not comparable across providers."
         ],
         "attack_techniques": [],
-        "evaluated_at": "2026-11-30T16:42:32.747212Z"
+        "evaluated_at": "2026-12-03T12:50:13.843771Z"
       }
     ],
     "correlation": {
@@ -575,30 +575,30 @@
         "group_potential_links": true,
         "ignored_users": [
           "-",
-          "network service",
-          "n/a",
-          "system",
           "local service",
-          "nt authority\\system"
+          "n/a",
+          "network service",
+          "nt authority\\system",
+          "system"
         ],
         "ignored_hosts": [
-          "unknown",
           "-",
           "localhost",
-          "n/a"
+          "n/a",
+          "unknown"
         ],
         "ignored_indicators": []
       },
       "alerts_considered": 3,
       "groups": [
         {
-          "group_id": "e812123a-7ef6-4d3e-b373-3318b52e946b",
+          "group_id": "74d665ac-a187-463a-8d5f-ee75dfacde64",
           "strength": "potential",
           "summary": "3 alerts over 14m 51s involving host(s) ws-031 and user(s) carol; shared indicators: domain:login.pay-portal.example",
           "alert_ids": [
-            "01f6b1ca-b619-477d-a378-83949b76be0c",
-            "bd85e10d-9d60-4ddc-a20b-93afb8586a3f",
-            "b3f5139b-c0fa-4552-b7cf-0dc78db3d52a"
+            "8d2beb0e-7fe2-4364-9fa8-ef8b5442e7b3",
+            "355cbf60-047a-4479-a5f7-93edf9047f6e",
+            "0bd90977-f051-4f02-8009-ec50bf8c3515"
           ],
           "first_seen": "2026-11-28T08:40:12Z",
           "last_seen": "2026-11-28T08:55:03Z",
@@ -613,7 +613,7 @@
           ],
           "timeline": [
             {
-              "alert_id": "01f6b1ca-b619-477d-a378-83949b76be0c",
+              "alert_id": "8d2beb0e-7fe2-4364-9fa8-ef8b5442e7b3",
               "timestamp": "2026-11-28T08:40:12Z",
               "title": "Suspicious link in inbound email",
               "source": "email-gateway",
@@ -622,7 +622,7 @@
               "process_name": null
             },
             {
-              "alert_id": "bd85e10d-9d60-4ddc-a20b-93afb8586a3f",
+              "alert_id": "355cbf60-047a-4479-a5f7-93edf9047f6e",
               "timestamp": "2026-11-28T08:52:47Z",
               "title": "User visited newly observed domain",
               "source": "proxy",
@@ -631,7 +631,7 @@
               "process_name": null
             },
             {
-              "alert_id": "b3f5139b-c0fa-4552-b7cf-0dc78db3d52a",
+              "alert_id": "0bd90977-f051-4f02-8009-ec50bf8c3515",
               "timestamp": "2026-11-28T08:55:03Z",
               "title": "Downloaded file executed from user profile",
               "source": "edr",
@@ -642,8 +642,8 @@
           ],
           "links": [
             {
-              "earlier": "01f6b1ca-b619-477d-a378-83949b76be0c",
-              "later": "bd85e10d-9d60-4ddc-a20b-93afb8586a3f",
+              "earlier": "8d2beb0e-7fe2-4364-9fa8-ef8b5442e7b3",
+              "later": "355cbf60-047a-4479-a5f7-93edf9047f6e",
               "strength": "confirmed",
               "reasons": [
                 {
@@ -663,8 +663,8 @@
               "notes": []
             },
             {
-              "earlier": "01f6b1ca-b619-477d-a378-83949b76be0c",
-              "later": "b3f5139b-c0fa-4552-b7cf-0dc78db3d52a",
+              "earlier": "8d2beb0e-7fe2-4364-9fa8-ef8b5442e7b3",
+              "later": "0bd90977-f051-4f02-8009-ec50bf8c3515",
               "strength": "potential",
               "reasons": [
                 {
@@ -678,8 +678,8 @@
               "notes": []
             },
             {
-              "earlier": "bd85e10d-9d60-4ddc-a20b-93afb8586a3f",
-              "later": "b3f5139b-c0fa-4552-b7cf-0dc78db3d52a",
+              "earlier": "355cbf60-047a-4479-a5f7-93edf9047f6e",
+              "later": "0bd90977-f051-4f02-8009-ec50bf8c3515",
               "strength": "potential",
               "reasons": [
                 {
@@ -704,8 +704,8 @@
       "unrelated_alert_ids": [],
       "links": [
         {
-          "earlier": "01f6b1ca-b619-477d-a378-83949b76be0c",
-          "later": "bd85e10d-9d60-4ddc-a20b-93afb8586a3f",
+          "earlier": "8d2beb0e-7fe2-4364-9fa8-ef8b5442e7b3",
+          "later": "355cbf60-047a-4479-a5f7-93edf9047f6e",
           "strength": "confirmed",
           "reasons": [
             {
@@ -725,8 +725,8 @@
           "notes": []
         },
         {
-          "earlier": "01f6b1ca-b619-477d-a378-83949b76be0c",
-          "later": "b3f5139b-c0fa-4552-b7cf-0dc78db3d52a",
+          "earlier": "8d2beb0e-7fe2-4364-9fa8-ef8b5442e7b3",
+          "later": "0bd90977-f051-4f02-8009-ec50bf8c3515",
           "strength": "potential",
           "reasons": [
             {
@@ -740,8 +740,8 @@
           "notes": []
         },
         {
-          "earlier": "bd85e10d-9d60-4ddc-a20b-93afb8586a3f",
-          "later": "b3f5139b-c0fa-4552-b7cf-0dc78db3d52a",
+          "earlier": "355cbf60-047a-4479-a5f7-93edf9047f6e",
+          "later": "0bd90977-f051-4f02-8009-ec50bf8c3515",
           "strength": "potential",
           "reasons": [
             {
@@ -777,8 +777,8 @@
         "reference": "https://attack.mitre.org/techniques/T1204/002",
         "attack_version": "20.1",
         "rule_id": "CS-WIN-005",
-        "result_id": "0425b2e2-da1d-4b91-b3c2-8408659225bd",
-        "alert_id": "b3f5139b-c0fa-4552-b7cf-0dc78db3d52a",
+        "result_id": "546ed34a-33b1-45be-921b-4e8cbec0e3c8",
+        "alert_id": "0bd90977-f051-4f02-8009-ec50bf8c3515",
         "confidence": "medium",
         "confidence_reason": "lower of finding confidence (high) and mapping fit (medium)",
         "rationale": "Running a file from Downloads is normal on its own. Mapped to Malicious File only when threat intelligence reports the file's hash as malicious.",
@@ -789,7 +789,7 @@
             "role": "required",
             "field": "command_line",
             "observed": "\\Users\\carol\\Downloads\\invoice-8812.exe",
-            "reference": "alert b3f5139b-c0fa-4552-b7cf-0dc78db3d52a"
+            "reference": "alert 0bd90977-f051-4f02-8009-ec50bf8c3515"
           },
           {
             "kind": "threat_intel",
@@ -797,7 +797,7 @@
             "role": "corroborating",
             "field": "md5:44d88612fea8a8f36de82e1278abb02f",
             "observed": "[mock data] 60 of 72 synthetic sources report malicious, 0 suspicious",
-            "reference": "mock lookup at 2026-11-30T16:42:32Z"
+            "reference": "mock lookup at 2026-12-03T12:50:13Z"
           },
           {
             "kind": "threat_intel",
@@ -805,7 +805,7 @@
             "role": "corroborating",
             "field": "sha256:275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f",
             "observed": "[mock data] 60 of 72 synthetic sources report malicious, 0 suspicious",
-            "reference": "mock lookup at 2026-11-30T16:42:32Z"
+            "reference": "mock lookup at 2026-12-03T12:50:13Z"
           }
         ]
       }
@@ -813,7 +813,7 @@
     "timeline": [
       {
         "timestamp": "2026-11-28T08:40:12Z",
-        "alert_id": "01f6b1ca-b619-477d-a378-83949b76be0c",
+        "alert_id": "8d2beb0e-7fe2-4364-9fa8-ef8b5442e7b3",
         "title": "Suspicious link in inbound email",
         "source": "email-gateway",
         "host": null,
@@ -824,7 +824,7 @@
       },
       {
         "timestamp": "2026-11-28T08:52:47Z",
-        "alert_id": "bd85e10d-9d60-4ddc-a20b-93afb8586a3f",
+        "alert_id": "355cbf60-047a-4479-a5f7-93edf9047f6e",
         "title": "User visited newly observed domain",
         "source": "proxy",
         "host": "ws-031.corp.example",
@@ -835,7 +835,7 @@
       },
       {
         "timestamp": "2026-11-28T08:55:03Z",
-        "alert_id": "b3f5139b-c0fa-4552-b7cf-0dc78db3d52a",
+        "alert_id": "0bd90977-f051-4f02-8009-ec50bf8c3515",
         "title": "Downloaded file executed from user profile",
         "source": "edr",
         "host": "ws-031.corp.example",
@@ -918,22 +918,22 @@
       "phishing_defanged.json": "734b495d988f3d926116260341f4d7496d35fd8895471f57532f2629918c34fb"
     },
     "alerts": {
-      "01f6b1ca-b619-477d-a378-83949b76be0c": "SYN-0301",
-      "bd85e10d-9d60-4ddc-a20b-93afb8586a3f": "SYN-0302",
-      "b3f5139b-c0fa-4552-b7cf-0dc78db3d52a": "SYN-0303"
+      "8d2beb0e-7fe2-4364-9fa8-ef8b5442e7b3": "SYN-0301",
+      "355cbf60-047a-4479-a5f7-93edf9047f6e": "SYN-0302",
+      "0bd90977-f051-4f02-8009-ec50bf8c3515": "SYN-0303"
     },
     "alert_fingerprints": {
-      "01f6b1ca-b619-477d-a378-83949b76be0c": "b091dff765710623cb78f8b2e5e8b3faa9553760adf4ae8913b35f5329f62e7f",
-      "bd85e10d-9d60-4ddc-a20b-93afb8586a3f": "928ddeb6f466fa5dc9b2b834cf776413562a581dc6f755714bfd5fd5592a0917",
-      "b3f5139b-c0fa-4552-b7cf-0dc78db3d52a": "8fa63bcdcb919889d5d1968cd1dd8d21730c9c432ef79033275d5e1f6f5e0d91"
+      "8d2beb0e-7fe2-4364-9fa8-ef8b5442e7b3": "b091dff765710623cb78f8b2e5e8b3faa9553760adf4ae8913b35f5329f62e7f",
+      "355cbf60-047a-4479-a5f7-93edf9047f6e": "928ddeb6f466fa5dc9b2b834cf776413562a581dc6f755714bfd5fd5592a0917",
+      "0bd90977-f051-4f02-8009-ec50bf8c3515": "8fa63bcdcb919889d5d1968cd1dd8d21730c9c432ef79033275d5e1f6f5e0d91"
     },
     "enrichment_records": [
-      "mock:domain:login.pay-portal.example status=found at 2026-11-30T16:42:32Z",
-      "mock:domain:pay-portal.example status=found at 2026-11-30T16:42:32Z",
-      "mock:ipv4:10.20.30.31 status=not_found at 2026-11-30T16:42:32Z",
-      "mock:ipv4:198.51.100.77 status=found at 2026-11-30T16:42:32Z",
-      "mock:md5:44d88612fea8a8f36de82e1278abb02f status=found at 2026-11-30T16:42:32Z",
-      "mock:sha256:275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f status=found at 2026-11-30T16:42:32Z"
+      "mock:domain:login.pay-portal.example status=found at 2026-12-03T12:50:13Z",
+      "mock:domain:pay-portal.example status=found at 2026-12-03T12:50:13Z",
+      "mock:ipv4:10.20.30.31 status=not_found at 2026-12-03T12:50:13Z",
+      "mock:ipv4:198.51.100.77 status=found at 2026-12-03T12:50:13Z",
+      "mock:md5:44d88612fea8a8f36de82e1278abb02f status=found at 2026-12-03T12:50:13Z",
+      "mock:sha256:275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f status=found at 2026-12-03T12:50:13Z"
     ],
     "rules_triggered": [
       "CS-TI-001",
@@ -951,9 +951,9 @@
     "attack_notice": "© 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation."
   },
   "reproducibility": {
-    "tool_version": "0.1.0.dev0",
-    "analysis_started_at": "2026-11-30T16:42:32.723717Z",
-    "analysis_finished_at": "2026-11-30T16:42:32.747704Z",
+    "tool_version": "1.0.0",
+    "analysis_started_at": "2026-12-03T12:50:13.819151Z",
+    "analysis_finished_at": "2026-12-03T12:50:13.844276Z",
     "options": {
       "providers": [
         "mock"
@@ -968,17 +968,17 @@
         "group_potential_links": true,
         "ignored_users": [
           "-",
-          "network service",
-          "n/a",
-          "system",
           "local service",
-          "nt authority\\system"
+          "n/a",
+          "network service",
+          "nt authority\\system",
+          "system"
         ],
         "ignored_hosts": [
-          "unknown",
           "-",
           "localhost",
-          "n/a"
+          "n/a",
+          "unknown"
         ],
         "ignored_indicators": []
       }

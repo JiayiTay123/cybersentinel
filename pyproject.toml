@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "cybersentinel"
-version = "0.1.0.dev0"
+version = "1.0.0"
 description = "An open-source security alert investigation platform for IOC enrichment, evidence correlation, explainable detection and MITRE ATT&CK mapping."
 readme = "README.md"
 license = "MIT"

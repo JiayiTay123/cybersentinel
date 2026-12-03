@@ -162,7 +162,7 @@ Seed 42, with the range over three seeds where it differs (full tables in
 | ATT&CK mapping | precision 0.657, recall 0.788; exact match on 149 of 170 malicious alerts |
 | Evasive PowerShell | 0 of 15 detected |
 | Ingestion | 530 of 530 valid alerts; 25 of 25 invalid inputs and 20 of 20 duplicates reported |
-| Processing time | 0.109 ms per alert (0.109–0.116), excluding network and rate limits |
+| Processing time | 0.115 ms per alert (0.111–0.116), excluding network and rate limits |
 
 ## 12. Discussion
 

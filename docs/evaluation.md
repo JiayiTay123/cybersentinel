@@ -2,7 +2,7 @@
 
 Results of the experiments defined in
 [research-methodology.md](research-methodology.md), measured with
-`cybersentinel evaluate` (CyberSentinel 0.1.0.dev0, 6 rules, ATT&CK v20.1).
+`cybersentinel evaluate` (CyberSentinel 1.0.0, 6 rules, ATT&CK v20.1).
 Seed 42 is the primary run; "range" columns give the minimum–maximum over
 seeds 42, 7 and 2026. Full tables:
 [evaluation/results/](../evaluation/results/). All data is synthetic; read
@@ -152,8 +152,8 @@ confirmed-only precision 0.926–1.000 (recall 0.500).
   duplicates were detected. Identical for all three seeds.
 - The analysis pipeline (extraction, enrichment with the in-process mock
   provider, detection, ATT&CK mapping, correlation) took a median of
-  **0.058 s for 530 alerts (0.109 ms per alert)** over 5 runs (range over
-  seeds 0.109–0.116 ms per alert), on Windows 11 with Python 3.14 and an
+  **0.061 s for 530 alerts (0.115 ms per alert)** over 5 runs (range over
+  seeds 0.111–0.116 ms per alert), on Windows 11 with Python 3.14 and an
   Intel processor; ingestion added about 0.1 s.
 - This excludes network latency. With a real provider, enrichment time is
   dominated by API rate limits (4 lookups per minute on VirusTotal's free

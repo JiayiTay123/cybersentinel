@@ -1,5 +1,5 @@
 {
- "tool_version": "0.1.0.dev0",
+ "tool_version": "1.0.0",
  "attack_version": "20.1",
  "rules": [
   "CS-TI-001",
@@ -427,16 +427,16 @@
  },
  "timing": {
   "repeats": 5,
-  "pipeline_seconds_median": 0.0607,
+  "pipeline_seconds_median": 0.0616,
   "pipeline_seconds_all": [
-   0.0643,
-   0.0676,
-   0.0589,
-   0.0598,
-   0.0607
+   0.0724,
+   0.0616,
+   0.0583,
+   0.0597,
+   0.0635
   ],
-  "per_alert_ms_median": 0.114,
-  "ingestion_seconds": 0.0943,
+  "per_alert_ms_median": 0.116,
+  "ingestion_seconds": 0.0902,
   "note": "Wall-clock time on the machine below; not comparable across machines."
  }
 }

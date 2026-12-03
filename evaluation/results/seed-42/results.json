@@ -1,0 +1,444 @@
+{
+ "tool_version": "0.1.0.dev0",
+ "attack_version": "20.1",
+ "rules": [
+  "CS-TI-001",
+  "CS-WIN-001",
+  "CS-WIN-002",
+  "CS-WIN-003",
+  "CS-WIN-004",
+  "CS-WIN-005"
+ ],
+ "dataset": {
+  "seed": 42,
+  "scale": 1,
+  "generator_version": "1",
+  "base_time": "2026-11-02T00:00:00Z",
+  "span_days": 7,
+  "families": {
+   "phishing_chain": 25,
+   "office_powershell": 25,
+   "credential_dump": 15,
+   "malicious_file": 15,
+   "evasive_powershell": 15,
+   "admin_powershell": 60,
+   "managed_encoded_powershell": 20,
+   "installer_download": 40,
+   "interactive_whoami": 30,
+   "web_browsing": 150,
+   "shared_hosting": 10,
+   "dns_lookup": 50
+  },
+  "alert_records": 550,
+  "malformed_records": 20,
+  "broken_json_lines": 5,
+  "duplicate_records": 20
+ },
+ "environment": {
+  "python": "3.14.0",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel"
+ },
+ "ingestion": {
+  "lines": 575,
+  "alerts_ingested": 530,
+  "expected_valid_alerts": 530,
+  "all_valid_alerts_ingested": true,
+  "invalid_reported": 25,
+  "expected_invalid": 25,
+  "duplicates_reported": 20,
+  "expected_duplicates": 20,
+  "no_malformed_record_ingested": true
+ },
+ "detection": {
+  "any finding": {
+   "tp": 143,
+   "fp": 100,
+   "tn": 260,
+   "fn": 27,
+   "precision": 0.5885,
+   "recall": 0.8412,
+   "f1": 0.6925,
+   "false_positive_rate": 0.2778
+  },
+  "confidence >= medium": {
+   "tp": 137,
+   "fp": 30,
+   "tn": 330,
+   "fn": 33,
+   "precision": 0.8204,
+   "recall": 0.8059,
+   "f1": 0.8131,
+   "false_positive_rate": 0.0833
+  },
+  "confidence >= high": {
+   "tp": 102,
+   "fp": 20,
+   "tn": 340,
+   "fn": 68,
+   "precision": 0.8361,
+   "recall": 0.6,
+   "f1": 0.6986,
+   "false_positive_rate": 0.0556
+  }
+ },
+ "detection_by_family": [
+  {
+   "family": "credential_dump",
+   "malicious": true,
+   "alerts": 15,
+   "flagged_any": 15,
+   "flagged_medium_plus": 15
+  },
+  {
+   "family": "evasive_powershell",
+   "malicious": true,
+   "alerts": 15,
+   "flagged_any": 0,
+   "flagged_medium_plus": 0
+  },
+  {
+   "family": "malicious_file",
+   "malicious": true,
+   "alerts": 15,
+   "flagged_any": 15,
+   "flagged_medium_plus": 15
+  },
+  {
+   "family": "office_powershell",
+   "malicious": true,
+   "alerts": 50,
+   "flagged_any": 50,
+   "flagged_medium_plus": 50
+  },
+  {
+   "family": "phishing_chain",
+   "malicious": true,
+   "alerts": 75,
+   "flagged_any": 63,
+   "flagged_medium_plus": 57
+  },
+  {
+   "family": "admin_powershell",
+   "malicious": false,
+   "alerts": 60,
+   "flagged_any": 0,
+   "flagged_medium_plus": 0
+  },
+  {
+   "family": "dns_lookup",
+   "malicious": false,
+   "alerts": 50,
+   "flagged_any": 0,
+   "flagged_medium_plus": 0
+  },
+  {
+   "family": "installer_download",
+   "malicious": false,
+   "alerts": 40,
+   "flagged_any": 40,
+   "flagged_medium_plus": 0
+  },
+  {
+   "family": "interactive_whoami",
+   "malicious": false,
+   "alerts": 30,
+   "flagged_any": 30,
+   "flagged_medium_plus": 0
+  },
+  {
+   "family": "managed_encoded_powershell",
+   "malicious": false,
+   "alerts": 20,
+   "flagged_any": 20,
+   "flagged_medium_plus": 20
+  },
+  {
+   "family": "shared_hosting",
+   "malicious": false,
+   "alerts": 10,
+   "flagged_any": 10,
+   "flagged_medium_plus": 10
+  },
+  {
+   "family": "web_browsing",
+   "malicious": false,
+   "alerts": 150,
+   "flagged_any": 0,
+   "flagged_medium_plus": 0
+  }
+ ],
+ "phishing_by_intel": [
+  {
+   "indicators_in_threat_intel": true,
+   "alerts": 57,
+   "flagged_any": 57
+  },
+  {
+   "indicators_in_threat_intel": false,
+   "alerts": 18,
+   "flagged_any": 6
+  }
+ ],
+ "rules_breakdown": [
+  {
+   "rule": "CS-TI-001",
+   "findings": 82,
+   "on_malicious_alerts": 72,
+   "precision": 0.878,
+   "expected": 90,
+   "recall_vs_expected": 0.8
+  },
+  {
+   "rule": "CS-WIN-001",
+   "findings": 45,
+   "on_malicious_alerts": 25,
+   "precision": 0.5556,
+   "expected": 40,
+   "recall_vs_expected": 0.625
+  },
+  {
+   "rule": "CS-WIN-002",
+   "findings": 15,
+   "on_malicious_alerts": 15,
+   "precision": 1.0,
+   "expected": 15,
+   "recall_vs_expected": 1.0
+  },
+  {
+   "rule": "CS-WIN-003",
+   "findings": 25,
+   "on_malicious_alerts": 25,
+   "precision": 1.0,
+   "expected": 25,
+   "recall_vs_expected": 1.0
+  },
+  {
+   "rule": "CS-WIN-004",
+   "findings": 55,
+   "on_malicious_alerts": 25,
+   "precision": 0.4545,
+   "expected": 25,
+   "recall_vs_expected": 1.0
+  },
+  {
+   "rule": "CS-WIN-005",
+   "findings": 65,
+   "on_malicious_alerts": 25,
+   "precision": 0.3846,
+   "expected": 25,
+   "recall_vs_expected": 1.0
+  }
+ ],
+ "enrichment": {
+  "lookups": 685,
+  "by_status": {
+   "found": 221,
+   "not_found": 464
+  },
+  "success_rate": 1.0
+ },
+ "enrichment_ablation": {
+  "with enrichment": {
+   "any finding": {
+    "tp": 143,
+    "fp": 100,
+    "tn": 260,
+    "fn": 27,
+    "precision": 0.5885,
+    "recall": 0.8412,
+    "f1": 0.6925,
+    "false_positive_rate": 0.2778
+   },
+   "confidence >= medium": {
+    "tp": 137,
+    "fp": 30,
+    "tn": 330,
+    "fn": 33,
+    "precision": 0.8204,
+    "recall": 0.8059,
+    "f1": 0.8131,
+    "false_positive_rate": 0.0833
+   },
+   "confidence >= high": {
+    "tp": 102,
+    "fp": 20,
+    "tn": 340,
+    "fn": 68,
+    "precision": 0.8361,
+    "recall": 0.6,
+    "f1": 0.6986,
+    "false_positive_rate": 0.0556
+   }
+  },
+  "without enrichment": {
+   "any finding": {
+    "tp": 90,
+    "fp": 90,
+    "tn": 270,
+    "fn": 80,
+    "precision": 0.5,
+    "recall": 0.5294,
+    "f1": 0.5143,
+    "false_positive_rate": 0.25
+   },
+   "confidence >= medium": {
+    "tp": 65,
+    "fp": 20,
+    "tn": 340,
+    "fn": 105,
+    "precision": 0.7647,
+    "recall": 0.3824,
+    "f1": 0.5098,
+    "false_positive_rate": 0.0556
+   },
+   "confidence >= high": {
+    "tp": 40,
+    "fp": 20,
+    "tn": 340,
+    "fn": 130,
+    "precision": 0.6667,
+    "recall": 0.2353,
+    "f1": 0.3478,
+    "false_positive_rate": 0.0556
+   }
+  }
+ },
+ "robustness": [
+  {
+   "simulated_error_rate": 0.0,
+   "enrichment_success_rate": 1.0,
+   "recall_any": 0.8412,
+   "precision_any": 0.5885,
+   "recall_medium_plus": 0.8059
+  },
+  {
+   "simulated_error_rate": 0.2,
+   "enrichment_success_rate": 0.8102,
+   "recall_any": 0.8059,
+   "precision_any": 0.5805,
+   "recall_medium_plus": 0.7471
+  },
+  {
+   "simulated_error_rate": 0.5,
+   "enrichment_success_rate": 0.4949,
+   "recall_any": 0.7235,
+   "precision_any": 0.5591,
+   "recall_medium_plus": 0.6118
+  }
+ ],
+ "correlation": [
+  {
+   "window_minutes": 15,
+   "grouping": "all links",
+   "groups": 58,
+   "pair_precision": 0.8485,
+   "pair_recall": 0.56,
+   "pair_f1": 0.6747,
+   "triage_units": 468,
+   "unit_reduction": 0.117
+  },
+  {
+   "window_minutes": 15,
+   "grouping": "confirmed links only",
+   "groups": 44,
+   "pair_precision": 1.0,
+   "pair_recall": 0.44,
+   "pair_f1": 0.6111,
+   "triage_units": 486,
+   "unit_reduction": 0.083
+  },
+  {
+   "window_minutes": 60,
+   "grouping": "all links",
+   "groups": 79,
+   "pair_precision": 0.7092,
+   "pair_recall": 1.0,
+   "pair_f1": 0.8299,
+   "triage_units": 421,
+   "unit_reduction": 0.2057
+  },
+  {
+   "window_minutes": 60,
+   "grouping": "confirmed links only",
+   "groups": 50,
+   "pair_precision": 1.0,
+   "pair_recall": 0.5,
+   "pair_f1": 0.6667,
+   "triage_units": 480,
+   "unit_reduction": 0.0943
+  },
+  {
+   "window_minutes": 240,
+   "grouping": "all links",
+   "groups": 111,
+   "pair_precision": 0.2584,
+   "pair_recall": 1.0,
+   "pair_f1": 0.4107,
+   "triage_units": 334,
+   "unit_reduction": 0.3698
+  },
+  {
+   "window_minutes": 240,
+   "grouping": "confirmed links only",
+   "groups": 50,
+   "pair_precision": 1.0,
+   "pair_recall": 0.5,
+   "pair_f1": 0.6667,
+   "triage_units": 480,
+   "unit_reduction": 0.0943
+  }
+ ],
+ "link_precision": [
+  {
+   "strength": "confirmed",
+   "links": 50,
+   "same_incident": 50,
+   "precision": 1.0
+  },
+  {
+   "strength": "potential",
+   "links": 85,
+   "same_incident": 50,
+   "precision": 0.5882
+  }
+ ],
+ "attack": {
+  "micro": {
+   "tp": 134,
+   "fp": 70,
+   "tn": 0,
+   "fn": 36,
+   "precision": 0.6569,
+   "recall": 0.7882,
+   "f1": 0.7166,
+   "false_positive_rate": 1.0
+  },
+  "malicious_alerts": 170,
+  "exact_match_malicious": 149,
+  "exact_match_rate_malicious": 0.8765,
+  "benign_alerts_with_mappings": 50,
+  "benign_mapped_techniques": {
+   "T1027.010": 20,
+   "T1033": 30,
+   "T1059.001": 20
+  },
+  "out_of_coverage_techniques": {
+   "T1566.002": 25
+  }
+ },
+ "timing": {
+  "repeats": 5,
+  "pipeline_seconds_median": 0.0588,
+  "pipeline_seconds_all": [
+   0.0632,
+   0.0664,
+   0.0577,
+   0.0588,
+   0.0588
+  ],
+  "per_alert_ms_median": 0.111,
+  "ingestion_seconds": 0.1006,
+  "note": "Wall-clock time on the machine below; not comparable across machines."
+ }
+}

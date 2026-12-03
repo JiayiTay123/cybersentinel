@@ -1,0 +1,7366 @@
+{
+ "duplicates": [
+  "EVAL-00014",
+  "EVAL-00027",
+  "EVAL-00028",
+  "EVAL-00047",
+  "EVAL-00059",
+  "EVAL-00090",
+  "EVAL-00179",
+  "EVAL-00264",
+  "EVAL-00321",
+  "EVAL-00325",
+  "EVAL-00330",
+  "EVAL-00335",
+  "EVAL-00343",
+  "EVAL-00346",
+  "EVAL-00410",
+  "EVAL-00416",
+  "EVAL-00425",
+  "EVAL-00475",
+  "EVAL-00498",
+  "EVAL-00507"
+ ],
+ "labels": [
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-001",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [
+    "T1566.002"
+   ],
+   "source_id": "EVAL-00001",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-001",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00002",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-005",
+    "CS-TI-001"
+   ],
+   "expected_techniques": [
+    "T1204.002"
+   ],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-001",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00003",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-002",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [
+    "T1566.002"
+   ],
+   "source_id": "EVAL-00004",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-002",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00005",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-005",
+    "CS-TI-001"
+   ],
+   "expected_techniques": [
+    "T1204.002"
+   ],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-002",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00006",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-003",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [
+    "T1566.002"
+   ],
+   "source_id": "EVAL-00007",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-003",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00008",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-005",
+    "CS-TI-001"
+   ],
+   "expected_techniques": [
+    "T1204.002"
+   ],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-003",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00009",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-004",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [
+    "T1566.002"
+   ],
+   "source_id": "EVAL-00010",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-004",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00011",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-005",
+    "CS-TI-001"
+   ],
+   "expected_techniques": [
+    "T1204.002"
+   ],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-004",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00012",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-005",
+   "indicators_known": false,
+   "malicious": true,
+   "out_of_coverage_techniques": [
+    "T1566.002"
+   ],
+   "source_id": "EVAL-00013",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-005",
+   "indicators_known": false,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00014",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-005",
+    "CS-TI-001"
+   ],
+   "expected_techniques": [
+    "T1204.002"
+   ],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-005",
+   "indicators_known": false,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00015",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-006",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [
+    "T1566.002"
+   ],
+   "source_id": "EVAL-00016",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-006",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00017",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-005",
+    "CS-TI-001"
+   ],
+   "expected_techniques": [
+    "T1204.002"
+   ],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-006",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00018",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-007",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [
+    "T1566.002"
+   ],
+   "source_id": "EVAL-00019",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-007",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00020",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-005",
+    "CS-TI-001"
+   ],
+   "expected_techniques": [
+    "T1204.002"
+   ],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-007",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00021",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-008",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [
+    "T1566.002"
+   ],
+   "source_id": "EVAL-00022",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-008",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00023",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-005",
+    "CS-TI-001"
+   ],
+   "expected_techniques": [
+    "T1204.002"
+   ],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-008",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00024",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-009",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [
+    "T1566.002"
+   ],
+   "source_id": "EVAL-00025",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-009",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00026",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-005",
+    "CS-TI-001"
+   ],
+   "expected_techniques": [
+    "T1204.002"
+   ],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-009",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00027",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-010",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [
+    "T1566.002"
+   ],
+   "source_id": "EVAL-00028",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-010",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00029",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-005",
+    "CS-TI-001"
+   ],
+   "expected_techniques": [
+    "T1204.002"
+   ],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-010",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00030",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-011",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [
+    "T1566.002"
+   ],
+   "source_id": "EVAL-00031",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-011",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00032",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-005",
+    "CS-TI-001"
+   ],
+   "expected_techniques": [
+    "T1204.002"
+   ],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-011",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00033",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-012",
+   "indicators_known": false,
+   "malicious": true,
+   "out_of_coverage_techniques": [
+    "T1566.002"
+   ],
+   "source_id": "EVAL-00034",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-012",
+   "indicators_known": false,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00035",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-005",
+    "CS-TI-001"
+   ],
+   "expected_techniques": [
+    "T1204.002"
+   ],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-012",
+   "indicators_known": false,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00036",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-013",
+   "indicators_known": false,
+   "malicious": true,
+   "out_of_coverage_techniques": [
+    "T1566.002"
+   ],
+   "source_id": "EVAL-00037",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-013",
+   "indicators_known": false,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00038",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-005",
+    "CS-TI-001"
+   ],
+   "expected_techniques": [
+    "T1204.002"
+   ],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-013",
+   "indicators_known": false,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00039",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-014",
+   "indicators_known": false,
+   "malicious": true,
+   "out_of_coverage_techniques": [
+    "T1566.002"
+   ],
+   "source_id": "EVAL-00040",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-014",
+   "indicators_known": false,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00041",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-005",
+    "CS-TI-001"
+   ],
+   "expected_techniques": [
+    "T1204.002"
+   ],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-014",
+   "indicators_known": false,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00042",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-015",
+   "indicators_known": false,
+   "malicious": true,
+   "out_of_coverage_techniques": [
+    "T1566.002"
+   ],
+   "source_id": "EVAL-00043",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-015",
+   "indicators_known": false,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00044",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-005",
+    "CS-TI-001"
+   ],
+   "expected_techniques": [
+    "T1204.002"
+   ],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-015",
+   "indicators_known": false,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00045",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-016",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [
+    "T1566.002"
+   ],
+   "source_id": "EVAL-00046",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-016",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00047",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-005",
+    "CS-TI-001"
+   ],
+   "expected_techniques": [
+    "T1204.002"
+   ],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-016",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00048",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-017",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [
+    "T1566.002"
+   ],
+   "source_id": "EVAL-00049",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-017",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00050",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-005",
+    "CS-TI-001"
+   ],
+   "expected_techniques": [
+    "T1204.002"
+   ],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-017",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00051",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-018",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [
+    "T1566.002"
+   ],
+   "source_id": "EVAL-00052",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-018",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00053",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-005",
+    "CS-TI-001"
+   ],
+   "expected_techniques": [
+    "T1204.002"
+   ],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-018",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00054",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-019",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [
+    "T1566.002"
+   ],
+   "source_id": "EVAL-00055",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-019",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00056",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-005",
+    "CS-TI-001"
+   ],
+   "expected_techniques": [
+    "T1204.002"
+   ],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-019",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00057",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-020",
+   "indicators_known": false,
+   "malicious": true,
+   "out_of_coverage_techniques": [
+    "T1566.002"
+   ],
+   "source_id": "EVAL-00058",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-020",
+   "indicators_known": false,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00059",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-005",
+    "CS-TI-001"
+   ],
+   "expected_techniques": [
+    "T1204.002"
+   ],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-020",
+   "indicators_known": false,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00060",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-021",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [
+    "T1566.002"
+   ],
+   "source_id": "EVAL-00061",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-021",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00062",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-005",
+    "CS-TI-001"
+   ],
+   "expected_techniques": [
+    "T1204.002"
+   ],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-021",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00063",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-022",
+   "indicators_known": false,
+   "malicious": true,
+   "out_of_coverage_techniques": [
+    "T1566.002"
+   ],
+   "source_id": "EVAL-00064",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-022",
+   "indicators_known": false,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00065",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-005",
+    "CS-TI-001"
+   ],
+   "expected_techniques": [
+    "T1204.002"
+   ],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-022",
+   "indicators_known": false,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00066",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-023",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [
+    "T1566.002"
+   ],
+   "source_id": "EVAL-00067",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-023",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00068",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-005",
+    "CS-TI-001"
+   ],
+   "expected_techniques": [
+    "T1204.002"
+   ],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-023",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00069",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-024",
+   "indicators_known": false,
+   "malicious": true,
+   "out_of_coverage_techniques": [
+    "T1566.002"
+   ],
+   "source_id": "EVAL-00070",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-024",
+   "indicators_known": false,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00071",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-005",
+    "CS-TI-001"
+   ],
+   "expected_techniques": [
+    "T1204.002"
+   ],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-024",
+   "indicators_known": false,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00072",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-025",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [
+    "T1566.002"
+   ],
+   "source_id": "EVAL-00073",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-025",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00074",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-005",
+    "CS-TI-001"
+   ],
+   "expected_techniques": [
+    "T1204.002"
+   ],
+   "family": "phishing_chain",
+   "incident": "phishing_chain-025",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00075",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-001",
+    "CS-WIN-003"
+   ],
+   "expected_techniques": [
+    "T1059.001",
+    "T1027.010",
+    "T1204.002"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-001",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00076",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-004"
+   ],
+   "expected_techniques": [
+    "T1033"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-001",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00077",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-001",
+    "CS-WIN-003"
+   ],
+   "expected_techniques": [
+    "T1059.001",
+    "T1027.010",
+    "T1204.002"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-002",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00078",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-004"
+   ],
+   "expected_techniques": [
+    "T1033"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-002",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00079",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-001",
+    "CS-WIN-003"
+   ],
+   "expected_techniques": [
+    "T1059.001",
+    "T1027.010",
+    "T1204.002"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-003",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00080",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-004"
+   ],
+   "expected_techniques": [
+    "T1033"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-003",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00081",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-001",
+    "CS-WIN-003"
+   ],
+   "expected_techniques": [
+    "T1059.001",
+    "T1027.010",
+    "T1204.002"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-004",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00082",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-004"
+   ],
+   "expected_techniques": [
+    "T1033"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-004",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00083",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-001",
+    "CS-WIN-003"
+   ],
+   "expected_techniques": [
+    "T1059.001",
+    "T1027.010",
+    "T1204.002"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-005",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00084",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-004"
+   ],
+   "expected_techniques": [
+    "T1033"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-005",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00085",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-001",
+    "CS-WIN-003"
+   ],
+   "expected_techniques": [
+    "T1059.001",
+    "T1027.010",
+    "T1204.002"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-006",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00086",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-004"
+   ],
+   "expected_techniques": [
+    "T1033"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-006",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00087",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-001",
+    "CS-WIN-003"
+   ],
+   "expected_techniques": [
+    "T1059.001",
+    "T1027.010",
+    "T1204.002"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-007",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00088",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-004"
+   ],
+   "expected_techniques": [
+    "T1033"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-007",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00089",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-001",
+    "CS-WIN-003"
+   ],
+   "expected_techniques": [
+    "T1059.001",
+    "T1027.010",
+    "T1204.002"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-008",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00090",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-004"
+   ],
+   "expected_techniques": [
+    "T1033"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-008",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00091",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-001",
+    "CS-WIN-003"
+   ],
+   "expected_techniques": [
+    "T1059.001",
+    "T1027.010",
+    "T1204.002"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-009",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00092",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-004"
+   ],
+   "expected_techniques": [
+    "T1033"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-009",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00093",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-001",
+    "CS-WIN-003"
+   ],
+   "expected_techniques": [
+    "T1059.001",
+    "T1027.010",
+    "T1204.002"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-010",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00094",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-004"
+   ],
+   "expected_techniques": [
+    "T1033"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-010",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00095",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-001",
+    "CS-WIN-003"
+   ],
+   "expected_techniques": [
+    "T1059.001",
+    "T1027.010",
+    "T1204.002"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-011",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00096",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-004"
+   ],
+   "expected_techniques": [
+    "T1033"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-011",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00097",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-001",
+    "CS-WIN-003"
+   ],
+   "expected_techniques": [
+    "T1059.001",
+    "T1027.010",
+    "T1204.002"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-012",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00098",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-004"
+   ],
+   "expected_techniques": [
+    "T1033"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-012",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00099",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-001",
+    "CS-WIN-003"
+   ],
+   "expected_techniques": [
+    "T1059.001",
+    "T1027.010",
+    "T1204.002"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-013",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00100",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-004"
+   ],
+   "expected_techniques": [
+    "T1033"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-013",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00101",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-001",
+    "CS-WIN-003"
+   ],
+   "expected_techniques": [
+    "T1059.001",
+    "T1027.010",
+    "T1204.002"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-014",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00102",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-004"
+   ],
+   "expected_techniques": [
+    "T1033"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-014",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00103",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-001",
+    "CS-WIN-003"
+   ],
+   "expected_techniques": [
+    "T1059.001",
+    "T1027.010",
+    "T1204.002"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-015",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00104",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-004"
+   ],
+   "expected_techniques": [
+    "T1033"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-015",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00105",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-001",
+    "CS-WIN-003"
+   ],
+   "expected_techniques": [
+    "T1059.001",
+    "T1027.010",
+    "T1204.002"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-016",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00106",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-004"
+   ],
+   "expected_techniques": [
+    "T1033"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-016",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00107",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-001",
+    "CS-WIN-003"
+   ],
+   "expected_techniques": [
+    "T1059.001",
+    "T1027.010",
+    "T1204.002"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-017",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00108",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-004"
+   ],
+   "expected_techniques": [
+    "T1033"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-017",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00109",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-001",
+    "CS-WIN-003"
+   ],
+   "expected_techniques": [
+    "T1059.001",
+    "T1027.010",
+    "T1204.002"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-018",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00110",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-004"
+   ],
+   "expected_techniques": [
+    "T1033"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-018",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00111",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-001",
+    "CS-WIN-003"
+   ],
+   "expected_techniques": [
+    "T1059.001",
+    "T1027.010",
+    "T1204.002"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-019",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00112",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-004"
+   ],
+   "expected_techniques": [
+    "T1033"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-019",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00113",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-001",
+    "CS-WIN-003"
+   ],
+   "expected_techniques": [
+    "T1059.001",
+    "T1027.010",
+    "T1204.002"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-020",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00114",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-004"
+   ],
+   "expected_techniques": [
+    "T1033"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-020",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00115",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-001",
+    "CS-WIN-003"
+   ],
+   "expected_techniques": [
+    "T1059.001",
+    "T1027.010",
+    "T1204.002"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-021",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00116",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-004"
+   ],
+   "expected_techniques": [
+    "T1033"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-021",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00117",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-001",
+    "CS-WIN-003"
+   ],
+   "expected_techniques": [
+    "T1059.001",
+    "T1027.010",
+    "T1204.002"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-022",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00118",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-004"
+   ],
+   "expected_techniques": [
+    "T1033"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-022",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00119",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-001",
+    "CS-WIN-003"
+   ],
+   "expected_techniques": [
+    "T1059.001",
+    "T1027.010",
+    "T1204.002"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-023",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00120",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-004"
+   ],
+   "expected_techniques": [
+    "T1033"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-023",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00121",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-001",
+    "CS-WIN-003"
+   ],
+   "expected_techniques": [
+    "T1059.001",
+    "T1027.010",
+    "T1204.002"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-024",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00122",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-004"
+   ],
+   "expected_techniques": [
+    "T1033"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-024",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00123",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-001",
+    "CS-WIN-003"
+   ],
+   "expected_techniques": [
+    "T1059.001",
+    "T1027.010",
+    "T1204.002"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-025",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00124",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-004"
+   ],
+   "expected_techniques": [
+    "T1033"
+   ],
+   "family": "office_powershell",
+   "incident": "office_powershell-025",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00125",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-002"
+   ],
+   "expected_techniques": [
+    "T1003.001"
+   ],
+   "family": "credential_dump",
+   "incident": "credential_dump-001",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00126",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-002"
+   ],
+   "expected_techniques": [
+    "T1003.001"
+   ],
+   "family": "credential_dump",
+   "incident": "credential_dump-002",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00127",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-002"
+   ],
+   "expected_techniques": [
+    "T1003.001"
+   ],
+   "family": "credential_dump",
+   "incident": "credential_dump-003",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00128",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-002"
+   ],
+   "expected_techniques": [
+    "T1003.001"
+   ],
+   "family": "credential_dump",
+   "incident": "credential_dump-004",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00129",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-002"
+   ],
+   "expected_techniques": [
+    "T1003.001"
+   ],
+   "family": "credential_dump",
+   "incident": "credential_dump-005",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00130",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-002"
+   ],
+   "expected_techniques": [
+    "T1003.001"
+   ],
+   "family": "credential_dump",
+   "incident": "credential_dump-006",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00131",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-002"
+   ],
+   "expected_techniques": [
+    "T1003.001"
+   ],
+   "family": "credential_dump",
+   "incident": "credential_dump-007",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00132",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-002"
+   ],
+   "expected_techniques": [
+    "T1003.001"
+   ],
+   "family": "credential_dump",
+   "incident": "credential_dump-008",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00133",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-002"
+   ],
+   "expected_techniques": [
+    "T1003.001"
+   ],
+   "family": "credential_dump",
+   "incident": "credential_dump-009",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00134",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-002"
+   ],
+   "expected_techniques": [
+    "T1003.001"
+   ],
+   "family": "credential_dump",
+   "incident": "credential_dump-010",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00135",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-002"
+   ],
+   "expected_techniques": [
+    "T1003.001"
+   ],
+   "family": "credential_dump",
+   "incident": "credential_dump-011",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00136",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-002"
+   ],
+   "expected_techniques": [
+    "T1003.001"
+   ],
+   "family": "credential_dump",
+   "incident": "credential_dump-012",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00137",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-002"
+   ],
+   "expected_techniques": [
+    "T1003.001"
+   ],
+   "family": "credential_dump",
+   "incident": "credential_dump-013",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00138",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-002"
+   ],
+   "expected_techniques": [
+    "T1003.001"
+   ],
+   "family": "credential_dump",
+   "incident": "credential_dump-014",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00139",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-WIN-002"
+   ],
+   "expected_techniques": [
+    "T1003.001"
+   ],
+   "family": "credential_dump",
+   "incident": "credential_dump-015",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00140",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "malicious_file",
+   "incident": "malicious_file-001",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00141",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "malicious_file",
+   "incident": "malicious_file-002",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00142",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "malicious_file",
+   "incident": "malicious_file-003",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00143",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "malicious_file",
+   "incident": "malicious_file-004",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00144",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "malicious_file",
+   "incident": "malicious_file-005",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00145",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "malicious_file",
+   "incident": "malicious_file-006",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00146",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "malicious_file",
+   "incident": "malicious_file-007",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00147",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "malicious_file",
+   "incident": "malicious_file-008",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00148",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "malicious_file",
+   "incident": "malicious_file-009",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00149",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "malicious_file",
+   "incident": "malicious_file-010",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00150",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "malicious_file",
+   "incident": "malicious_file-011",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00151",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "malicious_file",
+   "incident": "malicious_file-012",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00152",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "malicious_file",
+   "incident": "malicious_file-013",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00153",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "malicious_file",
+   "incident": "malicious_file-014",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00154",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [
+    "CS-TI-001"
+   ],
+   "expected_techniques": [],
+   "family": "malicious_file",
+   "incident": "malicious_file-015",
+   "indicators_known": true,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00155",
+   "valid": true
+  },
+  {
+   "evasion": true,
+   "expected_rules": [
+    "CS-WIN-001"
+   ],
+   "expected_techniques": [
+    "T1059.001",
+    "T1027.010"
+   ],
+   "family": "evasive_powershell",
+   "incident": "evasive_powershell-001",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00156",
+   "valid": true
+  },
+  {
+   "evasion": true,
+   "expected_rules": [
+    "CS-WIN-001"
+   ],
+   "expected_techniques": [
+    "T1059.001",
+    "T1027.010"
+   ],
+   "family": "evasive_powershell",
+   "incident": "evasive_powershell-002",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00157",
+   "valid": true
+  },
+  {
+   "evasion": true,
+   "expected_rules": [
+    "CS-WIN-001"
+   ],
+   "expected_techniques": [
+    "T1059.001",
+    "T1027.010"
+   ],
+   "family": "evasive_powershell",
+   "incident": "evasive_powershell-003",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00158",
+   "valid": true
+  },
+  {
+   "evasion": true,
+   "expected_rules": [
+    "CS-WIN-001"
+   ],
+   "expected_techniques": [
+    "T1059.001",
+    "T1027.010"
+   ],
+   "family": "evasive_powershell",
+   "incident": "evasive_powershell-004",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00159",
+   "valid": true
+  },
+  {
+   "evasion": true,
+   "expected_rules": [
+    "CS-WIN-001"
+   ],
+   "expected_techniques": [
+    "T1059.001",
+    "T1027.010"
+   ],
+   "family": "evasive_powershell",
+   "incident": "evasive_powershell-005",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00160",
+   "valid": true
+  },
+  {
+   "evasion": true,
+   "expected_rules": [
+    "CS-WIN-001"
+   ],
+   "expected_techniques": [
+    "T1059.001",
+    "T1027.010"
+   ],
+   "family": "evasive_powershell",
+   "incident": "evasive_powershell-006",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00161",
+   "valid": true
+  },
+  {
+   "evasion": true,
+   "expected_rules": [
+    "CS-WIN-001"
+   ],
+   "expected_techniques": [
+    "T1059.001",
+    "T1027.010"
+   ],
+   "family": "evasive_powershell",
+   "incident": "evasive_powershell-007",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00162",
+   "valid": true
+  },
+  {
+   "evasion": true,
+   "expected_rules": [
+    "CS-WIN-001"
+   ],
+   "expected_techniques": [
+    "T1059.001",
+    "T1027.010"
+   ],
+   "family": "evasive_powershell",
+   "incident": "evasive_powershell-008",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00163",
+   "valid": true
+  },
+  {
+   "evasion": true,
+   "expected_rules": [
+    "CS-WIN-001"
+   ],
+   "expected_techniques": [
+    "T1059.001",
+    "T1027.010"
+   ],
+   "family": "evasive_powershell",
+   "incident": "evasive_powershell-009",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00164",
+   "valid": true
+  },
+  {
+   "evasion": true,
+   "expected_rules": [
+    "CS-WIN-001"
+   ],
+   "expected_techniques": [
+    "T1059.001",
+    "T1027.010"
+   ],
+   "family": "evasive_powershell",
+   "incident": "evasive_powershell-010",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00165",
+   "valid": true
+  },
+  {
+   "evasion": true,
+   "expected_rules": [
+    "CS-WIN-001"
+   ],
+   "expected_techniques": [
+    "T1059.001",
+    "T1027.010"
+   ],
+   "family": "evasive_powershell",
+   "incident": "evasive_powershell-011",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00166",
+   "valid": true
+  },
+  {
+   "evasion": true,
+   "expected_rules": [
+    "CS-WIN-001"
+   ],
+   "expected_techniques": [
+    "T1059.001",
+    "T1027.010"
+   ],
+   "family": "evasive_powershell",
+   "incident": "evasive_powershell-012",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00167",
+   "valid": true
+  },
+  {
+   "evasion": true,
+   "expected_rules": [
+    "CS-WIN-001"
+   ],
+   "expected_techniques": [
+    "T1059.001",
+    "T1027.010"
+   ],
+   "family": "evasive_powershell",
+   "incident": "evasive_powershell-013",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00168",
+   "valid": true
+  },
+  {
+   "evasion": true,
+   "expected_rules": [
+    "CS-WIN-001"
+   ],
+   "expected_techniques": [
+    "T1059.001",
+    "T1027.010"
+   ],
+   "family": "evasive_powershell",
+   "incident": "evasive_powershell-014",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00169",
+   "valid": true
+  },
+  {
+   "evasion": true,
+   "expected_rules": [
+    "CS-WIN-001"
+   ],
+   "expected_techniques": [
+    "T1059.001",
+    "T1027.010"
+   ],
+   "family": "evasive_powershell",
+   "incident": "evasive_powershell-015",
+   "indicators_known": null,
+   "malicious": true,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00170",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00171",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00172",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00173",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00174",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00175",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00176",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00177",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00178",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00179",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00180",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00181",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00182",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00183",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00184",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00185",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00186",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00187",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00188",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00189",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00190",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00191",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00192",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00193",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00194",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00195",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00196",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00197",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00198",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00199",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00200",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00201",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00202",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00203",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00204",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00205",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00206",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00207",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00208",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00209",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00210",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00211",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00212",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00213",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00214",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00215",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00216",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00217",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00218",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00219",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00220",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00221",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00222",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00223",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00224",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00225",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00226",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00227",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00228",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00229",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "admin_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00230",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "managed_encoded_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00231",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "managed_encoded_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00232",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "managed_encoded_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00233",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "managed_encoded_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00234",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "managed_encoded_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00235",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "managed_encoded_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00236",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "managed_encoded_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00237",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "managed_encoded_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00238",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "managed_encoded_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00239",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "managed_encoded_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00240",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "managed_encoded_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00241",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "managed_encoded_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00242",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "managed_encoded_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00243",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "managed_encoded_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00244",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "managed_encoded_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00245",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "managed_encoded_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00246",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "managed_encoded_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00247",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "managed_encoded_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00248",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "managed_encoded_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00249",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "managed_encoded_powershell",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00250",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "installer_download",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00251",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "installer_download",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00252",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "installer_download",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00253",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "installer_download",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00254",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "installer_download",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00255",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "installer_download",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00256",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "installer_download",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00257",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "installer_download",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00258",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "installer_download",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00259",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "installer_download",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00260",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "installer_download",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00261",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "installer_download",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00262",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "installer_download",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00263",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "installer_download",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00264",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "installer_download",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00265",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "installer_download",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00266",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "installer_download",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00267",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "installer_download",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00268",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "installer_download",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00269",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "installer_download",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00270",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "installer_download",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00271",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "installer_download",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00272",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "installer_download",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00273",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "installer_download",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00274",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "installer_download",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00275",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "installer_download",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00276",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "installer_download",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00277",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "installer_download",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00278",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "installer_download",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00279",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "installer_download",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00280",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "installer_download",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00281",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "installer_download",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00282",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "installer_download",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00283",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "installer_download",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00284",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "installer_download",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00285",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "installer_download",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00286",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "installer_download",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00287",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "installer_download",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00288",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "installer_download",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00289",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "installer_download",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00290",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "interactive_whoami",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00291",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "interactive_whoami",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00292",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "interactive_whoami",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00293",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "interactive_whoami",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00294",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "interactive_whoami",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00295",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "interactive_whoami",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00296",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "interactive_whoami",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00297",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "interactive_whoami",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00298",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "interactive_whoami",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00299",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "interactive_whoami",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00300",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "interactive_whoami",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00301",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "interactive_whoami",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00302",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "interactive_whoami",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00303",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "interactive_whoami",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00304",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "interactive_whoami",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00305",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "interactive_whoami",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00306",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "interactive_whoami",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00307",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "interactive_whoami",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00308",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "interactive_whoami",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00309",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "interactive_whoami",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00310",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "interactive_whoami",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00311",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "interactive_whoami",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00312",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "interactive_whoami",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00313",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "interactive_whoami",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00314",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "interactive_whoami",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00315",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "interactive_whoami",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00316",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "interactive_whoami",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00317",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "interactive_whoami",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00318",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "interactive_whoami",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00319",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "interactive_whoami",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00320",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00321",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00322",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00323",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00324",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00325",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00326",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00327",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00328",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00329",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00330",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00331",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00332",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00333",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00334",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00335",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00336",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00337",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00338",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00339",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00340",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00341",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00342",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00343",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00344",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00345",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00346",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00347",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00348",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00349",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00350",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00351",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00352",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00353",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00354",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00355",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00356",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00357",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00358",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00359",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00360",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00361",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00362",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00363",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00364",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00365",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00366",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00367",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00368",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00369",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00370",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00371",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00372",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00373",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00374",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00375",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00376",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00377",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00378",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00379",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00380",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00381",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00382",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00383",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00384",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00385",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00386",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00387",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00388",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00389",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00390",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00391",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00392",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00393",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00394",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00395",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00396",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00397",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00398",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00399",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00400",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00401",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00402",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00403",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00404",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00405",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00406",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00407",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00408",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00409",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00410",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00411",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00412",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00413",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00414",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00415",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00416",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00417",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00418",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00419",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00420",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00421",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00422",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00423",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00424",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00425",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00426",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00427",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00428",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00429",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00430",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00431",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00432",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00433",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00434",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00435",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00436",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00437",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00438",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00439",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00440",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00441",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00442",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00443",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00444",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00445",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00446",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00447",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00448",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00449",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00450",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00451",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00452",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00453",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00454",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00455",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00456",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00457",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00458",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00459",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00460",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00461",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00462",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00463",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00464",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00465",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00466",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00467",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00468",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00469",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "web_browsing",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00470",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "shared_hosting",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00471",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "shared_hosting",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00472",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "shared_hosting",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00473",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "shared_hosting",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00474",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "shared_hosting",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00475",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "shared_hosting",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00476",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "shared_hosting",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00477",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "shared_hosting",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00478",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "shared_hosting",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00479",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "shared_hosting",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00480",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00481",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00482",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00483",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00484",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00485",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00486",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00487",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00488",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00489",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00490",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00491",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00492",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00493",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00494",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00495",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00496",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00497",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00498",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00499",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00500",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00501",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00502",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00503",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00504",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00505",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00506",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00507",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00508",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00509",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00510",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00511",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00512",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00513",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00514",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00515",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00516",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00517",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00518",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00519",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00520",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00521",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00522",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00523",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00524",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00525",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00526",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00527",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00528",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00529",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "dns_lookup",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00530",
+   "valid": true
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "malformed",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00531",
+   "valid": false
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "malformed",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00532",
+   "valid": false
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "malformed",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00533",
+   "valid": false
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "malformed",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00534",
+   "valid": false
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "malformed",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00535",
+   "valid": false
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "malformed",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00536",
+   "valid": false
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "malformed",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00537",
+   "valid": false
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "malformed",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00538",
+   "valid": false
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "malformed",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00539",
+   "valid": false
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "malformed",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00540",
+   "valid": false
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "malformed",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00541",
+   "valid": false
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "malformed",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00542",
+   "valid": false
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "malformed",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00543",
+   "valid": false
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "malformed",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00544",
+   "valid": false
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "malformed",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00545",
+   "valid": false
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "malformed",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00546",
+   "valid": false
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "malformed",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00547",
+   "valid": false
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "malformed",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00548",
+   "valid": false
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "malformed",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00549",
+   "valid": false
+  },
+  {
+   "evasion": false,
+   "expected_rules": [],
+   "expected_techniques": [],
+   "family": "malformed",
+   "incident": null,
+   "indicators_known": null,
+   "malicious": false,
+   "out_of_coverage_techniques": [],
+   "source_id": "EVAL-00550",
+   "valid": false
+  }
+ ],
+ "meta": {
+  "alert_records": 550,
+  "base_time": "2026-11-02T00:00:00Z",
+  "broken_json_lines": 5,
+  "duplicate_records": 20,
+  "families": {
+   "admin_powershell": 60,
+   "credential_dump": 15,
+   "dns_lookup": 50,
+   "evasive_powershell": 15,
+   "installer_download": 40,
+   "interactive_whoami": 30,
+   "malicious_file": 15,
+   "managed_encoded_powershell": 20,
+   "office_powershell": 25,
+   "phishing_chain": 25,
+   "shared_hosting": 10,
+   "web_browsing": 150
+  },
+  "generator_version": "1",
+  "malformed_records": 20,
+  "scale": 1,
+  "seed": 7,
+  "span_days": 7
+ }
+}

@@ -1,0 +1,1426 @@
+{
+ "_comment": "SYNTHETIC threat intelligence generated for the evaluation dataset.",
+ "records": [
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "alpha124.example"
+  },
+  {
+   "detections": 56,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "alpha281.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "bravo7324.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "bravo8820.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "cobalt262.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "cobalt270.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "cobalt3678.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "cobalt3859.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "cobalt4704.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "cobalt7354.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "delta5405.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "delta7997.example"
+  },
+  {
+   "detections": 32,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "delta8162.example"
+  },
+  {
+   "detections": 2,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "ember1251.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "ember2545.example"
+  },
+  {
+   "detections": 2,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "ember4059.example"
+  },
+  {
+   "detections": 1,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "ember4989.example"
+  },
+  {
+   "detections": 21,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "ember6386.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "ember7316.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "ember905.example"
+  },
+  {
+   "detections": 35,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "ember9795.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "falcon1642.example"
+  },
+  {
+   "detections": 1,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "falcon1701.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "falcon3631.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "falcon475.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "falcon5622.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "falcon5757.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "falcon7150.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "garnet2723.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "garnet4746.example"
+  },
+  {
+   "detections": 2,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "garnet5245.example"
+  },
+  {
+   "detections": 1,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "garnet5714.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "garnet7765.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "garnet8670.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "harbor3311.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "indigo484.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "indigo4991.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "indigo8555.example"
+  },
+  {
+   "detections": 1,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "indigo8722.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "indigo8956.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "juniper1689.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "juniper6217.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "juniper9174.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "kepler1584.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "kepler2112.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "kepler4166.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "lumen7438.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "maple2491.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "maple2769.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "maple548.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "maple6476.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "maple7003.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "maple77.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "maple8930.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "nimbus198.example"
+  },
+  {
+   "detections": 2,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "nimbus2266.example"
+  },
+  {
+   "detections": 53,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "nimbus2407.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "nimbus355.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "nimbus545.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "nimbus5560.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "nimbus6149.example"
+  },
+  {
+   "detections": 56,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "nimbus6406.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "nimbus6560.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "nimbus726.example"
+  },
+  {
+   "detections": 48,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "nimbus9250.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "nimbus9605.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "onyx1478.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "onyx3792.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "onyx4407.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "onyx548.example"
+  },
+  {
+   "detections": 21,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "onyx6991.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "onyx702.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "onyx7459.example"
+  },
+  {
+   "detections": 60,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "onyx9001.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "pixel1016.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "pixel4496.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "pixel4828.example"
+  },
+  {
+   "detections": 2,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "pixel5593.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "pixel6315.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "pixel8418.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "quartz1647.example"
+  },
+  {
+   "detections": 1,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "quartz3602.example"
+  },
+  {
+   "detections": 37,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "quartz4496.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "quartz5335.example"
+  },
+  {
+   "detections": 39,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "quartz8395.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "quartz9643.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "raven1502.example"
+  },
+  {
+   "detections": 1,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "raven1975.example"
+  },
+  {
+   "detections": 20,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "raven3557.example"
+  },
+  {
+   "detections": 36,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "raven799.example"
+  },
+  {
+   "detections": 1,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "raven962.example"
+  },
+  {
+   "detections": 47,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "sierra9419.example"
+  },
+  {
+   "detections": 1,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "tundra2848.example"
+  },
+  {
+   "detections": 1,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "tundra555.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "tundra8551.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "tundra8858.example"
+  },
+  {
+   "detections": 1,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "umber1095.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "umber4572.example"
+  },
+  {
+   "detections": 17,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "umber4961.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "umber5040.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "umber5146.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "umber7445.example"
+  },
+  {
+   "detections": 1,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "willow6968.example"
+  },
+  {
+   "detections": 22,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "willow7494.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "willow9115.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "xenon5161.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "xenon7171.example"
+  },
+  {
+   "detections": 1,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "xenon8019.example"
+  },
+  {
+   "detections": 1,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "xenon8338.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "yonder1141.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "yonder1977.example"
+  },
+  {
+   "detections": 1,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "yonder3829.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "yonder5024.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "yonder6488.example"
+  },
+  {
+   "detections": 2,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "yonder6823.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "yonder7031.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "yonder8176.example"
+  },
+  {
+   "detections": 30,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "zephyr1621.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "zephyr744.example"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "domain",
+   "value": "zephyr9740.example"
+  },
+  {
+   "detections": 3,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "ipv4",
+   "value": "192.0.2.103"
+  },
+  {
+   "detections": 52,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "ipv4",
+   "value": "192.0.2.109"
+  },
+  {
+   "detections": 25,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "ipv4",
+   "value": "192.0.2.134"
+  },
+  {
+   "detections": 45,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "ipv4",
+   "value": "192.0.2.159"
+  },
+  {
+   "detections": 5,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "ipv4",
+   "value": "192.0.2.160"
+  },
+  {
+   "detections": 5,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "ipv4",
+   "value": "192.0.2.161"
+  },
+  {
+   "detections": 53,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "ipv4",
+   "value": "192.0.2.218"
+  },
+  {
+   "detections": 6,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "ipv4",
+   "value": "192.0.2.226"
+  },
+  {
+   "detections": 4,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "ipv4",
+   "value": "192.0.2.35"
+  },
+  {
+   "detections": 3,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "ipv4",
+   "value": "198.51.100.130"
+  },
+  {
+   "detections": 36,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "ipv4",
+   "value": "198.51.100.132"
+  },
+  {
+   "detections": 6,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "ipv4",
+   "value": "198.51.100.137"
+  },
+  {
+   "detections": 14,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "ipv4",
+   "value": "198.51.100.139"
+  },
+  {
+   "detections": 21,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "ipv4",
+   "value": "198.51.100.141"
+  },
+  {
+   "detections": 41,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "ipv4",
+   "value": "198.51.100.147"
+  },
+  {
+   "detections": 56,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "ipv4",
+   "value": "198.51.100.177"
+  },
+  {
+   "detections": 35,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "ipv4",
+   "value": "198.51.100.185"
+  },
+  {
+   "detections": 52,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "ipv4",
+   "value": "198.51.100.206"
+  },
+  {
+   "detections": 16,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "ipv4",
+   "value": "198.51.100.223"
+  },
+  {
+   "detections": 3,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "ipv4",
+   "value": "198.51.100.230"
+  },
+  {
+   "detections": 15,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "ipv4",
+   "value": "198.51.100.235"
+  },
+  {
+   "detections": 6,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "ipv4",
+   "value": "198.51.100.252"
+  },
+  {
+   "detections": 5,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "ipv4",
+   "value": "198.51.100.51"
+  },
+  {
+   "detections": 4,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "ipv4",
+   "value": "198.51.100.94"
+  },
+  {
+   "detections": 38,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "ipv4",
+   "value": "203.0.113.121"
+  },
+  {
+   "detections": 38,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "ipv4",
+   "value": "203.0.113.221"
+  },
+  {
+   "detections": 55,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "ipv4",
+   "value": "203.0.113.225"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 72,
+   "type": "sha256",
+   "value": "02e697a38a4c27c1efe86a0133db935aa777574333942e53e049bccb170f4449"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 72,
+   "type": "sha256",
+   "value": "0374b64b38761b7c8697e1b663b87d78c051260e59c90139fd701a0dd4e8eabd"
+  },
+  {
+   "detections": 53,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "sha256",
+   "value": "053d82cbe0b89bcbadbafed0b600860c7bdcfd55304374b3a40eecb5c134a79b"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 72,
+   "type": "sha256",
+   "value": "100e031dfdd49732e05afe026c4c954676b9b1feaf8d7b9505458fc81756930d"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 72,
+   "type": "sha256",
+   "value": "13683df3c09e92ffeec4283b5d69bfbe39f757bdb1e27df51a3296d7c9304f85"
+  },
+  {
+   "detections": 54,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "sha256",
+   "value": "219a09b424dbbefdba8ed768273210d0fad0ebf2b46ef0858d2292de9b556bf0"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 72,
+   "type": "sha256",
+   "value": "230dad86096b4ef8635d846db87f2ab9bc2cc533dfd7dfe896dba2c5ffb5a97d"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 72,
+   "type": "sha256",
+   "value": "233f2d7fde9330e5c8b28d57c95a93ae590440798ee874c676c79a3b39a3fe7c"
+  },
+  {
+   "detections": 29,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "sha256",
+   "value": "2765e3b9ae0fa7182f85b878c05908510dbb8889b167344f2fc32fd32b155455"
+  },
+  {
+   "detections": 37,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "sha256",
+   "value": "309535bec988cfd5a98a33d197bc9f31bcc1a9360aa58cd04f77abb942edffa9"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 72,
+   "type": "sha256",
+   "value": "30e95ec95cf754a1788ca38aa58f7fd596861512405a533263edadaf1ea3fcfb"
+  },
+  {
+   "detections": 56,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "sha256",
+   "value": "330e37776ee1bd26a9d487cf6c3f40a1170dc4b1d1032863de7c8fde30facd53"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 72,
+   "type": "sha256",
+   "value": "349f5a6c26972eea9f15b224861beadf7645642cbd889ea5f69e75a3450da734"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 72,
+   "type": "sha256",
+   "value": "353434bf1a753279b6b5c2e5f8c4e658f2e212caca3702b2e3b0a1de64815ea7"
+  },
+  {
+   "detections": 58,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "sha256",
+   "value": "41eadf91c263064f2ca20ba5cc451ccbdd0e4de98fe20a24fd25af7c13fc42ee"
+  },
+  {
+   "detections": 37,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "sha256",
+   "value": "447eb77a23a1dea22dd20c3ad1d503aef0e395424ca1b5f0ca1d687247c624d6"
+  },
+  {
+   "detections": 52,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "sha256",
+   "value": "454b78f8dc7ef9e3caaba2c9361655148380a16b20615b8586cdbae5db0102de"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 72,
+   "type": "sha256",
+   "value": "4a466e1e75c884d786ffc46840724b339c0e98808e36749508b7b7c740c87335"
+  },
+  {
+   "detections": 51,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "sha256",
+   "value": "542a617441d9acbcd120ce51d03ea6e7b2cedc0cb4637028d805d62d9604bf34"
+  },
+  {
+   "detections": 37,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "sha256",
+   "value": "645a3f72a69fce93ff47f25e5d1e70ff53650be2db57ca84d7308713adb19993"
+  },
+  {
+   "detections": 25,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "sha256",
+   "value": "69190876a0c5b20c2885f868301a5d124febec7094a0df05ac642a30c9e39659"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 72,
+   "type": "sha256",
+   "value": "6b1a35c7dfc9f54d1bac05b5207f149f4a019b410dea931e9e0e8c6ca200bce5"
+  },
+  {
+   "detections": 17,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "sha256",
+   "value": "6f00e7c434fd02f6850567c2975cef7a27655f912bb53283ce1075039e5cf6e9"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 72,
+   "type": "sha256",
+   "value": "70f1a6bfcb3348b8d5aabe96ad2996da8e86e4835efa4b80ec192b6768b131ad"
+  },
+  {
+   "detections": 18,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "sha256",
+   "value": "76bc3709076467e836fffedbfac3f30b9bfeb0c4eceddc6f1b3aafeca16b28b1"
+  },
+  {
+   "detections": 3,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "sha256",
+   "value": "7888cb200a4f54d5821be288b6fe3f3325490c725312a6cde66f018227af415f"
+  },
+  {
+   "detections": 23,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "sha256",
+   "value": "7d3e7a21533996d998885a6785bed1d2f975cc37827761ffda61785e17395086"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 72,
+   "type": "sha256",
+   "value": "82c87b83f2483943f29c72d9d4536fece1bf119c88ed6b44e1c1dfa6a122d0d2"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 72,
+   "type": "sha256",
+   "value": "83572d566f797e3e28448908d065d4faff5c37e3790edbc864c2ce6b9e266b74"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 72,
+   "type": "sha256",
+   "value": "838aed3398bc7fa9ccb43d580941e6debce6f38a4e9fe8349ca145970f260a37"
+  },
+  {
+   "detections": 8,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "sha256",
+   "value": "8af1654be355a1075d39610983bb5916388f4c244cf74765076d2d32f51afd8c"
+  },
+  {
+   "detections": 56,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "sha256",
+   "value": "8e7aa6e99f19950499dd251de512148239292d22e255accb1a466884f3f49249"
+  },
+  {
+   "detections": 54,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "sha256",
+   "value": "8f4ecb4f4041f5ee8bae8e66fa97002cfcbad167f5a9ca5fedf165dab6eafff5"
+  },
+  {
+   "detections": 38,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "sha256",
+   "value": "91e0b53936e53725bb20e1d5916b2b37c051ac7c8e48e48847cd07f7b74c990a"
+  },
+  {
+   "detections": 38,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "sha256",
+   "value": "a07481bdf1b8ea7c237f0de050931ba9f55ee054438973ec6afa2b317a957971"
+  },
+  {
+   "detections": 50,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "sha256",
+   "value": "a11cd7174f077111f7eb0fda358ce418b47da8645cfa1862db2dcfad759a5eb1"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 72,
+   "type": "sha256",
+   "value": "a3ea5ba26d9b38052e708b91685be8e80c0b7c47ff69704a193a1d06bf47412e"
+  },
+  {
+   "detections": 56,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "sha256",
+   "value": "a54b3b837440cabee0ed4a6217d6af8ff423f8be014182233b38c23736de6548"
+  },
+  {
+   "detections": 37,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "sha256",
+   "value": "ae9b41ba824b46c5a941c30ca53c9521b8d92d95b9d3fbd21086a15edce937e4"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 72,
+   "type": "sha256",
+   "value": "af682c9befbdeea57e07b307b79542a793682835ad153982d78ac0225b9f80bc"
+  },
+  {
+   "detections": 55,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "sha256",
+   "value": "b1515fff42969a5033288e16ebe80fa95c24c1ae7d510557ed4d19b885dc0a68"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 72,
+   "type": "sha256",
+   "value": "b279f52b566f46d1984df6fc99d29ac332b5e430eae75808007edc7d3f2dded7"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 72,
+   "type": "sha256",
+   "value": "b5828d47dd19b70d05ec7d959a6aa6680b44e128774a472c69d1aab65c340368"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 72,
+   "type": "sha256",
+   "value": "b5ab3e9af3d8848add613171ea1bc8a94cceeb0d6249587942f9f17e6e8786ac"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 72,
+   "type": "sha256",
+   "value": "c302e4a410fa5bc2e3f8992318c22f2500e164e8e5c14a6f4f83d9755239e5bb"
+  },
+  {
+   "detections": 11,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "sha256",
+   "value": "c6cf381a3d43281c608f02b16254c3f06a50f9fc5b20f1e620550db994002427"
+  },
+  {
+   "detections": 59,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "sha256",
+   "value": "d1711cbd2106119ec40d31b5397a762393550840067f0cfcce1fd3d9849acfb5"
+  },
+  {
+   "detections": 18,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "sha256",
+   "value": "d61b5e08eea33d4e8bed5b6594a4d29c7383d496000e05d017985d060397a31d"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 72,
+   "type": "sha256",
+   "value": "d6986e608555bcdafa8be65a7fb8bd2640c5f5d21801f64851824e0cd73f213d"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 72,
+   "type": "sha256",
+   "value": "df22b435dd729e1ebe3b4bbfdd1462605b31c2c660bec90795a88aa68f289e42"
+  },
+  {
+   "detections": 44,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "sha256",
+   "value": "e344f1c363ac4f141b2b980ef57585ce039e257a6041f10e325abdecce918208"
+  },
+  {
+   "detections": 0,
+   "suspicious": 0,
+   "total_sources": 72,
+   "type": "sha256",
+   "value": "ebfdadc5a298ab8779476af846ab5ec5b802e16839f0dffdef7d9ea2d8f5f877"
+  },
+  {
+   "detections": 25,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "sha256",
+   "value": "ec79b3bef96afc60ae7078ea8052b13cdc7e351e5fc816f4afbc11c41e93a2fb"
+  },
+  {
+   "detections": 21,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "sha256",
+   "value": "f551abfd219763c59682e074791572d53911c9b08bb9c91222867c53f000e394"
+  },
+  {
+   "detections": 49,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "sha256",
+   "value": "f71bd135ec0643b173f29c6a4242c22583e2665af6540600c8fb4456b76dc0c3"
+  },
+  {
+   "detections": 58,
+   "suspicious": 0,
+   "total_sources": 90,
+   "type": "sha256",
+   "value": "fdeac4b1892e3a22289450375f524fc4367467387e9b56d2f7ca1132a960199b"
+  }
+ ]
+}

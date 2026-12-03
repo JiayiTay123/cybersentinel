@@ -12,6 +12,7 @@ Usage::
     cybersentinel attack
     cybersentinel import examples/alerts/phishing_defanged.json   # into the database
     cybersentinel serve                                           # REST API on 127.0.0.1:8000
+    cybersentinel evaluate --seed 42                              # reproducible evaluation
     cybersentinel report examples/alerts/phishing_defanged.json --output reports/
 
 Exit codes: 0 = every record ingested, 1 = some records were invalid,
@@ -194,6 +195,23 @@ def _build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="allow a non-loopback bind without an API key; ONLY for a private container "
         "network whose port is not published (e.g. behind the Docker Compose dashboard)",
+    )
+
+    evaluate = commands.add_parser(
+        "evaluate", help="generate the labelled synthetic dataset and run the evaluation"
+    )
+    evaluate.add_argument("--seed", type=int, default=42, help="dataset seed (default: 42)")
+    evaluate.add_argument("--scale", type=int, default=1, help="dataset size multiplier")
+    evaluate.add_argument("--repeats", type=int, default=5, help="timed pipeline runs (default: 5)")
+    evaluate.add_argument(
+        "--dataset-dir",
+        metavar="DIR",
+        help="where to write the dataset (default: data/evaluation/seed-N)",
+    )
+    evaluate.add_argument(
+        "--output",
+        metavar="DIR",
+        help="where to write results (default: evaluation/results/seed-N)",
     )
 
     correlate = commands.add_parser(
@@ -588,6 +606,34 @@ def _run_serve(args: argparse.Namespace, settings: Settings) -> int:
     return EXIT_OK
 
 
+def _run_evaluate(args: argparse.Namespace) -> int:
+    from cybersentinel.evaluation.dataset import generate, write
+    from cybersentinel.evaluation.runner import evaluate, render_markdown
+
+    if args.scale < 1 or args.repeats < 1:
+        raise _UsageError("error: --scale and --repeats must be at least 1")
+    suffix = f"seed-{args.seed}" + (f"-scale-{args.scale}" if args.scale > 1 else "")
+    dataset_dir = Path(args.dataset_dir or f"data/evaluation/{suffix}")
+    output_dir = Path(args.output or f"evaluation/results/{suffix}")
+
+    dataset = generate(args.seed, args.scale)
+    paths = write(dataset, dataset_dir)
+    results = evaluate(dataset, paths["alerts"], repeats=args.repeats)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "results.json").write_text(
+        results.model_dump_json(indent=1) + "\n", encoding="utf-8", newline="\n"
+    )
+    (output_dir / "results.md").write_text(render_markdown(results), encoding="utf-8", newline="\n")
+    detection = results.detection["confidence >= medium"]
+    print(f"dataset: {dataset_dir} ({dataset.meta.alert_records} records)")
+    print(f"results: {output_dir / 'results.md'}")
+    print(
+        f"detection (confidence >= medium): precision {detection['precision']}, "
+        f"recall {detection['recall']}, F1 {detection['f1']}"
+    )
+    return EXIT_OK
+
+
 def _run_attack(args: argparse.Namespace) -> None:
     rules = _load_rule_set(args)
     catalog = default_catalog()
@@ -675,6 +721,8 @@ def main(argv: Sequence[str] | None = None, *, env_file: str | None = ".env") ->
             return _run_import(args, settings)
         if args.command == "serve":
             return _run_serve(args, settings)
+        if args.command == "evaluate":
+            return _run_evaluate(args)
         if args.command == "attack":
             _run_attack(args)
             return EXIT_OK

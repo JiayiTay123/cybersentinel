@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, "feature/**"]
   pull_request:
 
 permissions:
@@ -56,3 +56,37 @@ jobs:
         run: npm test
       - name: Build
         run: npm run build
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build images
+        run: docker compose build
+      - name: Start the stack
+        run: docker compose up --detach --wait --wait-timeout 120
+      - name: Smoke test through the dashboard proxy
+        run: |
+          set -euo pipefail
+          base=http://127.0.0.1:8080
+          curl -fsS "$base/" | grep -q '<title>CyberSentinel</title>'
+          curl -fsS "$base/investigations/some-id" | grep -q '<div id="root">'   # SPA routing
+          curl -fsSI "$base/" | grep -qi '^content-security-policy:.*script-src .self.'
+          curl -fsS "$base/api/health" | grep -q '"status":"ok"'
+          curl -fsS -X POST "$base/api/alerts" -H 'Content-Type: application/json' \
+            --data @examples/alerts/powershell_encoded.json | grep -q '"created":true'
+          docker compose exec -T api cybersentinel import examples/alerts/phishing_defanged.json
+          curl -fsS "$base/api/stats" | grep -q '"total_alerts":4'
+      - name: Check container hardening
+        run: |
+          set -euo pipefail
+          test "$(docker compose exec -T api id -u)" = "10001"
+          test "$(docker compose exec -T dashboard id -u)" != "0"
+          ! docker compose exec -T api touch /app/should-fail 2>/dev/null   # read-only filesystem
+          ! curl -fsS --max-time 3 http://127.0.0.1:8000/health   # API port not published
+      - name: Show logs on failure
+        if: failure()
+        run: docker compose logs
+      - name: Stop the stack
+        if: always()
+        run: docker compose down --volumes
